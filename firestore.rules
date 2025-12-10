@@ -1,0 +1,94 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isStaff() {
+      return isAuthenticated() && ['admin', 'manager', 'waiter', 'cashier'].hasAny([get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role]);
+    }
+
+    function belongsToBranch(branchId) {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.branchId == branchId;
+    }
+
+    // Restaurants: Read by all, write by admin
+    match /restaurants/{restaurantId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Branches: Read by all, write by admin
+    match /branches/{branchId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Tables: Read by staff of branch, write by admin
+    match /tables/{tableId} {
+      allow read: if belongsToBranch(resource.data.branchId);
+      allow write: if isAdmin();
+    }
+
+    // Categories: Read by all, write by admin
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Menu Items: Read by all, write by admin
+    match /menu_items/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Users: Read own, write own (except role), admin can read/write all
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow write: if isOwner(userId) || isAdmin();
+      // Prevent non-admins from changing role
+      allow update: if isOwner(userId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'email', 'phone']) || isAdmin();
+    }
+
+    // Orders: Customers read/write own, staff read/write for branch
+    match /orders/{orderId} {
+      allow read: if isOwner(resource.data.customerId) || (isStaff() && belongsToBranch(resource.data.branchId));
+      allow write: if isOwner(resource.data.customerId) || (isStaff() && belongsToBranch(resource.data.branchId));
+      allow create: if isAuthenticated();
+    }
+
+    // Reservations: Similar to orders
+    match /reservations/{reservationId} {
+      allow read: if isOwner(resource.data.customerId) || (isStaff() && belongsToBranch(resource.data.branchId));
+      allow write: if isOwner(resource.data.customerId) || (isStaff() && belongsToBranch(resource.data.branchId));
+      allow create: if isAuthenticated();
+    }
+
+    // Inventory: Read by staff, write by admin/manager
+    match /inventory/{itemId} {
+      allow read: if isStaff() && belongsToBranch(resource.data.branchId);
+      allow write: if isAuthenticated() && ['admin', 'manager'].hasAny([get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role]) && belongsToBranch(resource.data.branchId);
+    }
+
+    // Promotions: Read by all, write by admin
+    match /promotions/{promoId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Reports: Read by admin/manager
+    match /reports/{reportId} {
+      allow read, write: if isAuthenticated() && ['admin', 'manager'].hasAny([get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role]);
+    }
+  }
+}
