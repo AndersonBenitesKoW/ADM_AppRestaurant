@@ -1,0 +1,23 @@
+<div class="pos-layout">
+  <header class="layout-header">
+    <h1>Sistema POS - Restaurante Sabores del Perú</h1>
+    <nav>
+      <a href="#orders" class="nav-link">Pedidos</a>
+      <a href="#tables" class="nav-link">Mesas</a>
+    </nav>
+  </header>
+
+  <main class="layout-content">
+    <header class="content-header">
+      <h1>Sistema POS</h1>
+      <button class="logout-btn" (click)="logout()">Cerrar Sesión</button>
+    </header>
+    <div class="content-body">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <footer class="layout-footer">
+    <p>&copy; 2024 Sistema POS - Restaurante Sabores del Perú</p>
+  </footer>
+</div>

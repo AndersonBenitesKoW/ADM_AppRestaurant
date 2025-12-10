@@ -1,0 +1,55 @@
+<div class="orders-container">
+  <h2>Gestión de Pedidos</h2>
+
+  <div class="filters">
+    <label for="status-filter">Filtrar por estado:</label>
+    <select id="status-filter" [(ngModel)]="selectedStatus" (change)="applyFilter()">
+      <option *ngFor="let option of statusOptions" [value]="option.value">
+        {{option.label}}
+      </option>
+    </select>
+  </div>
+
+  <div class="orders-grid">
+    <div *ngFor="let order of filteredOrders" class="order-card">
+      <div class="order-header">
+        <h3>Pedido #{{order.id.slice(-6)}}</h3>
+        <span class="order-status" [style.background-color]="getStatusColor(order.status)">
+          {{getStatusLabel(order.status)}}
+        </span>
+      </div>
+
+      <div class="order-info">
+        <p><strong>Tipo:</strong> {{getTypeLabel(order.type)}}</p>
+        <p><strong>Total:</strong> S/ {{order.total.toFixed(2)}}</p>
+        <p><strong>Fecha:</strong> {{order.createdAt | date:'short'}}</p>
+        <p *ngIf="order.tableId"><strong>Mesa:</strong> {{order.tableId}}</p>
+      </div>
+
+      <div class="order-items">
+        <h4>Items:</h4>
+        <ul>
+          <li *ngFor="let item of order.items">
+            {{item.quantity}}x {{item.name}} - S/ {{(item.price * item.quantity).toFixed(2)}}
+          </li>
+        </ul>
+      </div>
+
+      <div class="order-actions">
+        <select *ngIf="order.status !== 'delivered' && order.status !== 'cancelled'"
+                (change)="updateOrderStatus(order.id, $any($event.target).value)">
+          <option value="" disabled selected>Cambiar estado</option>
+          <option value="confirmed" *ngIf="order.status === 'pending'">Confirmar</option>
+          <option value="preparing" *ngIf="['pending', 'confirmed'].includes(order.status)">Preparar</option>
+          <option value="ready" *ngIf="['pending', 'confirmed', 'preparing'].includes(order.status)">Marcar como listo</option>
+          <option value="delivered" *ngIf="['ready'].includes(order.status)">Entregar</option>
+          <option value="cancelled" *ngIf="!['delivered', 'cancelled'].includes(order.status)">Cancelar</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredOrders.length === 0" class="no-orders">
+    <p>No hay pedidos con el filtro seleccionado.</p>
+  </div>
+</div>

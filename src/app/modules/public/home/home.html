@@ -1,0 +1,495 @@
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-background">
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+    <div class="floating-elements">
+      <div class="floating-shape shape-1"></div>
+      <div class="floating-shape shape-2"></div>
+      <div class="floating-shape shape-3"></div>
+    </div>
+  </div>
+
+  <div class="container position-relative">
+    <div class="row align-items-center min-vh-100">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-crown text-warning me-2"></i>
+            <span>Premio Mejor Restaurante 2024</span>
+          </div>
+          <h1 class="hero-title">
+            <span class="hero-title-main">Sabores del Perú</span>
+            <span class="hero-title-accent">Auténtica Gastronomía</span>
+          </h1>
+          <p class="hero-description">
+            Descubre la esencia de la cocina peruana en un ambiente moderno y acogedor.
+            Cada plato cuenta una historia de tradición, pasión y sabores inolvidables.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary-custom btn-lg" (click)="onViewMenu()">
+              <span class="btn-icon">
+                <i class="fas fa-utensils"></i>
+              </span>
+              <span class="btn-text">Explorar Menú</span>
+              <span class="btn-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </span>
+            </button>
+            <button class="btn btn-secondary-custom btn-lg" (click)="onReserveTable()">
+              <span class="btn-icon">
+                <i class="fas fa-calendar-check"></i>
+              </span>
+              <span class="btn-text">Reservar Mesa</span>
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number">500+</div>
+              <div class="stat-label">Clientes Satisfechos</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">50+</div>
+              <div class="stat-label">Platos Tradicionales</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">10+</div>
+              <div class="stat-label">Años de Experiencia</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual">
+          <div class="hero-image-wrapper">
+            <img src="/assets/hero-dish.jpg" alt="Plato principal peruano" class="hero-image"
+                 onerror="this.src='/assets/default-food.jpg'">
+            <div class="image-glow"></div>
+            <div class="image-particles">
+              <div class="particle particle-1"></div>
+              <div class="particle particle-2"></div>
+              <div class="particle particle-3"></div>
+            </div>
+          </div>
+          <div class="hero-features">
+            <div class="feature-item">
+              <i class="fas fa-leaf"></i>
+              <span>100% Fresco</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-heart"></i>
+              <span>Hecho con Amor</span>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-star"></i>
+              <span>Calidad Premium</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <div class="scroll-text">Desplázate para explorar</div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 text-center">
+        <h2 class="display-5 fw-bold text-primary mb-3">¿Por qué elegirnos?</h2>
+        <p class="lead text-muted">Experiencia culinaria excepcional con atención personalizada</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card feature-card h-100 border-0 shadow-sm text-center card-hover">
+          <div class="card-body p-4">
+            <div class="feature-icon mb-3">
+              <i class="fas fa-leaf fa-3x text-success"></i>
+            </div>
+            <h5 class="card-title fw-bold">Ingredientes Frescos</h5>
+            <p class="card-text text-muted">Utilizamos solo los mejores ingredientes frescos y locales para garantizar calidad excepcional.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card feature-card h-100 border-0 shadow-sm text-center card-hover">
+          <div class="card-body p-4">
+            <div class="feature-icon mb-3">
+              <i class="fas fa-chef-hat fa-3x text-warning"></i>
+            </div>
+            <h5 class="card-title fw-bold">Chefs Expertos</h5>
+            <p class="card-text text-muted">Nuestro equipo de chefs con años de experiencia crea platos tradicionales con toques modernos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card feature-card h-100 border-0 shadow-sm text-center card-hover">
+          <div class="card-body p-4">
+            <div class="feature-icon mb-3">
+              <i class="fas fa-clock fa-3x text-info"></i>
+            </div>
+            <h5 class="card-title fw-bold">Servicio Rápido</h5>
+            <p class="card-text text-muted">Atención eficiente y amable para que disfrutes de tu comida sin demoras innecesarias.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card feature-card h-100 border-0 shadow-sm text-center card-hover">
+          <div class="card-body p-4">
+            <div class="feature-icon mb-3">
+              <i class="fas fa-heart fa-3x text-danger"></i>
+            </div>
+            <h5 class="card-title fw-bold">Ambiente Acogedor</h5>
+            <p class="card-text text-muted">Espacios diseñados para crear momentos especiales con familia y amigos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Dishes Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 text-center">
+        <h2 class="display-5 fw-bold text-primary mb-3">Platos Destacados</h2>
+        <p class="lead text-muted">Descubre nuestros platos más populares y premiados</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card dish-card h-100 border-0 shadow-sm card-hover">
+          <div class="position-relative">
+            <img src="/assets/lomo-saltado.jpg" class="card-img-top" alt="Lomo Saltado"
+                 onerror="this.src='/assets/default-food.jpg'">
+            <div class="card-badge">
+              <span class="badge bg-danger">Más Popular</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Lomo Saltado</h5>
+            <p class="card-text text-muted">Tierno lomo de res salteado con cebolla, tomate y papas fritas. Un clásico de la gastronomía peruana.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-primary fw-bold mb-0">S/ 28.00</span>
+              <button class="btn btn-primary rounded-pill px-3" (click)="onAddToCart('Lomo Saltado')">
+                <i class="fas fa-cart-plus me-1"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card dish-card h-100 border-0 shadow-sm card-hover">
+          <div class="position-relative">
+            <img src="/assets/ceviche.jpg" class="card-img-top" alt="Ceviche"
+                 onerror="this.src='/assets/default-food.jpg'">
+            <div class="card-badge">
+              <span class="badge bg-success">Vegetariano</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Ceviche Mixto</h5>
+            <p class="card-text text-muted">Fresco ceviche de pescado y mariscos con cebolla roja, ají limo y cilantro. Refrescante y delicioso.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-primary fw-bold mb-0">S/ 32.00</span>
+              <button class="btn btn-primary rounded-pill px-3" (click)="onAddToCart('Ceviche Mixto')">
+                <i class="fas fa-cart-plus me-1"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card dish-card h-100 border-0 shadow-sm card-hover">
+          <div class="position-relative">
+            <img src="/assets/suspiro.jpg" class="card-img-top" alt="Suspiro Limeño"
+                 onerror="this.src='/assets/default-food.jpg'">
+            <div class="card-badge">
+              <span class="badge bg-warning text-dark">Postre</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Suspiro Limeño</h5>
+            <p class="card-text text-muted">Esponjoso manjar blanco con dulce de leche y galleta molida. El postre perfecto para terminar.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="h5 text-primary fw-bold mb-0">S/ 18.00</span>
+              <button class="btn btn-primary rounded-pill px-3" (click)="onAddToCart('Suspiro Limeño')">
+                <i class="fas fa-cart-plus me-1"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <button class="btn btn-primary btn-lg rounded-pill px-5 btn-modern" (click)="onViewMenu()">
+        <i class="fas fa-arrow-right me-2"></i> Ver Menú Completo
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Promotions Carousel -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 text-center">
+        <h2 class="display-5 fw-bold text-primary mb-3">Promociones Especiales</h2>
+        <p class="lead text-muted">Aprovecha nuestras ofertas exclusivas y descuentos</p>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div id="promotionsCarousel" class="carousel slide shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#promotionsCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#promotionsCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#promotionsCarousel" data-bs-slide-to="2"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="promo-slide bg-gradient-primary text-white p-5 text-center">
+                <i class="fas fa-glass-cheers fa-4x mb-4 text-warning"></i>
+                <h3 class="fw-bold mb-3">Happy Hour</h3>
+                <p class="lead mb-4">50% de descuento en cocteles y bebidas de 5pm a 8pm</p>
+                <div class="promo-price">
+                  <span class="h2 fw-bold text-warning">S/ 15.00</span>
+                  <small class="d-block text-white-50">en lugar de S/ 30.00</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="promo-slide bg-gradient-primary text-white p-5 text-center">
+                <i class="fas fa-users fa-4x mb-4 text-success"></i>
+                <h3 class="fw-bold mb-3">Cena para Dos</h3>
+                <p class="lead mb-4">Menú especial para parejas con velas y música romántica</p>
+                <div class="promo-price">
+                  <span class="h2 fw-bold text-success">S/ 89.00</span>
+                  <small class="d-block text-white-50">por pareja</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <div class="promo-slide bg-gradient-primary text-white p-5 text-center">
+                <i class="fas fa-birthday-cake fa-4x mb-4 text-danger"></i>
+                <h3 class="fw-bold mb-3">Cumpleaños</h3>
+                <p class="lead mb-4">Celebra tu cumpleaños con nosotros y recibe postre gratis</p>
+                <div class="promo-price">
+                  <span class="h2 fw-bold text-danger">GRATIS</span>
+                  <small class="d-block text-white-50">postre sorpresa</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#promotionsCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#promotionsCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 text-center">
+        <h2 class="display-5 fw-bold text-primary mb-3">Lo que dicen nuestros clientes</h2>
+        <p class="lead text-muted">La mejor manera de conocernos es a través de quienes nos visitan</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card testimonial-card h-100 border-0 shadow-sm card-hover">
+          <div class="card-body p-4 text-center">
+            <div class="testimonial-avatar mb-3">
+              <img src="/assets/avatar-1.jpg" alt="Cliente" class="rounded-circle" width="80" height="80"
+                   onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiNFQ0YwRjEiLz4KPHBhdGggZD0iTTQwIDQwQzQ0Ljc0NjMgNDAgNDggMzUuMjUzNyA0OCA0MEM0OCAzNS4yNTM3IDQ0Ljc0NjMgMzAgNDAgMzBDMzUuMjUzNyAzMCAzMSAzNS4yNTM3IDMxIDQwQzMxIDQ0Ljc0NjMgMzUuMjUzNyA0OSA0MCA0OVoiIGZpbGw9IiM5Q0E0QUYiLz4KPHBhdGggZD0iTTQ1IDQ1QzQ1IDQ3LjIwOTEgNDMuMjA5MSA0OSA0MSA0OUM0MS40NTQ1IDQ5IDQyIDQ3LjU0NTUgNDIgNDVINDVDNDIgNDMuMjA5MSA0My4yMDkxIDQyIDQ1IDQyQzQ2Ljc5MDkgNDIgNDggNDMuMjA5MSA0OCA0NVoiIGZpbGw9IiM5Q0E0QUYiLz4KPC9zdmc+'">
+              <div class="rating-stars mt-3">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+              </div>
+            </div>
+            <blockquote class="blockquote mb-3">
+              <p class="mb-0">"La mejor experiencia culinaria que he tenido. El ceviche estaba perfecto y el servicio excepcional."</p>
+            </blockquote>
+            <footer class="blockquote-footer mb-0">María González</footer>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card testimonial-card h-100 border-0 shadow-sm card-hover">
+          <div class="card-body p-4 text-center">
+            <div class="testimonial-avatar mb-3">
+              <img src="/assets/avatar-2.jpg" alt="Cliente" class="rounded-circle" width="80" height="80"
+                   onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiNFQ0YwRjEiLz4KPHBhdGggZD0iTTQwIDQwQzQ0Ljc0NjMgNDAgNDggMzUuMjUzNyA0OCA0MEM0OCAzNS4yNTM3IDQ0Ljc0NjMgMzAgNDAgMzBDMzUuMjUzNyAzMCAzMSAzNS4yNTM3IDMxIDQwQzMxIDQ0Ljc0NjMgMzUuMjUzNyA0OSA0MCA0OVoiIGZpbGw9IiM5Q0E0QUYiLz4KPHBhdGggZD0iTTQ1IDQ1QzQ1IDQ3LjIwOTEgNDMuMjA5MSA0OSA0MSA0OUM0MS40NTQ1IDQ5IDQyIDQ3LjU0NTUgNDIgNDVINDVDNDIgNDMuMjA5MSA0My4yMDkxIDQyIDQ1IDQyQzQ2Ljc5MDkgNDIgNDggNDMuMjA5MSA0OCA0NVoiIGZpbGw9IiM5Q0E0QUYiLz4KPC9zdmc+'">
+              <div class="rating-stars mt-3">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+              </div>
+            </div>
+            <blockquote class="blockquote mb-3">
+              <p class="mb-0">"Increíble atención al detalle. Cada plato cuenta una historia. Definitivamente volveré."</p>
+            </blockquote>
+            <footer class="blockquote-footer mb-0">Carlos Rodríguez</footer>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="card testimonial-card h-100 border-0 shadow-sm card-hover">
+          <div class="card-body p-4 text-center">
+            <div class="testimonial-avatar mb-3">
+              <img src="/assets/avatar-3.jpg" alt="Cliente" class="rounded-circle" width="80" height="80"
+                   onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iNDAiIGN5PSI0MCIgcj0iNDAiIGZpbGw9IiNFQ0YwRjEiLz4KPHBhdGggZD0iTTQwIDQwQzQ0Ljc0NjMgNDAgNDggMzUuMjUzNyA0OCA0MEM0OCAzNS4yNTM3IDQ0Ljc0NjMgMzAgNDAgMzBDMzUuMjUzNyAzMCAzMSAzNS4yNTM3IDMxIDQwQzMxIDQ0Ljc0NjMgMzUuMjUzNyA0OSA0MCA0OVoiIGZpbGw9IiM5Q0E0QUYiLz4KPHBhdGggZD0iTTQ1IDQ1QzQ1IDQ3LjIwOTEgNDMuMjA5MSA0OSA0MSA0OUM0MS40NTQ1IDQ5IDQyIDQ3LjU0NTUgNDIgNDVINDVDNDIgNDMuMjA5MSA0My4yMDkxIDQyIDQ1IDQyQzQ2Ljc5MDkgNDIgNDggNDMuMjA5MSA0OCA0NVoiIGZpbGw9IiM5Q0E0QUYiLz4KPC9zdmc+'">
+              <div class="rating-stars mt-3">
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+                <i class="fas fa-star text-warning"></i>
+              </div>
+            </div>
+            <blockquote class="blockquote mb-3">
+              <p class="mb-0">"Perfecto para ocasiones especiales. El ambiente y la comida superaron todas las expectativas."</p>
+            </blockquote>
+            <footer class="blockquote-footer mb-0">Ana López</footer>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+  <div class="container">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <h2 class="display-5 fw-bold mb-4">¿Listo para una experiencia inolvidable?</h2>
+        <p class="lead mb-4 opacity-90">
+          Reserva tu mesa ahora y déjanos crear momentos especiales para ti y tus seres queridos.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <button class="btn btn-light btn-lg rounded-pill px-4 btn-modern" (click)="onReserveTable()">
+            <i class="fas fa-calendar-check me-2"></i> Reservar Ahora
+          </button>
+          <button class="btn btn-outline-light btn-lg rounded-pill px-4 btn-modern">
+            <i class="fas fa-phone me-2"></i> Llamar: (01) 123-4567
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Toast Container -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <!-- Toasts will be inserted here by TypeScript -->
+</div>
+
+<!-- Custom Styles -->
+<style>
+.min-vh-75 {
+  min-height: 75vh;
+}
+
+.hero-image-container {
+  position: relative;
+}
+
+.floating-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #2C3E50;
+}
+
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(139, 69, 19, 0.1);
+}
+
+.card-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.promo-slide {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.promo-price small {
+  font-size: 0.875rem;
+}
+
+.testimonial-avatar img {
+  border: 4px solid #ECF0F1;
+}
+
+.rating-stars .fa-star {
+  margin: 0 2px;
+}
+
+.carousel-indicators button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.carousel-indicators .active {
+  background-color: white;
+}
+</style>

@@ -1,0 +1,161 @@
+<div class="container-fluid py-5 bg-gradient-primary">
+  <!-- Hero Section -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-8 text-center">
+      <div class="hero-content">
+        <h1 class="display-4 fw-bold text-white mb-3">
+          <i class="fas fa-utensils me-3"></i> Nuestro Menú
+        </h1>
+        <p class="lead text-white-50 mb-4">
+          Descubre sabores auténticos de la gastronomía peruana. Cada plato cuenta una historia de tradición y pasión.
+        </p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+          <button type="button" class="btn btn-light btn-lg rounded-pill px-4 active" data-category="all">
+            <i class="fas fa-th-large me-2"></i>Todos
+          </button>
+          <button type="button" class="btn btn-outline-light btn-lg rounded-pill px-4" data-category="entradas">
+            <i class="fas fa-leaf me-2"></i>Entradas
+          </button>
+          <button type="button" class="btn btn-outline-light btn-lg rounded-pill px-4" data-category="principales">
+            <i class="fas fa-drumstick-bite me-2"></i>Platos Principales
+          </button>
+          <button type="button" class="btn btn-outline-light btn-lg rounded-pill px-4" data-category="postres">
+            <i class="fas fa-birthday-cake me-2"></i>Postres
+          </button>
+          <button type="button" class="btn btn-outline-light btn-lg rounded-pill px-4" data-category="bebidas">
+            <i class="fas fa-glass-cheers me-2"></i>Bebidas
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-4">
+
+  <!-- Search and Filter -->
+  <div class="row mb-5">
+    <div class="col-lg-8 mx-auto">
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-4">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <div class="input-group input-group-lg">
+                <span class="input-group-text bg-primary text-white">
+                  <i class="fas fa-search"></i>
+                </span>
+                <input type="text" class="form-control form-control-lg border-primary"
+                       placeholder="Buscar platos deliciosos..." id="menuSearch">
+                <button class="btn btn-primary btn-lg" type="button">
+                  <i class="fas fa-search me-2"></i>Buscar
+                </button>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="btn-group w-100" role="group">
+                <button type="button" class="btn btn-outline-primary btn-lg flex-fill" data-bs-toggle="dropdown">
+                  <i class="fas fa-filter me-2"></i> Filtros Avanzados
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-lg flex-fill" data-bs-toggle="dropdown">
+                  <i class="fas fa-sort-amount-down me-2"></i> Ordenar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Grid -->
+  <div class="row g-4" *ngIf="menuItems$ | async as menuItems">
+    <div class="col-lg-4 col-md-6" *ngFor="let item of menuItems">
+      <div class="card menu-card h-100 shadow-sm">
+        <div class="position-relative">
+          <img [src]="item.imageUrl || '/assets/default-food.jpg'" [alt]="item.name"
+               class="card-img-top" [class.opacity-50]="!item.available">
+          <span class="position-absolute top-0 start-0 bg-warning text-dark px-2 py-1 small fw-bold mt-2 ms-2"
+                *ngIf="item.tags.includes('Nuevo')">
+            <i class="fas fa-star me-1"></i> Nuevo
+          </span>
+          <span class="position-absolute top-0 end-0 bg-success text-white px-2 py-1 small fw-bold mt-2 me-2"
+                *ngIf="item.tags.includes('Vegetariano')">
+            <i class="fas fa-leaf me-1"></i> Veg
+          </span>
+          <span class="position-absolute top-0 end-0 bg-danger text-white px-2 py-1 small fw-bold mt-2 me-2"
+                *ngIf="item.tags.includes('Picante')">
+            <i class="fas fa-fire me-1"></i> Picante
+          </span>
+        </div>
+
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold">{{ item.name }}</h5>
+          <p class="card-text text-muted flex-grow-1">{{ item.description }}</p>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <span class="h5 mb-0 text-primary fw-bold">S/ {{ item.price }}</span>
+            <button class="btn btn-primary btn-sm"
+                    (click)="addToCart(item)"
+                    [disabled]="!item.available"
+                    [ngClass]="{'btn-secondary': !item.available}">
+              <i class="fas fa-cart-plus me-1"></i>
+              {{ item.available ? 'Agregar' : 'No disponible' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="text-center py-5" *ngIf="!(menuItems$ | async)">
+    <div class="d-flex flex-column align-items-center">
+      <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+      <h4 class="mt-4 text-primary fw-bold">Preparando delicias</h4>
+      <p class="text-muted">Cargando nuestro delicioso menú...</p>
+      <div class="progress mt-3" style="width: 300px; height: 8px;">
+        <div class="progress-bar progress-bar-striped progress-bar-animated bg-primary" style="width: 100%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="text-center py-5" *ngIf="(menuItems$ | async)?.length === 0">
+    <div class="empty-state-icon mb-4">
+      <i class="fas fa-search fa-6x text-secondary opacity-25"></i>
+    </div>
+    <h4 class="text-muted fw-bold mb-3">No se encontraron productos</h4>
+    <p class="text-muted mb-4">Intenta con otros filtros o categorías</p>
+    <button class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+      <i class="fas fa-refresh me-2"></i> Mostrar Todo
+    </button>
+  </div>
+
+  <!-- Quick Actions Bar -->
+  <div class="row mt-5" *ngIf="menuItems$ | async as menuItems">
+    <div class="col-12">
+      <div class="card shadow-sm border-0 bg-light">
+        <div class="card-body py-3">
+          <div class="row align-items-center">
+            <div class="col-md-6">
+              <div class="d-flex align-items-center">
+                <i class="fas fa-shopping-cart text-primary me-2"></i>
+                <span class="fw-semibold">{{ getCartItemCount() }} productos en el carrito</span>
+              </div>
+            </div>
+            <div class="col-md-6 text-end">
+              <button class="btn btn-success btn-lg rounded-pill px-4 me-2" *ngIf="getCartItemCount() > 0">
+                <i class="fas fa-shopping-cart me-2"></i> Ver Carrito (S/ {{ getCartTotal() }})
+              </button>
+              <button class="btn btn-outline-primary btn-lg rounded-pill px-4">
+                <i class="fas fa-calendar-alt me-2"></i> Reservar Mesa
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<div class="reservations-container">
+  <h2>Hacer una Reserva</h2>
+
+  <form (ngSubmit)="onSubmit()" class="reservation-form">
+    <div class="form-group">
+      <label for="name">Nombre completo *</label>
+      <input type="text" id="name" [(ngModel)]="name" name="name" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Correo electrónico *</label>
+      <input type="email" id="email" [(ngModel)]="email" name="email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Teléfono *</label>
+      <input type="tel" id="phone" [(ngModel)]="phone" name="phone" required>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="date">Fecha *</label>
+        <input type="date" id="date" [(ngModel)]="date" name="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="time">Hora *</label>
+        <input type="time" id="time" [(ngModel)]="time" name="time" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="guests">Número de personas</label>
+      <select id="guests" [(ngModel)]="guests" name="guests">
+        <option *ngFor="let num of [1,2,3,4,5,6,7,8,9,10]" [value]="num">{{num}}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="specialRequests">Solicitudes especiales</label>
+      <textarea id="specialRequests" [(ngModel)]="specialRequests" name="specialRequests" rows="3"
+                placeholder="Alergias, preferencias, etc."></textarea>
+    </div>
+
+    <button type="submit" [disabled]="isLoading" class="submit-btn">
+      {{isLoading ? 'Procesando...' : 'Hacer Reserva'}}
+    </button>
+  </form>
+
+  <div *ngIf="successMessage" class="success-message">
+    {{successMessage}}
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{errorMessage}}
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<div class="dishes-container">
+  <!-- Header Section -->
+  <div class="dishes-header">
+    <h1 class="dishes-title">Nuestros Platillos</h1>
+    <p class="dishes-subtitle">Descubre nuestra selección de platos preparados con los mejores ingredientes</p>
+  </div>
+
+  <!-- Search and Filters -->
+  <div class="filters-section">
+    <div class="search-container">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar platillos..."
+        (input)="onSearch($event)"
+      >
+      <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="categories-filter">
+      <button
+        *ngFor="let category of categories"
+        class="category-btn"
+        [class.active]="selectedCategory === category.id"
+        (click)="filterByCategory(category.id)"
+      >
+        <span class="category-icon">{{ category.icon }}</span>
+        {{ category.name }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Dishes Grid -->
+  <div class="dishes-grid">
+    <div
+      *ngFor="let item of filteredItems"
+      class="dish-card"
+      [class.out-of-stock]="!item.available"
+    >
+      <div class="dish-image-container">
+        <img
+          [src]="item.imageUrl || '/assets/placeholder-dish.jpg'"
+          [alt]="item.name"
+          class="dish-image"
+        >
+        <div class="dish-overlay">
+          <button
+            class="add-to-cart-overlay"
+            (click)="addToCart(item)"
+            [disabled]="!item.available"
+          >
+            {{ item.available ? 'Agregar al carrito' : 'Agotado' }}
+          </button>
+        </div>
+        <div class="dish-badges">
+          <span class="badge popular" *ngIf="item.tags.includes('popular')">Popular</span>
+          <span class="badge spicy" *ngIf="item.tags.includes('spicy')">Picante</span>
+          <span class="badge vegetarian" *ngIf="item.tags.includes('vegetarian')">Vegetariano</span>
+        </div>
+      </div>
+
+      <div class="dish-content">
+        <h3 class="dish-name">{{ item.name }}</h3>
+        <p class="dish-description">{{ item.description }}</p>
+        <div class="dish-footer">
+          <span class="dish-price">S/ {{ item.price }}</span>
+          <button
+            class="add-to-cart-btn"
+            (click)="addToCart(item)"
+            [disabled]="!item.available"
+          >
+            <span class="btn-icon">+</span>
+            Agregar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="filteredItems.length === 0">
+    <div class="empty-icon">🍽️</div>
+    <h3>No se encontraron platillos</h3>
+    <p>Intenta con otros términos de búsqueda o categorías</p>
+  </div>
+
+  <!-- Cart Summary -->
+  <div class="cart-summary" *ngIf="getCartItemCount() > 0">
+    <div class="cart-info">
+      <span class="cart-count">{{ getCartItemCount() }} items</span>
+      <span class="cart-total">S/ {{ getCartTotal() }}</span>
+    </div>
+    <button class="view-cart-btn" routerLink="/cart">
+      Ver Carrito
+    </button>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="public-layout">
+  <header class="layout-header">
+    <h1>Restaurante Sabores del Perú</h1>
+    <nav>
+      <a routerLink="/" routerLinkActive="active">Inicio</a>
+      <a routerLink="/menu" routerLinkActive="active">Menú</a>
+      <a routerLink="/dishes" routerLinkActive="active">Platos</a>
+      <a routerLink="/reservations" routerLinkActive="active">Reservaciones</a>
+      <a routerLink="/cart" routerLinkActive="active">Carrito</a>
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+    </nav>
+  </header>
+
+  <main class="layout-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="layout-footer">
+    <p>&copy; 2024 Restaurante Sabores del Perú. Todos los derechos reservados.</p>
+  </footer>
+</div>
