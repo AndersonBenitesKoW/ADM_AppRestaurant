@@ -4,12 +4,13 @@ export interface Promotion {
   title: string;
   description: string;
   discountPercentage: number;
-  type: 'percentage' | 'fixed' | 'buy_one_get_one';
-  validDays: string[]; // e.g., ['monday', 'tuesday']
+  type: string;
+  validDays: string[];
   validHours: { start: string; end: string };
-  appliesTo: { type: 'all' | 'categories' | 'items'; ids: string[] };
-  image?: string;
+  appliesTo: { type: string; ids: string[] };
+  image: string;
   active: boolean;
+  startDate: Date;
   endDate: Date;
   createdAt: Date;
   updatedAt: Date;

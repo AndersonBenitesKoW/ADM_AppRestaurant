@@ -1,10 +1,11 @@
 export interface Table {
   id: string;
-  number: number;
   branchId: string;
-  status: 'free' | 'occupied' | 'waiting' | 'reserved';
-  waiterId?: string;
-  currentOrderId?: string;
+  name: string;
+  number: number;
+  status: string;
+  currentOrderId: string | null;
+  capacity: number;
   createdAt: Date;
   updatedAt: Date;
 }

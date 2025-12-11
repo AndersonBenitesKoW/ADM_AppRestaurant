@@ -16,6 +16,7 @@ export class Orders implements OnInit {
   orders: Order[] = [];
   filteredOrders: Order[] = [];
   selectedStatus: string = 'all';
+  selectedType: string = 'all';
   statusOptions = [
     { value: 'all', label: 'Todas' },
     { value: 'pending', label: 'Pendientes' },
@@ -37,11 +38,11 @@ export class Orders implements OnInit {
   }
 
   applyFilter() {
-    if (this.selectedStatus === 'all') {
-      this.filteredOrders = this.orders;
-    } else {
-      this.filteredOrders = this.orders.filter(order => order.status === this.selectedStatus);
-    }
+    this.filteredOrders = this.orders.filter(order => {
+      const statusMatch = this.selectedStatus === 'all' || order.status === this.selectedStatus;
+      const typeMatch = this.selectedType === 'all' || order.type === this.selectedType;
+      return statusMatch && typeMatch;
+    });
   }
 
   updateOrderStatus(orderId: string, newStatus: Order['status']) {
@@ -59,7 +60,7 @@ export class Orders implements OnInit {
       delivered: '#6f42c1',
       cancelled: '#dc3545'
     };
-    return colors[status] || '#6c757d';
+    return colors[status as keyof typeof colors] || '#6c757d';
   }
 
   getStatusLabel(status: Order['status']): string {
@@ -71,7 +72,7 @@ export class Orders implements OnInit {
       delivered: 'Entregada',
       cancelled: 'Cancelada'
     };
-    return labels[status] || status;
+    return labels[status as keyof typeof labels] || status;
   }
 
   getTypeLabel(type: Order['type']): string {
@@ -80,6 +81,67 @@ export class Orders implements OnInit {
       takeout: 'Para llevar',
       delivery: 'Domicilio'
     };
-    return labels[type] || type;
+    return labels[type as keyof typeof labels] || type;
+  }
+
+  getOrdersCount(status: Order['status']): number {
+    return this.orders.filter(order => order.status === status).length;
+  }
+
+  isPriorityOrder(order: Order): boolean {
+    // Considerar como prioridad si es delivery o tiene más de 5 items
+    return order.type === 'delivery' || order.items.length > 5;
+  }
+
+  isUrgentOrder(order: Order): boolean {
+    // Considerar urgente si lleva más de 15 minutos en preparación
+    if (order.status === 'preparing') {
+      const elapsed = Date.now() - new Date(order.updatedAt).getTime();
+      return elapsed > 15 * 60 * 1000; // 15 minutes
+    }
+    return false;
+  }
+
+  getElapsedTime(order: Order): string {
+    if (order.status !== 'preparing') return '';
+    const elapsed = Date.now() - new Date(order.updatedAt).getTime();
+    const minutes = Math.floor(elapsed / (1000 * 60));
+    return `${minutes}m`;
+  }
+
+  getPaymentMethodLabel(method: string): string {
+    const labels = {
+      cash: 'Efectivo',
+      card: 'Tarjeta',
+      yape: 'Yape',
+      plin: 'Plin',
+      transfer: 'Transferencia'
+    };
+    return labels[method as keyof typeof labels] || method;
+  }
+
+  getPaymentStatusLabel(status: string): string {
+    const labels = {
+      pending: 'Pendiente',
+      paid: 'Pagado',
+      refunded: 'Reembolsado'
+    };
+    return labels[status as keyof typeof labels] || status;
+  }
+
+  canConfirmOrder(order: Order): boolean {
+    return order.status === 'pending';
+  }
+
+  canStartPreparing(order: Order): boolean {
+    return ['pending', 'confirmed'].includes(order.status);
+  }
+
+  canMarkReady(order: Order): boolean {
+    return ['confirmed', 'preparing'].includes(order.status);
+  }
+
+  canDeliver(order: Order): boolean {
+    return order.status === 'ready';
   }
 }

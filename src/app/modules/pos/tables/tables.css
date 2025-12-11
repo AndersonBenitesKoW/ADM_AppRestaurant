@@ -1,0 +1,150 @@
+/* ===== ENHANCED TABLES COMPONENT STYLES ===== */
+
+/* ===== TABLE CARDS ===== */
+.table-card {
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.table-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.table-card.table-available:hover {
+  border-color: #28a745;
+}
+
+.table-card.table-occupied:hover {
+  border-color: #007bff;
+}
+
+.table-card.table-reserved:hover {
+  border-color: #ffc107;
+}
+
+.table-card.table-maintenance:hover {
+  border-color: #dc3545;
+}
+
+/* Status indicator */
+.status-indicator {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Table icon container */
+.table-icon-container {
+  position: relative;
+}
+
+.table-icon {
+  transition: all 0.3s ease;
+}
+
+.table-card:hover .table-icon {
+  transform: scale(1.1);
+}
+
+/* Order summary */
+.order-summary {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ===== DRAG AND DROP ===== */
+.table-card[draggable="true"] {
+  cursor: grab;
+}
+
+.table-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.table-card.drag-over {
+  border-color: #007bff !important;
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* ===== ORDER ROWS ===== */
+.order-row {
+  transition: all 0.3s ease;
+}
+
+.order-row:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.order-row.table-success {
+  background-color: rgba(40, 167, 69, 0.1);
+}
+
+.order-row.table-warning {
+  background-color: rgba(255, 193, 7, 0.1);
+}
+
+.order-row.table-info {
+  background-color: rgba(23, 162, 184, 0.1);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.table-card.table-occupied .table-icon {
+  animation: pulse 2s infinite;
+}
+
+/* ===== LOADING STATES ===== */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .table-card {
+    margin-bottom: 1rem;
+  }
+
+  .table-card:hover {
+    transform: none;
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+.table-card:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .table-card {
+    border: 2px solid #000;
+  }
+
+  .status-indicator {
+    border: 2px solid #000;
+  }
+}

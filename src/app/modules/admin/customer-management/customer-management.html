@@ -1,0 +1,63 @@
+<div class="customer-management">
+  <div class="header">
+    <h2>Gestión de Clientes</h2>
+    <button class="btn-primary" (click)="addNewCustomer()">Agregar Cliente</button>
+  </div>
+
+  <div class="filters">
+    <div class="search-box">
+      <input type="text" placeholder="Buscar clientes..." [(ngModel)]="searchTerm" (input)="onSearch()">
+    </div>
+  </div>
+
+  <div class="customer-grid">
+    <div *ngFor="let customer of filteredCustomers" class="customer-card">
+      <div class="customer-header">
+        <h3>{{customer.name}}</h3>
+        <div class="customer-actions">
+          <button class="btn-edit" (click)="editCustomer(customer)">Editar</button>
+          <button class="btn-delete" (click)="deleteCustomer(customer)">Eliminar</button>
+        </div>
+      </div>
+
+      <div class="customer-details">
+        <p class="email">{{customer.email}}</p>
+        <p class="phone">{{customer.phone}}</p>
+        <p class="orders">Total de pedidos: {{customer.totalOrders}}</p>
+        <p class="last-order" *ngIf="customer.lastOrderAt">Último pedido: {{customer.lastOrderAt | date:'short'}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Form Modal -->
+  <div *ngIf="showAddForm" class="modal-overlay" (click)="cancelEdit()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{editingCustomer ? 'Editar Cliente' : 'Agregar Nuevo Cliente'}}</h3>
+        <button class="close-btn" (click)="cancelEdit()">&times;</button>
+      </div>
+
+      <form (ngSubmit)="saveCustomer()" class="customer-form">
+        <div class="form-group">
+          <label for="name">Nombre *</label>
+          <input type="text" id="name" [(ngModel)]="newCustomer.name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" [(ngModel)]="newCustomer.email" name="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Teléfono</label>
+          <input type="tel" id="phone" [(ngModel)]="newCustomer.phone" name="phone">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

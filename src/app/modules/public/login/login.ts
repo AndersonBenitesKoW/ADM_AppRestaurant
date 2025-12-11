@@ -13,8 +13,11 @@ import { Auth, UserRole } from '../../../services/auth';
 export class Login {
   email: string = '';
   password: string = '';
+  rememberMe: boolean = false;
+  showPassword: boolean = false;
   isLoading: boolean = false;
   errorMessage: string = '';
+  successMessage: string = '';
 
   constructor(private auth: Auth, private router: Router) {}
 
@@ -26,18 +29,22 @@ export class Login {
 
     this.isLoading = true;
     this.errorMessage = '';
+    this.successMessage = '';
 
     this.auth.login(this.email, this.password).then(result => {
       this.isLoading = false;
 
       if (result.success && result.role) {
-        this.redirectBasedOnRole(result.role);
+        this.successMessage = '¡Inicio de sesión exitoso! Redirigiendo...';
+        setTimeout(() => {
+          this.redirectBasedOnRole(result.role as UserRole);
+        }, 1000);
       } else {
-        this.errorMessage = 'Credenciales inválidas';
+        this.errorMessage = 'Credenciales inválidas. Verifica tu email y contraseña.';
       }
     }).catch(() => {
       this.isLoading = false;
-      this.errorMessage = 'Error de conexión';
+      this.errorMessage = 'Error de conexión. Inténtalo de nuevo.';
     });
   }
 
@@ -47,6 +54,7 @@ export class Login {
         this.router.navigate(['/admin']);
         break;
       case 'staff':
+      case 'cocinero':
         this.router.navigate(['/pos']);
         break;
       case 'customer':
@@ -54,5 +62,22 @@ export class Login {
         this.router.navigate(['/']);
         break;
     }
+  }
+
+  togglePasswordVisibility() {
+    this.showPassword = !this.showPassword;
+    const passwordInput = document.getElementById('password') as HTMLInputElement;
+    if (passwordInput) {
+      passwordInput.type = this.showPassword ? 'text' : 'password';
+    }
+  }
+
+  forgotPassword() {
+    // TODO: Implement forgot password functionality
+    alert('Funcionalidad de recuperación de contraseña próximamente disponible.');
+  }
+
+  goToRegister() {
+    this.router.navigate(['/register']);
   }
 }

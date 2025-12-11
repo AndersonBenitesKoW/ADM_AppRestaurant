@@ -2,13 +2,13 @@
 /* Based on Bootstrap 5.3+ variables override system */
 
 // 1. Import Bootstrap functions first
-@import "functions";
+@import "../../../../node_modules/bootstrap/scss/functions";
 
 // 2. Define custom variables
 $primary: #E74C3C;
 $secondary: #F39C12;
 $success: #27AE60;
-$info: #3498DB;
+$info: #E74C3C;  // Changed to match primary for no blue
 $warning: #F1C40F;
 $danger: #C0392B;
 $light: #ECF0F1;
@@ -28,7 +28,7 @@ $box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
 $box-shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.15);
 
 // 3. Import Bootstrap core
-@import "bootstrap/scss/bootstrap";
+@import "../../../../node_modules/bootstrap/scss/bootstrap";
 
 // 4. Custom component styles
 .menu-card {

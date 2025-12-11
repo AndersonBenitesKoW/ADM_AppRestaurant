@@ -1,158 +1,458 @@
-<!-- Hero Section -->
-<section class="hero-section">
+<!-- Enhanced Hero Section with Advanced Interactions -->
+<section class="hero-section position-relative overflow-hidden">
+  <!-- Dynamic Background -->
   <div class="hero-background">
-    <div class="hero-overlay"></div>
+    <div class="hero-gradient"></div>
     <div class="hero-pattern"></div>
-    <div class="floating-elements">
-      <div class="floating-shape shape-1"></div>
-      <div class="floating-shape shape-2"></div>
-      <div class="floating-shape shape-3"></div>
+    <div class="animated-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+      <div class="shape shape-4"></div>
     </div>
   </div>
 
+
+  <!-- Main Hero Content -->
   <div class="container position-relative">
-    <div class="row align-items-center min-vh-100">
-      <div class="col-lg-6">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <i class="fas fa-crown text-warning me-2"></i>
-            <span>Premio Mejor Restaurante 2024</span>
+    <div class="row align-items-center min-vh-100 py-5">
+      <div class="col-lg-7">
+        <div class="hero-content animate__animated animate__fadeInLeft">
+          <!-- Award Badge -->
+          <div class="award-badge mb-4">
+            <div class="badge-icon">
+              <i class="fas fa-trophy text-warning"></i>
+            </div>
+            <div class="badge-content">
+              <div class="badge-title">Premio Mejor Restaurante 2024</div>
+              <div class="badge-subtitle">Reconocido por la Asociación Gastronómica</div>
+            </div>
           </div>
-          <h1 class="hero-title">
-            <span class="hero-title-main">Sabores del Perú</span>
-            <span class="hero-title-accent">Auténtica Gastronomía</span>
+
+          <!-- Main Title -->
+          <h1 class="hero-title mb-4">
+            <span class="title-line">
+              <span class="title-word">Sabores</span>
+              <span class="title-accent">del Perú</span>
+            </span>
+            <span class="subtitle-line">Auténtica Gastronomía Peruana</span>
           </h1>
-          <p class="hero-description">
+
+          <!-- Description -->
+          <p class="hero-description mb-5">
             Descubre la esencia de la cocina peruana en un ambiente moderno y acogedor.
-            Cada plato cuenta una historia de tradición, pasión y sabores inolvidables.
+            Cada plato cuenta una historia de tradición, pasión y sabores inolvidables que
+            te transportarán a través de los Andes y las costas del Perú.
           </p>
-          <div class="hero-actions">
-            <button class="btn btn-primary-custom btn-lg" (click)="onViewMenu()">
-              <span class="btn-icon">
-                <i class="fas fa-utensils"></i>
-              </span>
-              <span class="btn-text">Explorar Menú</span>
-              <span class="btn-arrow">
-                <i class="fas fa-arrow-right"></i>
+
+          <!-- Action Buttons -->
+          <div class="hero-actions mb-5">
+            <button class="btn btn-primary btn-lg me-3 mb-3 animate__animated animate__pulse animate__infinite"
+                    (click)="onViewMenu()">
+              <span class="btn-content">
+                <i class="fas fa-utensils me-2"></i>
+                Explorar Menú
+                <i class="fas fa-arrow-right ms-2"></i>
               </span>
             </button>
-            <button class="btn btn-secondary-custom btn-lg" (click)="onReserveTable()">
-              <span class="btn-icon">
-                <i class="fas fa-calendar-check"></i>
-              </span>
-              <span class="btn-text">Reservar Mesa</span>
+            <button class="btn btn-outline-light btn-lg mb-3" (click)="onReserveTable()">
+              <i class="fas fa-calendar-check me-2"></i>
+              Reservar Mesa
             </button>
           </div>
+
+          <!-- Statistics -->
           <div class="hero-stats">
-            <div class="stat-item">
-              <div class="stat-number">500+</div>
-              <div class="stat-label">Clientes Satisfechos</div>
+            <div class="stat-item" data-bs-toggle="tooltip" title="Clientes satisfechos">
+              <div class="stat-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-content">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Clientes</div>
+              </div>
             </div>
-            <div class="stat-item">
-              <div class="stat-number">50+</div>
-              <div class="stat-label">Platos Tradicionales</div>
+            <div class="stat-item" data-bs-toggle="tooltip" title="Platos tradicionales">
+              <div class="stat-icon">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <div class="stat-content">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Platos</div>
+              </div>
             </div>
-            <div class="stat-item">
-              <div class="stat-number">10+</div>
-              <div class="stat-label">Años de Experiencia</div>
+            <div class="stat-item" data-bs-toggle="tooltip" title="Años de experiencia">
+              <div class="stat-icon">
+                <i class="fas fa-award"></i>
+              </div>
+              <div class="stat-content">
+                <div class="stat-number">10+</div>
+                <div class="stat-label">Años</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="col-lg-6">
-        <div class="hero-visual">
-          <div class="hero-image-wrapper">
-            <img src="/assets/hero-dish.jpg" alt="Plato principal peruano" class="hero-image"
-                 onerror="this.src='/assets/default-food.jpg'">
-            <div class="image-glow"></div>
-            <div class="image-particles">
-              <div class="particle particle-1"></div>
-              <div class="particle particle-2"></div>
-              <div class="particle particle-3"></div>
+
+      <div class="col-lg-5">
+        <div class="hero-visual animate__animated animate__fadeInRight">
+          <!-- Main Dish Image -->
+          <div class="hero-image-container">
+            <div class="image-wrapper">
+              <img src="/assets/hero-dish.jpg" alt="Plato principal peruano" class="hero-image"
+                   onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE1MCIgcj0iNDAiIGZpbGw9IiM4QjQ1MTMiIG9wYWNpdHk9IjAuMSIvPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjMwIiBmaWxsPSIjRjM5QzEyIiBvcGFjaXR5PSIwLjA4Ii8+Cjx0ZXh0IHg9IjIwMCIgeT0iMjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNkM3NTdkIiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iQXJpYWwiPkltYWdlbiBkZSBwbGF0byBwZXJ1YW5vPC90ZXh0Pgo8L3N2Zz4='">
+              <div class="image-overlay"></div>
+              <div class="image-glow"></div>
+            </div>
+
+            <!-- Floating Cards -->
+            <div class="floating-card card-1">
+              <div class="card-icon">
+                <i class="fas fa-star text-warning"></i>
+              </div>
+              <div class="card-content">
+                <div class="card-title">5.0</div>
+                <div class="card-subtitle">Calificación</div>
+              </div>
+            </div>
+
+            <div class="floating-card card-2">
+              <div class="card-icon">
+                <i class="fas fa-clock text-info"></i>
+              </div>
+              <div class="card-content">
+                <div class="card-title">15-20min</div>
+                <div class="card-subtitle">Tiempo de espera</div>
+              </div>
+            </div>
+
+            <div class="floating-card card-3">
+              <div class="card-icon">
+                <i class="fas fa-map-marker-alt text-danger"></i>
+              </div>
+              <div class="card-content">
+                <div class="card-title">Centro</div>
+                <div class="card-subtitle">Ubicación</div>
+              </div>
             </div>
           </div>
-          <div class="hero-features">
-            <div class="feature-item">
-              <i class="fas fa-leaf"></i>
-              <span>100% Fresco</span>
-            </div>
-            <div class="feature-item">
-              <i class="fas fa-heart"></i>
-              <span>Hecho con Amor</span>
-            </div>
-            <div class="feature-item">
-              <i class="fas fa-star"></i>
-              <span>Calidad Premium</span>
-            </div>
+
+          <!-- Feature Pills -->
+          <div class="feature-pills mt-4">
+            <span class="pill pill-primary">
+              <i class="fas fa-leaf me-1"></i> 100% Fresco
+            </span>
+            <span class="pill pill-success">
+              <i class="fas fa-heart me-1"></i> Hecho con Amor
+            </span>
+            <span class="pill pill-warning">
+              <i class="fas fa-star me-1"></i> Calidad Premium
+            </span>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Scroll Indicator -->
   <div class="scroll-indicator">
     <div class="scroll-mouse">
       <div class="scroll-wheel"></div>
+    </div>
+    <div class="scroll-arrows">
+      <i class="fas fa-chevron-down"></i>
+      <i class="fas fa-chevron-down"></i>
     </div>
     <div class="scroll-text">Desplázate para explorar</div>
   </div>
 </section>
 
-<!-- Features Section -->
-<section class="py-5 bg-light">
-  <div class="container">
+<!-- Enhanced Features Section with Interactive Elements -->
+<section class="features-section py-5 position-relative overflow-hidden">
+  <div class="features-bg-pattern"></div>
+  <div class="container position-relative">
+    <!-- Section Header -->
     <div class="row justify-content-center mb-5">
       <div class="col-lg-8 text-center">
-        <h2 class="display-5 fw-bold text-primary mb-3">¿Por qué elegirnos?</h2>
-        <p class="lead text-muted">Experiencia culinaria excepcional con atención personalizada</p>
+        <div class="section-badge mb-3">
+          <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">
+            <i class="fas fa-star me-1"></i> Nuestra Excelencia
+          </span>
+        </div>
+        <h2 class="display-4 fw-bold text-primary mb-3 animate__animated animate__fadeInUp">
+          ¿Por qué elegir <span class="text-warning">Sabores del Perú</span>?
+        </h2>
+        <p class="lead text-muted animate__animated animate__fadeInUp animate__delay-1s">
+          Experiencia culinaria excepcional con atención personalizada y pasión por la gastronomía peruana
+        </p>
       </div>
     </div>
 
+    <!-- Interactive Feature Cards -->
     <div class="row g-4">
       <div class="col-md-6 col-lg-3">
-        <div class="card feature-card h-100 border-0 shadow-sm text-center card-hover">
-          <div class="card-body p-4">
-            <div class="feature-icon mb-3">
-              <i class="fas fa-leaf fa-3x text-success"></i>
+        <div class="feature-card-modern h-100 animate__animated animate__fadeInUp"
+             data-bs-toggle="modal"
+             data-bs-target="#featureModal1">
+          <div class="card-front">
+            <div class="feature-icon-wrapper">
+              <div class="feature-icon-bg bg-success-subtle"></div>
+              <i class="fas fa-leaf feature-icon text-success"></i>
             </div>
-            <h5 class="card-title fw-bold">Ingredientes Frescos</h5>
-            <p class="card-text text-muted">Utilizamos solo los mejores ingredientes frescos y locales para garantizar calidad excepcional.</p>
+            <h5 class="card-title fw-bold text-dark">Ingredientes Frescos</h5>
+            <p class="card-text text-muted">Utilizamos solo los mejores ingredientes frescos y locales</p>
+            <div class="card-indicator">
+              <i class="fas fa-plus-circle"></i>
+            </div>
           </div>
+          <div class="card-hover-effect"></div>
         </div>
       </div>
 
       <div class="col-md-6 col-lg-3">
-        <div class="card feature-card h-100 border-0 shadow-sm text-center card-hover">
-          <div class="card-body p-4">
-            <div class="feature-icon mb-3">
-              <i class="fas fa-chef-hat fa-3x text-warning"></i>
+        <div class="feature-card-modern h-100 animate__animated animate__fadeInUp animate__delay-1s"
+             data-bs-toggle="modal"
+             data-bs-target="#featureModal2">
+          <div class="card-front">
+            <div class="feature-icon-wrapper">
+              <div class="feature-icon-bg bg-warning-subtle"></div>
+              <i class="fas fa-chef-hat feature-icon text-warning"></i>
             </div>
-            <h5 class="card-title fw-bold">Chefs Expertos</h5>
-            <p class="card-text text-muted">Nuestro equipo de chefs con años de experiencia crea platos tradicionales con toques modernos.</p>
+            <h5 class="card-title fw-bold text-dark">Chefs Expertos</h5>
+            <p class="card-text text-muted">Equipo de chefs con años de experiencia y pasión</p>
+            <div class="card-indicator">
+              <i class="fas fa-plus-circle"></i>
+            </div>
           </div>
+          <div class="card-hover-effect"></div>
         </div>
       </div>
 
       <div class="col-md-6 col-lg-3">
-        <div class="card feature-card h-100 border-0 shadow-sm text-center card-hover">
-          <div class="card-body p-4">
-            <div class="feature-icon mb-3">
-              <i class="fas fa-clock fa-3x text-info"></i>
+        <div class="feature-card-modern h-100 animate__animated animate__fadeInUp animate__delay-2s"
+             data-bs-toggle="modal"
+             data-bs-target="#featureModal3">
+          <div class="card-front">
+            <div class="feature-icon-wrapper">
+              <div class="feature-icon-bg bg-info-subtle"></div>
+              <i class="fas fa-clock feature-icon text-info"></i>
             </div>
-            <h5 class="card-title fw-bold">Servicio Rápido</h5>
-            <p class="card-text text-muted">Atención eficiente y amable para que disfrutes de tu comida sin demoras innecesarias.</p>
+            <h5 class="card-title fw-bold text-dark">Servicio Rápido</h5>
+            <p class="card-text text-muted">Atención eficiente sin comprometer la calidad</p>
+            <div class="card-indicator">
+              <i class="fas fa-plus-circle"></i>
+            </div>
           </div>
+          <div class="card-hover-effect"></div>
         </div>
       </div>
 
       <div class="col-md-6 col-lg-3">
-        <div class="card feature-card h-100 border-0 shadow-sm text-center card-hover">
-          <div class="card-body p-4">
-            <div class="feature-icon mb-3">
-              <i class="fas fa-heart fa-3x text-danger"></i>
+        <div class="feature-card-modern h-100 animate__animated animate__fadeInUp animate__delay-3s"
+             data-bs-toggle="modal"
+             data-bs-target="#featureModal4">
+          <div class="card-front">
+            <div class="feature-icon-wrapper">
+              <div class="feature-icon-bg bg-danger-subtle"></div>
+              <i class="fas fa-heart feature-icon text-danger"></i>
             </div>
-            <h5 class="card-title fw-bold">Ambiente Acogedor</h5>
-            <p class="card-text text-muted">Espacios diseñados para crear momentos especiales con familia y amigos.</p>
+            <h5 class="card-title fw-bold text-dark">Ambiente Acogedor</h5>
+            <p class="card-text text-muted">Espacios diseñados para momentos especiales</p>
+            <div class="card-indicator">
+              <i class="fas fa-plus-circle"></i>
+            </div>
+          </div>
+          <div class="card-hover-effect"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics Counter -->
+    <div class="row justify-content-center mt-5">
+      <div class="col-lg-10">
+        <div class="stats-counter bg-white rounded-4 shadow-lg p-4">
+          <div class="row text-center g-4">
+            <div class="col-md-3">
+              <div class="counter-item">
+                <div class="counter-number text-primary fw-bold fs-1" data-target="500">0</div>
+                <div class="counter-label text-muted">Clientes Satisfechos</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="counter-item">
+                <div class="counter-number text-success fw-bold fs-1" data-target="50">0</div>
+                <div class="counter-label text-muted">Platos Tradicionales</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="counter-item">
+                <div class="counter-number text-warning fw-bold fs-1" data-target="10">0</div>
+                <div class="counter-label text-muted">Años de Experiencia</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="counter-item">
+                <div class="counter-number text-info fw-bold fs-1" data-target="25">0</div>
+                <div class="counter-label text-muted">Premios Ganados</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature Detail Modals -->
+  <div class="modal fade" id="featureModal1" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title">
+            <i class="fas fa-leaf me-2"></i>Ingredientes Frescos
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <img src="/assets/fresh-ingredients.jpg" alt="Ingredientes frescos" class="img-fluid rounded"
+                   onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjNGNEY2Ii8+Cjx0ZXh0IHg9IjE1MCIgeT0iMTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNkM3NTdkIiBmb250LXNpemU9IjE0Ij5JbmdyZWRpZW50ZXMgRnJlc2NvczwvdGV4dD4KPC9zdmc+'">
+            </div>
+            <div class="col-md-6">
+              <h6>Compromiso con la Calidad</h6>
+              <p>Seleccionamos personalmente cada ingrediente de proveedores locales certificados, asegurando la máxima frescura y calidad en cada plato.</p>
+              <ul class="list-unstyled">
+                <li><i class="fas fa-check text-success me-2"></i> Pescado fresco diario</li>
+                <li><i class="fas fa-check text-success me-2"></i> Verduras de temporada</li>
+                <li><i class="fas fa-check text-success me-2"></i> Especias importadas</li>
+                <li><i class="fas fa-check text-success me-2"></i> Aceites premium</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="featureModal2" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-warning text-dark">
+          <h5 class="modal-title">
+            <i class="fas fa-chef-hat me-2"></i>Chefs Expertos
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <img src="/assets/chef-team.jpg" alt="Equipo de chefs" class="img-fluid rounded"
+                   onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjNGNEY2Ii8+Cjx0ZXh0IHg9IjE1MCIgeT0iMTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNkM3NTdkIiBmb250LXNpemU9IjE0Ij5FcXVpcG8gZGUgQ2hlZnM8L3RleHQ+Cjwvc3ZnPg=='">
+            </div>
+            <div class="col-md-6">
+              <h6>Nuestro Equipo Maestro</h6>
+              <p>Chefs con más de 15 años de experiencia combinando técnicas tradicionales peruanas con innovación culinaria moderna.</p>
+              <div class="chef-credentials">
+                <div class="credential-item mb-2">
+                  <i class="fas fa-graduation-cap text-primary me-2"></i>
+                  <span>Formación en escuelas culinarias reconocidas</span>
+                </div>
+                <div class="credential-item mb-2">
+                  <i class="fas fa-trophy text-warning me-2"></i>
+                  <span>Premios gastronómicos nacionales</span>
+                </div>
+                <div class="credential-item">
+                  <i class="fas fa-globe text-success me-2"></i>
+                  <span>Experiencia internacional</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="featureModal3" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-info text-white">
+          <h5 class="modal-title">
+            <i class="fas fa-clock me-2"></i>Servicio Rápido
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="service-efficiency">
+            <div class="efficiency-metrics row text-center">
+              <div class="col-md-4">
+                <div class="metric-circle bg-primary text-white mx-auto mb-3">
+                  <div class="metric-number">15</div>
+                  <div class="metric-unit">min</div>
+                </div>
+                <h6>Tiempo Promedio</h6>
+                <small class="text-muted">Para entradas</small>
+              </div>
+              <div class="col-md-4">
+                <div class="metric-circle bg-success text-white mx-auto mb-3">
+                  <div class="metric-number">25</div>
+                  <div class="metric-unit">min</div>
+                </div>
+                <h6>Platos Principales</h6>
+                <small class="text-muted">Tiempo óptimo</small>
+              </div>
+              <div class="col-md-4">
+                <div class="metric-circle bg-warning text-white mx-auto mb-3">
+                  <div class="metric-number">10</div>
+                  <div class="metric-unit">min</div>
+                </div>
+                <h6>Postres</h6>
+                <small class="text-muted">Preparación rápida</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="featureModal4" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title">
+            <i class="fas fa-heart me-2"></i>Ambiente Acogedor
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-6">
+              <img src="/assets/restaurant-ambiance.jpg" alt="Ambiente del restaurante" class="img-fluid rounded"
+                   onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjNGNEY2Ii8+Cjx0ZXh0IHg9IjE1MCIgeT0iMTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNkM3NTdkIiBmb250LXNpemU9IjE0Ij5BbWJpZW50ZSBBY29nZWRvcjwvdGV4dD4KPC9zdmc+'">
+            </div>
+            <div class="col-md-6">
+              <h6>Diseño Pensado para Ti</h6>
+              <p>Espacios cuidadosamente diseñados para crear experiencias memorables, desde cenas románticas hasta celebraciones familiares.</p>
+              <div class="ambiance-features">
+                <div class="feature-item mb-3">
+                  <i class="fas fa-music text-primary me-2"></i>
+                  <span>Música ambiental curada</span>
+                </div>
+                <div class="feature-item mb-3">
+                  <i class="fas fa-lightbulb text-warning me-2"></i>
+                  <span>Iluminación cálida y acogedora</span>
+                </div>
+                <div class="feature-item mb-3">
+                  <i class="fas fa-couch text-success me-2"></i>
+                  <span>Asientos confortables</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-wifi text-info me-2"></i>
+                  <span>WiFi gratuito</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

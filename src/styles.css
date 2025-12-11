@@ -1,1 +1,14 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* CSS Variables for the application */
+:root {
+  --primary-orange: #F39C12;      /* Naranja vibrante */
+  --secondary-yellow: #F1C40F;    /* Amarillo */
+  --dark-black: #2C3E50;          /* Texto oscuro */
+  --success-green: #27AE60;       /* Verde para éxito */
+  --danger-red: #C0392B;          /* Rojo para errores */
+  --warning-yellow: #F39C12;      /* Amarillo para advertencias */
+  --info-blue: #3498DB;           /* Azul para información */
+  --light-bg: #ECF0F1;            /* Fondo claro */
+  --dark-bg: #34495E;             /* Fondo oscuro */
+}

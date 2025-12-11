@@ -3,6 +3,12 @@ import { RouterModule, Routes } from '@angular/router';
 import { AdminLayoutComponent } from '../../layouts/admin-layout/admin-layout';
 import { Dashboard } from './dashboard/dashboard';
 import { MenuManagement } from './menu-management/menu-management';
+import { UserManagement } from './user-management/user-management';
+import { CustomerManagement } from './customer-management/customer-management';
+import { BranchManagement } from './branch-management/branch-management';
+import { MenuCategoryManagement } from './menu-category-management/menu-category-management';
+import { PromotionManagement } from './promotion-management/promotion-management';
+import { TableManagement } from './table-management/table-management';
 
 export const routes: Routes = [
   {
@@ -11,6 +17,12 @@ export const routes: Routes = [
     children: [
       { path: 'dashboard', component: Dashboard },
       { path: 'menu-management', component: MenuManagement },
+      { path: 'user-management', component: UserManagement },
+      { path: 'customer-management', component: CustomerManagement },
+      { path: 'branch-management', component: BranchManagement },
+      { path: 'menu-category-management', component: MenuCategoryManagement },
+      { path: 'promotion-management', component: PromotionManagement },
+      { path: 'table-management', component: TableManagement },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   }

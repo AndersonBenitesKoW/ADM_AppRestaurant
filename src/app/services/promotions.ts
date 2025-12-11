@@ -17,9 +17,11 @@ export class PromotionsService {
 
   getActivePromotions(): Observable<Promotion[]> {
     return new Observable(observer => {
+      const now = new Date();
       const promotions = this.promotionsSubject.value.filter(promo =>
         promo.active &&
-        new Date(promo.endDate) > new Date()
+        promo.startDate <= now &&
+        promo.endDate > now
       );
       observer.next(promotions);
       observer.complete();

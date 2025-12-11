@@ -17,8 +17,14 @@ export class HomeComponent implements OnInit {
     // Initialize carousel auto-play
     this.initCarousel();
 
+    // Initialize counter animations
+    this.initCounters();
+
     // Show welcome notification
     this.showWelcomeToast();
+
+    // Initialize tooltips
+    this.initTooltips();
   }
 
   onViewMenu() {
@@ -73,7 +79,52 @@ export class HomeComponent implements OnInit {
     }, 2000);
   }
 
-  private showToast(title: string, message: string, type: 'success' | 'warning' | 'error' = 'success'): void {
+  private initCounters(): void {
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          this.animateCounters();
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const counterSection = document.querySelector('.stats-counter');
+    if (counterSection) {
+      counterObserver.observe(counterSection);
+    }
+  }
+
+  private animateCounters(): void {
+    const counters = document.querySelectorAll('.counter-number[data-target]');
+
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-target') || '0');
+      const duration = 2000; // 2 seconds
+      const step = target / (duration / 16); // 60fps
+      let current = 0;
+
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          counter.textContent = target.toString();
+          clearInterval(timer);
+        } else {
+          counter.textContent = Math.floor(current).toString();
+        }
+      }, 16);
+    });
+  }
+
+  private initTooltips(): void {
+    // Initialize Bootstrap tooltips
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new (window as any).bootstrap.Tooltip(tooltipTriggerEl);
+    });
+  }
+
+  private showToast(title: string, message?: string, type: 'success' | 'warning' | 'error' = 'success'): void {
     const toastContainer = document.querySelector('.toast-container');
     if (!toastContainer) return;
 
@@ -85,9 +136,7 @@ export class HomeComponent implements OnInit {
           <strong class="me-auto">${title}</strong>
           <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
         </div>
-        <div class="toast-body">
-          ${message}
-        </div>
+        ${message ? `<div class="toast-body">${message}</div>` : ''}
       </div>
     `;
 

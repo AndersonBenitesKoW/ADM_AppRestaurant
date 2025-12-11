@@ -4,8 +4,8 @@ export interface Branch {
   name: string;
   address: string;
   phone: string;
-  openingHours: { [key: string]: { open: string; close: string } }; // e.g., { 'monday': { open: '09:00', close: '22:00' } }
-  status: 'active' | 'inactive';
+  openingHours: Record<string, string>; // e.g., { 'monday': '11:00-22:00' }
+  status: string;
   createdAt: Date;
   updatedAt: Date;
 }

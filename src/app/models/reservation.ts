@@ -7,7 +7,7 @@ export interface Reservation {
   date: string; // YYYY-MM-DD
   time: string; // HH:MM
   peopleCount: number;
-  notes?: string;
-  status: 'pending' | 'confirmed' | 'cancelled' | 'completed';
+  notes: string;
+  status: string;
   createdAt: Date;
 }

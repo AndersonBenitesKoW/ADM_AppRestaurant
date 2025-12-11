@@ -1,25 +1,26 @@
 export interface Order {
   id: string;
-  customerId?: string;
-  tableId?: string;
+  restaurantId: string;
   branchId: string;
+  tableId: string | null;
+  customerId: string | null;
+  type: string;
+  status: string;
   items: OrderItem[];
-  status: 'pending' | 'confirmed' | 'preparing' | 'ready' | 'delivered' | 'cancelled';
-  type: 'dine_in' | 'takeout' | 'delivery';
+  subtotal: number;
+  tax: number;
   total: number;
-  paymentMethod?: string;
-  notes?: string;
-  scheduledTime?: Date;
+  paymentMethod: string;
+  paymentStatus: string;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export interface OrderItem {
-  menuItemId: string;
+  itemId: string;
   name: string;
-  quantity: number;
   price: number;
-  variants?: string[];
-  modifiers?: string[];
-  notes?: string;
+  qty: number;
+  modifiers: any[];
+  notes: string;
 }

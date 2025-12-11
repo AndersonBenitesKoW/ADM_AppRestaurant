@@ -25,8 +25,9 @@ export class MenuManagement implements OnInit {
     name: '',
     description: '',
     price: 0,
+    image: '',
     categoryId: '',
-    available: true,
+    isAvailable: true,
     tags: []
   };
 
@@ -114,14 +115,15 @@ export class MenuManagement implements OnInit {
       name: '',
       description: '',
       price: 0,
+      image: '',
       categoryId: '',
-      available: true,
+      isAvailable: true,
       tags: []
     };
   }
 
   toggleAvailability(item: MenuItem) {
-    item.available = !item.available;
+    item.isAvailable = !item.isAvailable;
     console.log('Toggling availability:', item);
     // TODO: Call service update method
   }

@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { PublicLayoutComponent } from '../../layouts/public-layout/public-layout';
 import { HomeComponent } from './home/home';
 import { Login } from './login/login';
+import { Register } from './register/register';
 import { Menu } from './menu/menu';
 import { Dishes } from './dishes/dishes';
 import { Reservations } from './reservations/reservations';
@@ -19,6 +20,10 @@ export const routes: Routes = [
       {
         path: 'login',
         component: Login
+      },
+      {
+        path: 'register',
+        component: Register
       },
       {
         path: 'menu',

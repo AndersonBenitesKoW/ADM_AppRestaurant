@@ -1,55 +1,206 @@
 <div class="orders-container">
-  <h2>Gestión de Pedidos</h2>
-
-  <div class="filters">
-    <label for="status-filter">Filtrar por estado:</label>
-    <select id="status-filter" [(ngModel)]="selectedStatus" (change)="applyFilter()">
-      <option *ngFor="let option of statusOptions" [value]="option.value">
-        {{option.label}}
-      </option>
-    </select>
+  <div class="orders-header">
+    <h2>Gestión de Pedidos</h2>
+    <div class="header-stats">
+      <div class="stat-card">
+        <span class="stat-number">{{getOrdersCount('pending')}}</span>
+        <span class="stat-label">Pendientes</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{getOrdersCount('preparing')}}</span>
+        <span class="stat-label">Preparando</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{getOrdersCount('ready')}}</span>
+        <span class="stat-label">Listos</span>
+      </div>
+    </div>
   </div>
 
-  <div class="orders-grid">
-    <div *ngFor="let order of filteredOrders" class="order-card">
-      <div class="order-header">
-        <h3>Pedido #{{order.id.slice(-6)}}</h3>
-        <span class="order-status" [style.background-color]="getStatusColor(order.status)">
-          {{getStatusLabel(order.status)}}
-        </span>
+  <div class="filters-section">
+    <div class="filters">
+      <div class="filter-group">
+        <label for="status-filter">Filtrar por estado:</label>
+        <select id="status-filter" [(ngModel)]="selectedStatus" (change)="applyFilter()">
+          <option *ngFor="let option of statusOptions" [value]="option.value">
+            {{option.label}}
+          </option>
+        </select>
       </div>
-
-      <div class="order-info">
-        <p><strong>Tipo:</strong> {{getTypeLabel(order.type)}}</p>
-        <p><strong>Total:</strong> S/ {{order.total.toFixed(2)}}</p>
-        <p><strong>Fecha:</strong> {{order.createdAt | date:'short'}}</p>
-        <p *ngIf="order.tableId"><strong>Mesa:</strong> {{order.tableId}}</p>
-      </div>
-
-      <div class="order-items">
-        <h4>Items:</h4>
-        <ul>
-          <li *ngFor="let item of order.items">
-            {{item.quantity}}x {{item.name}} - S/ {{(item.price * item.quantity).toFixed(2)}}
-          </li>
-        </ul>
-      </div>
-
-      <div class="order-actions">
-        <select *ngIf="order.status !== 'delivered' && order.status !== 'cancelled'"
-                (change)="updateOrderStatus(order.id, $any($event.target).value)">
-          <option value="" disabled selected>Cambiar estado</option>
-          <option value="confirmed" *ngIf="order.status === 'pending'">Confirmar</option>
-          <option value="preparing" *ngIf="['pending', 'confirmed'].includes(order.status)">Preparar</option>
-          <option value="ready" *ngIf="['pending', 'confirmed', 'preparing'].includes(order.status)">Marcar como listo</option>
-          <option value="delivered" *ngIf="['ready'].includes(order.status)">Entregar</option>
-          <option value="cancelled" *ngIf="!['delivered', 'cancelled'].includes(order.status)">Cancelar</option>
+      <div class="filter-group">
+        <label for="type-filter">Tipo de pedido:</label>
+        <select id="type-filter" [(ngModel)]="selectedType" (change)="applyFilter()">
+          <option value="all">Todos</option>
+          <option value="dine_in">Comer aquí</option>
+          <option value="takeout">Para llevar</option>
+          <option value="delivery">Domicilio</option>
         </select>
       </div>
     </div>
   </div>
 
+  <div class="orders-grid">
+    <div *ngFor="let order of filteredOrders"
+         class="order-card"
+         [class.priority]="isPriorityOrder(order)"
+         [class.urgent]="isUrgentOrder(order)">
+
+      <!-- Order Header -->
+      <div class="order-header">
+        <div class="order-title">
+          <h3>Pedido #{{order.id.slice(-6)}}</h3>
+          <div class="order-badges">
+            <span class="order-type-badge" [class]="'type-' + order.type">
+              {{getTypeLabel(order.type)}}
+            </span>
+            <span *ngIf="isPriorityOrder(order)" class="priority-badge">PRIORIDAD</span>
+          </div>
+        </div>
+        <div class="order-status-section">
+          <span class="order-status" [style.background-color]="getStatusColor(order.status)">
+            {{getStatusLabel(order.status)}}
+          </span>
+          <div class="order-timer" *ngIf="order.status === 'preparing'">
+            <span class="timer-label">Tiempo:</span>
+            <span class="timer-value">{{getElapsedTime(order)}}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer & Table Info -->
+      <div class="order-meta">
+        <div class="meta-section">
+          <div class="meta-item" *ngIf="order.tableId">
+            <i class="fas fa-chair"></i>
+            <span>Mesa {{order.tableId}}</span>
+          </div>
+          <div class="meta-item">
+            <i class="fas fa-clock"></i>
+            <span>{{order.createdAt | date:'short'}}</span>
+          </div>
+          <div class="meta-item" *ngIf="order.customerId">
+            <i class="fas fa-user"></i>
+            <span>Cliente registrado</span>
+          </div>
+        </div>
+        <div class="order-total">
+          <span class="total-label">Total:</span>
+          <span class="total-amount">S/ {{order.total.toFixed(2)}}</span>
+        </div>
+      </div>
+
+      <!-- Order Items -->
+      <div class="order-items">
+        <h4>Items del Pedido</h4>
+        <div class="items-list">
+          <div *ngFor="let item of order.items" class="order-item">
+            <div class="item-main">
+              <div class="item-quantity">{{item.qty}}x</div>
+              <div class="item-details">
+                <div class="item-name">{{item.name}}</div>
+                <div class="item-price">S/ {{(item.price * item.qty).toFixed(2)}}</div>
+              </div>
+            </div>
+            <div class="item-extras" *ngIf="(item.modifiers && item.modifiers.length > 0) || item.notes">
+              <div class="item-modifiers" *ngIf="item.modifiers && item.modifiers.length > 0">
+                <small *ngFor="let modifier of item.modifiers">{{modifier.name}} (+S/{{modifier.price || 0}})</small>
+              </div>
+              <div class="item-notes" *ngIf="item.notes">
+                <small><i class="fas fa-sticky-note"></i> {{item.notes}}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span>S/ {{order.subtotal.toFixed(2)}}</span>
+        </div>
+        <div class="summary-row" *ngIf="order.tax > 0">
+          <span>IGV (18%):</span>
+          <span>S/ {{order.tax.toFixed(2)}}</span>
+        </div>
+        <div class="summary-row total-row">
+          <span><strong>Total:</strong></span>
+          <span><strong>S/ {{order.total.toFixed(2)}}</strong></span>
+        </div>
+      </div>
+
+      <!-- Payment Info -->
+      <div class="payment-info" *ngIf="order.paymentMethod">
+        <div class="payment-details">
+          <span class="payment-method">
+            <i class="fas fa-credit-card"></i>
+            {{getPaymentMethodLabel(order.paymentMethod)}}
+          </span>
+          <span class="payment-status" [class]="'status-' + order.paymentStatus">
+            {{getPaymentStatusLabel(order.paymentStatus)}}
+          </span>
+        </div>
+      </div>
+
+      <!-- Order Actions -->
+      <div class="order-actions">
+        <div class="action-buttons">
+          <button *ngIf="canConfirmOrder(order)"
+                  class="btn-action btn-confirm"
+                  (click)="updateOrderStatus(order.id, 'confirmed')">
+            <i class="fas fa-check"></i> Confirmar
+          </button>
+          <button *ngIf="canStartPreparing(order)"
+                  class="btn-action btn-prepare"
+                  (click)="updateOrderStatus(order.id, 'preparing')">
+            <i class="fas fa-utensils"></i> Preparar
+          </button>
+          <button *ngIf="canMarkReady(order)"
+                  class="btn-action btn-ready"
+                  (click)="updateOrderStatus(order.id, 'ready')">
+            <i class="fas fa-check-circle"></i> Listo
+          </button>
+          <button *ngIf="canDeliver(order)"
+                  class="btn-action btn-deliver"
+                  (click)="updateOrderStatus(order.id, 'delivered')">
+            <i class="fas fa-truck"></i> Entregar
+          </button>
+        </div>
+        <div class="action-select" *ngIf="order.status !== 'delivered' && order.status !== 'cancelled'">
+          <select (change)="updateOrderStatus(order.id, $any($event.target).value)">
+            <option value="" disabled selected>Más acciones</option>
+            <option value="cancelled" *ngIf="!['delivered', 'cancelled'].includes(order.status)">Cancelar pedido</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Order Timeline -->
+      <div class="order-timeline" *ngIf="order.status !== 'pending'">
+        <div class="timeline-item" [class.active]="['confirmed', 'preparing', 'ready', 'delivered'].includes(order.status)">
+          <i class="fas fa-check-circle"></i>
+          <span>Confirmado</span>
+        </div>
+        <div class="timeline-item" [class.active]="['preparing', 'ready', 'delivered'].includes(order.status)">
+          <i class="fas fa-utensils"></i>
+          <span>Preparando</span>
+        </div>
+        <div class="timeline-item" [class.active]="['ready', 'delivered'].includes(order.status)">
+          <i class="fas fa-check-circle"></i>
+          <span>Listo</span>
+        </div>
+        <div class="timeline-item" [class.active]="order.status === 'delivered'">
+          <i class="fas fa-truck"></i>
+          <span>Entregado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div *ngIf="filteredOrders.length === 0" class="no-orders">
-    <p>No hay pedidos con el filtro seleccionado.</p>
+    <div class="no-orders-content">
+      <i class="fas fa-clipboard-list"></i>
+      <h3>No hay pedidos</h3>
+      <p>No se encontraron pedidos con los filtros seleccionados.</p>
+    </div>
   </div>
 </div>
