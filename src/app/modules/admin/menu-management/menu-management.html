@@ -4,6 +4,14 @@
     <button class="btn-primary" (click)="addNewItem()">Agregar Plato</button>
   </div>
 
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
   <div class="filters">
     <div class="search-box">
       <input type="text" placeholder="Buscar platos..." [(ngModel)]="searchTerm" (input)="onSearch()">
@@ -48,7 +56,7 @@
 
           <div class="item-status">
             <label>
-              <input type="checkbox" [(ngModel)]="item.isAvailable" (change)="toggleAvailability(item)">
+              <input type="checkbox" [checked]="item.isAvailable" (change)="toggleAvailability(item)">
               Disponible
             </label>
           </div>
@@ -91,6 +99,7 @@
             <select id="category" [(ngModel)]="newItem.categoryId" name="categoryId" required>
               <option value="">Seleccionar categoría</option>
               <option *ngFor="let category of categories" [value]="category.id">{{category.name}}</option>
+              <option *ngIf="categories.length === 0" disabled>No hay categorías disponibles</option>
             </select>
           </div>
         </div>
@@ -101,15 +110,34 @@
         </div>
 
         <div class="form-group">
-          <label>
-            <input type="checkbox" [(ngModel)]="newItem.isAvailable" name="isAvailable">
+          <label for="tags">Etiquetas (separadas por comas)</label>
+          <input type="text" id="tags" [(ngModel)]="tagsString" name="tags" placeholder="nuevo, popular, recomendado">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="variants">Variantes (nombre:precio, separados por comas)</label>
+            <input type="text" id="variants" [(ngModel)]="variantsString" name="variants" placeholder="Grande:5.00, Pequeño:3.00">
+          </div>
+
+          <div class="form-group">
+            <label for="modifiers">Modificadores (nombre:precio, separados por comas)</label>
+            <input type="text" id="modifiers" [(ngModel)]="modifiersString" name="modifiers" placeholder="Extra queso:2.00, Sin cebolla:0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="isAvailable">
+            <input type="checkbox" id="isAvailable" [checked]="newItem.isAvailable" (change)="newItem.isAvailable = $event.target.checked" name="isAvailable">
             Disponible
           </label>
         </div>
 
         <div class="form-actions">
           <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancelar</button>
-          <button type="submit" class="btn-primary">Guardar</button>
+          <button type="submit" class="btn-primary" [disabled]="isLoading">
+            {{ isLoading ? 'Guardando...' : 'Guardar' }}
+          </button>
         </div>
       </form>
     </div>

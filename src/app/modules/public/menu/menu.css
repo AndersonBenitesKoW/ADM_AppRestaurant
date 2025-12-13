@@ -366,8 +366,8 @@
 }
 
 .menu-card .card-img-top {
-  height: 200px;
-  object-fit: cover;
+  height: 160px;
+  object-fit: contain;
   transition: transform 0.3s ease;
 }
 
@@ -376,19 +376,20 @@
 }
 
 .menu-card .card-body {
-  padding: 1.5rem;
+  padding: 1.25rem;
 }
 
 .menu-card .card-title {
   color: #2C3E50;
-  margin-bottom: 0.75rem;
-  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
 }
 
 .menu-card .card-text {
-  font-size: 0.9rem;
-  line-height: 1.5;
-  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
 }
 
 /* Price and Button */
@@ -400,15 +401,16 @@
 }
 
 .menu-card .price {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   color: var(--primary-orange);
   font-weight: 700;
 }
 
 .menu-card .btn {
-  border-radius: 25px;
-  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  padding: 0.4rem 0.8rem;
   font-weight: 600;
+  font-size: 0.9rem;
   transition: all 0.3s ease;
 }
 
@@ -587,5 +589,172 @@
   .menu-card,
   .search-filter-card {
     border: 2px solid #fff;
+  }
+}
+
+/* ===== ENHANCED MENU CARD STYLES ===== */
+.menu-image-container {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+}
+
+.menu-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.menu-card:hover .menu-image {
+  transform: scale(1.08);
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px 16px 0 0;
+}
+
+.overlay-content {
+  text-align: center;
+  color: white;
+}
+
+.overlay-text {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.menu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.menu-tags .badge {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+}
+
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Enhanced badge positioning */
+.menu-card .position-absolute {
+  z-index: 2;
+}
+
+.menu-card .bg-warning {
+  background: linear-gradient(45deg, #F39C12, #E67E22) !important;
+}
+
+.menu-card .bg-success {
+  background: linear-gradient(45deg, #27AE60, #2ECC71) !important;
+}
+
+.menu-card .bg-danger {
+  background: linear-gradient(45deg, #E74C3C, #C0392B) !important;
+}
+
+/* Enhanced button styles */
+.menu-card .btn-primary {
+  background: linear-gradient(45deg, #8B4513, #A0522D);
+  border: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.menu-card .btn-primary:hover {
+  background: linear-gradient(45deg, #A0522D, #8B4513);
+  transform: scale(1.05);
+}
+
+.menu-card .btn-secondary {
+  background: #6c757d;
+  border: none;
+  opacity: 0.8;
+}
+
+/* Enhanced responsive design */
+@media (max-width: 768px) {
+  .menu-image-container {
+    height: 140px;
+  }
+
+  .menu-card .card-body {
+    padding: 1rem;
+  }
+
+  .menu-card .card-title {
+    font-size: 0.95rem;
+  }
+
+  .menu-card .card-text {
+    font-size: 0.8rem;
+  }
+
+  .menu-card .price {
+    font-size: 1rem;
+  }
+
+  .menu-tags {
+    margin-bottom: 0.75rem;
+  }
+
+  .menu-tags .badge {
+    font-size: 0.65rem;
+    padding: 0.2rem 0.4rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .menu-image-container {
+    height: 120px;
+  }
+
+  .menu-card .card-body {
+    padding: 0.875rem;
+  }
+
+  .menu-card .card-title {
+    font-size: 0.9rem;
+  }
+
+  .menu-card .card-text {
+    font-size: 0.75rem;
+  }
+
+  .menu-card .price {
+    font-size: 0.95rem;
+  }
+
+  .menu-card .btn {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
   }
 }

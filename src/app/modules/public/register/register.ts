@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CustomerService } from '../../../services/customer';
+import { UserService } from '../../../services/user';
+import { Auth } from '../../../services/auth';
 
 @Component({
   selector: 'app-register',
@@ -20,13 +21,14 @@ export class Register implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private customerService: CustomerService,
+    private userService: UserService,
+    private authService: Auth,
     private router: Router
   ) {
     this.form = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(2)]],
+      nombre: ['', Validators.required],
+      apellidos: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      phone: ['', [Validators.required, Validators.pattern(/^\d{9,}$/)]],
       password: ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', [Validators.required]],
       acceptTerms: [false, Validators.requiredTrue]
@@ -79,28 +81,64 @@ export class Register implements OnInit {
   }
 
   onSubmit() {
+    console.log('Form submitted');
+    console.log('Form valid:', this.form.valid);
+    console.log('Form value:', this.form.value);
     if (this.form.valid) {
       this.isLoading = true;
       this.errorMessage = '';
       this.successMessage = '';
 
-      const { name, email, phone } = this.form.value;
-      this.customerService.registerCustomer(name, email, phone).then(result => {
-        this.isLoading = false;
+      const { nombre, apellidos, email, password } = this.form.value;
+      console.log('Nombre:', nombre, 'Apellidos:', apellidos, 'Email:', email, 'Password:', password);
 
-        if (result.success) {
-          this.successMessage = 'Registro exitoso. Redirigiendo al inicio de sesión...';
-          setTimeout(() => {
-            this.router.navigate(['/login']);
-          }, 2000);
-        } else {
-          this.errorMessage = result.message || 'Error en el registro';
-        }
-      }).catch(() => {
+      // Determine role based on email
+      let role: string = 'cliente';
+      if (email.includes('admin')) {
+        role = 'admin';
+      } else if (email.includes('staff')) {
+        role = 'staff';
+      } else if (email.includes('cocinero') || email.includes('cook')) {
+        role = 'cocinero';
+      }
+
+      const user = {
+        restaurantId: '1', // automático
+        branchId: null, // automático
+        firstName: nombre,
+        lastName: apellidos,
+        email,
+        password,
+        role
+      };
+      console.log('User to create:', user);
+      this.userService.createUser(user).then(() => {
+        console.log('User created successfully');
+        // Auto-login after registration
+        this.authService.login(email, password).then(loginResult => {
+          if (loginResult.success) {
+            console.log('Auto-login successful');
+            this.isLoading = false;
+            this.successMessage = 'Registro exitoso. Bienvenido!';
+            setTimeout(() => {
+              this.router.navigate(['/']);
+            }, 2000);
+          } else {
+            console.error('Auto-login failed');
+            this.isLoading = false;
+            this.errorMessage = 'Registro exitoso, pero error al iniciar sesión automáticamente. Por favor inicia sesión manualmente.';
+            setTimeout(() => {
+              this.router.navigate(['/login']);
+            }, 2000);
+          }
+        });
+      }).catch((error) => {
+        console.error('Error creating user:', error);
         this.isLoading = false;
         this.errorMessage = 'Error de conexión';
       });
     } else {
+      console.log('Form invalid');
       this.form.markAllAsTouched();
       this.errorMessage = 'Por favor complete todos los campos correctamente';
     }

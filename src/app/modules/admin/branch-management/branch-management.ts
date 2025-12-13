@@ -21,10 +21,20 @@ export class BranchManagement implements OnInit {
 
   // Form data
   newBranch: Partial<Branch> = {
+    branchId: '',
     name: '',
     address: '',
     phone: '',
-    status: 'active'
+    openingHours: {
+      lunes: { open: '12:00', close: '22:00' },
+      martes: { open: '12:00', close: '22:00' },
+      miercoles: { open: '12:00', close: '22:00' },
+      jueves: { open: '12:00', close: '22:00' },
+      viernes: { open: '12:00', close: '22:00' },
+      sabado: { open: '12:00', close: '22:00' },
+      domingo: { open: '12:00', close: '22:00' }
+    },
+    status: 'open'
   };
 
   constructor(private branchService: BranchService) {}
@@ -59,38 +69,49 @@ export class BranchManagement implements OnInit {
   editBranch(branch: Branch) {
     this.showAddForm = true;
     this.editingBranch = branch;
-    this.newBranch = { ...branch };
+    this.newBranch = {
+      ...branch,
+      openingHours: { ...branch.openingHours } // Deep copy to avoid reference issues
+    };
   }
 
-  saveBranch() {
-    if (this.editingBranch) {
-      // Update existing branch
-      console.log('Updating branch:', this.newBranch);
-      this.branchService.updateBranch(this.editingBranch.id, this.newBranch).then(() => {
+  async saveBranch() {
+    try {
+      if (this.editingBranch) {
+        // Update existing branch
+        console.log('Updating branch:', this.newBranch);
+        await this.branchService.updateBranch(this.editingBranch.id, this.newBranch);
         this.cancelEdit();
-      });
-    } else {
-      // Add new branch
-      const branchToAdd: Branch = {
-        ...this.newBranch,
-        id: Date.now().toString(),
-        restaurantId: 'default', // TODO: Get from context
-        openingHours: {},
-        createdAt: new Date(),
-        updatedAt: new Date()
-      } as Branch;
-      console.log('Adding branch:', branchToAdd);
-      this.branchService.createBranch(branchToAdd).then(() => {
+      } else {
+        // Add new branch
+        const branchToAdd: Omit<Branch, 'id' | 'createdAt' | 'updatedAt'> = {
+          branchId: this.newBranch.branchId || '',
+          restaurantId: '001', // Según el ejemplo del usuario
+          name: this.newBranch.name || '',
+          address: this.newBranch.address || '',
+          phone: this.newBranch.phone || '',
+          openingHours: this.newBranch.openingHours || {},
+          status: this.newBranch.status || 'open'
+        };
+        console.log('Adding branch:', branchToAdd);
+        await this.branchService.createBranch(branchToAdd);
         this.cancelEdit();
-      });
+      }
+    } catch (error) {
+      console.error('Error saving branch:', error);
+      alert('Error al guardar la sucursal. Por favor, inténtalo de nuevo.');
     }
   }
 
-  deleteBranch(branch: Branch) {
+  async deleteBranch(branch: Branch) {
     if (confirm(`¿Estás seguro de que quieres eliminar la sucursal "${branch.name}"?`)) {
-      this.branchService.deleteBranch(branch.id).then(() => {
+      try {
+        await this.branchService.deleteBranch(branch.id);
         console.log('Branch deleted');
-      });
+      } catch (error) {
+        console.error('Error deleting branch:', error);
+        alert('Error al eliminar la sucursal. Por favor, inténtalo de nuevo.');
+      }
     }
   }
 
@@ -102,10 +123,30 @@ export class BranchManagement implements OnInit {
 
   private resetForm() {
     this.newBranch = {
+      branchId: '',
       name: '',
       address: '',
       phone: '',
-      status: 'active'
+      openingHours: {
+        lunes: { open: '12:00', close: '22:00' },
+        martes: { open: '12:00', close: '22:00' },
+        miercoles: { open: '12:00', close: '22:00' },
+        jueves: { open: '12:00', close: '22:00' },
+        viernes: { open: '12:00', close: '22:00' },
+        sabado: { open: '12:00', close: '22:00' },
+        domingo: { open: '12:00', close: '22:00' }
+      },
+      status: 'open'
     };
+  }
+
+  updateOpeningHour(day: string, type: 'open' | 'close', value: string) {
+    if (!this.newBranch.openingHours) {
+      this.newBranch.openingHours = {};
+    }
+    if (!this.newBranch.openingHours[day]) {
+      this.newBranch.openingHours[day] = { open: '12:00', close: '22:00' };
+    }
+    this.newBranch.openingHours[day][type] = value;
   }
 }

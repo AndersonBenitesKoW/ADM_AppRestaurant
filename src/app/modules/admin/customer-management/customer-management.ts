@@ -23,8 +23,14 @@ export class CustomerManagement implements OnInit {
   newCustomer: Partial<Customer> = {
     name: '',
     email: '',
-    phone: ''
+    phone: '',
+    totalOrders: 0,
+    addresses: [],
+    favoriteItems: []
   };
+
+  // Helper properties for form
+  favoriteItemsString: string = '';
 
   constructor(private customerService: CustomerService) {}
 
@@ -59,25 +65,38 @@ export class CustomerManagement implements OnInit {
     this.showAddForm = true;
     this.editingCustomer = customer;
     this.newCustomer = { ...customer };
+    // Convert arrays to strings for form
+    this.favoriteItemsString = customer.favoriteItems ? customer.favoriteItems.join(', ') : '';
   }
 
-  saveCustomer() {
-    if (this.editingCustomer) {
-      // Update existing customer
-      console.log('Updating customer:', this.newCustomer);
-      this.customerService.updateCustomer(this.editingCustomer.id, this.newCustomer).then(() => {
+  async saveCustomer() {
+    try {
+      // Convert strings to arrays
+      const favoriteItems = this.favoriteItemsString ? this.favoriteItemsString.split(',').map(item => item.trim()).filter(item => item) : [];
+
+      const customerData = {
+        ...this.newCustomer,
+        favoriteItems: favoriteItems
+      };
+
+      if (this.editingCustomer) {
+        // Update existing customer
+        console.log('Updating customer:', customerData);
+        await this.customerService.updateCustomer(this.editingCustomer.id, customerData);
         this.cancelEdit();
-      });
-    } else {
-      // Add new customer
-      this.customerService.registerCustomer(this.newCustomer.name!, this.newCustomer.email!, this.newCustomer.phone).then(result => {
+      } else {
+        // Add new customer
+        const result = await this.customerService.registerCustomer(this.newCustomer.name!, this.newCustomer.email!, this.newCustomer.phone);
         if (result.success) {
           console.log('Customer added');
           this.cancelEdit();
         } else {
           alert(result.message);
         }
-      });
+      }
+    } catch (error) {
+      console.error('Error saving customer:', error);
+      alert('Error al guardar el cliente. Por favor, inténtalo de nuevo.');
     }
   }
 
@@ -99,7 +118,11 @@ export class CustomerManagement implements OnInit {
     this.newCustomer = {
       name: '',
       email: '',
-      phone: ''
+      phone: '',
+      totalOrders: 0,
+      addresses: [],
+      favoriteItems: []
     };
+    this.favoriteItemsString = '';
   }
 }

@@ -23,12 +23,20 @@ export class PromotionManagement implements OnInit {
   newPromotion: Partial<Promotion> = {
     title: '',
     description: '',
-    discountPercentage: 0,
-    type: 'percentage',
+    discountPercentage: 5,
+    type: 'porcentaje',
     active: true,
-    startDate: new Date(),
-    endDate: new Date()
+    appliesTo: {},
+    validDays: [],
+    validHours: { start: '12', end: '22' },
+    image: '',
+    restaurantId: '001'
   };
+
+  // Helper properties for form
+  validDaysString: string = '';
+  validHoursStart: string = '12';
+  validHoursEnd: string = '22';
 
   constructor(private promotionsService: PromotionsService) {}
 
@@ -62,32 +70,48 @@ export class PromotionManagement implements OnInit {
     this.showAddForm = true;
     this.editingPromotion = promotion;
     this.newPromotion = { ...promotion };
+    // Convert arrays to strings for form
+    this.validDaysString = promotion.validDays ? promotion.validDays.join(', ') : '';
+    this.validHoursStart = promotion.validHours?.start || '12';
+    this.validHoursEnd = promotion.validHours?.end || '22';
   }
 
-  savePromotion() {
-    if (this.editingPromotion) {
-      // Update existing promotion
-      console.log('Updating promotion:', this.newPromotion);
-      this.promotionsService.updatePromotion(this.editingPromotion.id, this.newPromotion).then(() => {
-        this.cancelEdit();
-      });
-    } else {
-      // Add new promotion
-      const promotionToAdd: Promotion = {
+  async savePromotion() {
+    try {
+      // Convert strings to arrays
+      const validDays = this.validDaysString ? this.validDaysString.split(',').map(day => day.trim()).filter(day => day) : [];
+
+      const promotionData = {
         ...this.newPromotion,
-        id: Date.now().toString(),
-        restaurantId: 'default', // TODO: Get from context
-        validDays: [],
-        validHours: { start: '00:00', end: '23:59' },
-        appliesTo: { type: 'all', ids: [] },
-        image: '',
-        createdAt: new Date(),
-        updatedAt: new Date()
-      } as Promotion;
-      console.log('Adding promotion:', promotionToAdd);
-      this.promotionsService.createPromotion(promotionToAdd).then(() => {
+        validDays: validDays
+      };
+
+      if (this.editingPromotion) {
+        // Update existing promotion
+        console.log('Updating promotion:', promotionData);
+        await this.promotionsService.updatePromotion(this.editingPromotion.id, promotionData);
         this.cancelEdit();
-      });
+      } else {
+        // Add new promotion
+        const promotionToAdd: Omit<Promotion, 'id' | 'createdAt' | 'updatedAt'> = {
+          active: this.newPromotion.active || true,
+          appliesTo: this.newPromotion.appliesTo || {},
+          description: this.newPromotion.description || '',
+          discountPercentage: this.newPromotion.discountPercentage || 0,
+          image: this.newPromotion.image || '',
+          restaurantId: this.newPromotion.restaurantId || '001',
+          title: this.newPromotion.title || '',
+          type: this.newPromotion.type || 'porcentaje',
+          validDays: validDays,
+          validHours: { start: this.validHoursStart, end: this.validHoursEnd }
+        };
+        console.log('Adding promotion:', promotionToAdd);
+        await this.promotionsService.createPromotion(promotionToAdd);
+        this.cancelEdit();
+      }
+    } catch (error) {
+      console.error('Error saving promotion:', error);
+      alert('Error al guardar la promoción. Por favor, inténtalo de nuevo.');
     }
   }
 
@@ -115,11 +139,17 @@ export class PromotionManagement implements OnInit {
     this.newPromotion = {
       title: '',
       description: '',
-      discountPercentage: 0,
-      type: 'percentage',
+      discountPercentage: 5,
+      type: 'porcentaje',
       active: true,
-      startDate: new Date(),
-      endDate: new Date()
+      appliesTo: {},
+      validDays: [],
+      validHours: { start: '12', end: '22' },
+      image: '',
+      restaurantId: '001'
     };
+    this.validDaysString = '';
+    this.validHoursStart = '12';
+    this.validHoursEnd = '22';
   }
 }

@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Branch } from '../models/branch';
+import { collection, addDoc, getDocs, doc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { db } from '../firebase.config';
 
 @Injectable({
   providedIn: 'root'
@@ -9,10 +11,61 @@ export class BranchService {
   private branchesSubject = new BehaviorSubject<Branch[]>([]);
   public branches$ = this.branchesSubject.asObservable();
 
-  constructor() { }
+  constructor() {
+    // Load branches from Firestore on init
+    this.loadBranchesFromFirestore();
+  }
+
+  private async loadBranchesFromFirestore() {
+    try {
+      const branchesCollection = collection(db, 'branches');
+      const branchesSnapshot = await getDocs(branchesCollection);
+      const branches: Branch[] = [];
+      branchesSnapshot.forEach(doc => {
+        const data = doc.data();
+        branches.push({
+          id: doc.id,
+          branchId: data['branchId'] || '',
+          restaurantId: data['restaurantId'] || '',
+          name: data['name'] || '',
+          address: data['address'] || '',
+          phone: data['phone'] || '',
+          openingHours: data['openingHours'] || {},
+          status: data['status'] || 'open',
+          createdAt: data['createdAt']?.toDate ? data['createdAt'].toDate() : new Date(data['createdAt']),
+          updatedAt: data['updatedAt']?.toDate ? data['updatedAt'].toDate() : new Date(data['updatedAt'])
+        } as Branch);
+      });
+      console.log('Loaded branches from Firestore:', branches);
+      this.branchesSubject.next(branches);
+    } catch (error) {
+      console.error('Error loading branches from Firestore:', error);
+    }
+  }
 
   getBranches(): Observable<Branch[]> {
     return this.branches$;
+  }
+
+  async createBranch(branch: Omit<Branch, 'id' | 'createdAt' | 'updatedAt'>): Promise<void> {
+    try {
+      console.log('BranchService.createBranch called with:', branch);
+      const branchesCollection = collection(db, 'branches');
+      const dataToSave = {
+        ...branch,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      };
+      console.log('Data to save to Firestore:', dataToSave);
+      const docRef = await addDoc(branchesCollection, dataToSave);
+      console.log('Branch created with ID:', docRef.id);
+      // Reload branches to include the new one
+      await this.loadBranchesFromFirestore();
+      console.log('Branches reloaded from Firestore after create');
+    } catch (error) {
+      console.error('Error creating branch:', error);
+      throw error;
+    }
   }
 
   getBranchById(id: string): Observable<Branch | undefined> {
@@ -24,31 +77,37 @@ export class BranchService {
     });
   }
 
-  createBranch(branch: Branch): Promise<void> {
-    return new Promise((resolve) => {
-      const currentBranches = this.branchesSubject.value;
-      this.branchesSubject.next([...currentBranches, branch]);
-      resolve();
-    });
-  }
-
-  updateBranch(id: string, updates: Partial<Branch>): Promise<void> {
-    return new Promise((resolve) => {
+  async updateBranch(id: string, updates: Partial<Branch>): Promise<void> {
+    try {
+      const branchDoc = doc(db, 'branches', id);
+      const dataToUpdate = {
+        ...updates,
+        updatedAt: new Date()
+      };
+      await updateDoc(branchDoc, dataToUpdate);
+      // Update local state
       const currentBranches = this.branchesSubject.value;
       const updatedBranches = currentBranches.map(branch =>
-        branch.id === id ? { ...branch, ...updates } : branch
+        branch.id === id ? { ...branch, ...updates, updatedAt: new Date() } : branch
       );
       this.branchesSubject.next(updatedBranches);
-      resolve();
-    });
+    } catch (error) {
+      console.error('Error updating branch:', error);
+      throw error;
+    }
   }
 
-  deleteBranch(id: string): Promise<void> {
-    return new Promise((resolve) => {
+  async deleteBranch(id: string): Promise<void> {
+    try {
+      const branchDoc = doc(db, 'branches', id);
+      await deleteDoc(branchDoc);
+      // Update local state
       const currentBranches = this.branchesSubject.value;
       const filteredBranches = currentBranches.filter(branch => branch.id !== id);
       this.branchesSubject.next(filteredBranches);
-      resolve();
-    });
+    } catch (error) {
+      console.error('Error deleting branch:', error);
+      throw error;
+    }
   }
 }

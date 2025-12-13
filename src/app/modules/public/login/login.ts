@@ -22,6 +22,7 @@ export class Login {
   constructor(private auth: Auth, private router: Router) {}
 
   onSubmit() {
+    console.log('Login.onSubmit called with email:', this.email);
     if (!this.email || !this.password) {
       this.errorMessage = 'Por favor complete todos los campos';
       return;
@@ -32,6 +33,7 @@ export class Login {
     this.successMessage = '';
 
     this.auth.login(this.email, this.password).then(result => {
+      console.log('Login result:', result);
       this.isLoading = false;
 
       if (result.success && result.role) {
@@ -40,9 +42,10 @@ export class Login {
           this.redirectBasedOnRole(result.role as UserRole);
         }, 1000);
       } else {
-        this.errorMessage = 'Credenciales inválidas. Verifica tu email y contraseña.';
+        this.errorMessage = result.message || 'Credenciales inválidas. Verifica tu email y contraseña.';
       }
-    }).catch(() => {
+    }).catch((error) => {
+      console.log('Login error:', error);
       this.isLoading = false;
       this.errorMessage = 'Error de conexión. Inténtalo de nuevo.';
     });

@@ -1,16 +1,35 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { MenuService } from '../../../services/menu';
+import { MenuItem } from '../../../models/menu-item';
 
 @Component({
   selector: 'app-home',
+  imports: [CommonModule, FormsModule],
   templateUrl: './home.html',
   styleUrls: ['./home.css']
 })
 export class HomeComponent implements OnInit {
+  menuItems$: Observable<MenuItem[]> = new Observable<MenuItem[]>();
+  filteredDishes: MenuItem[] = [];
+  searchTerm: string = '';
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private menuService: MenuService) { }
 
   ngOnInit(): void {
+    console.log('HomeComponent initialized');
+
+    // Load menu items from Firebase (like menu component)
+    this.menuItems$ = this.menuService.getMenuItems();
+    this.menuItems$.subscribe(items => {
+      // Show first 3 items as "featured dishes"
+      this.filteredDishes = items.slice(0, 3);
+      console.log('Featured dishes loaded:', this.filteredDishes);
+    });
+
     // Initialize animations on scroll
     this.initScrollAnimations();
 
@@ -27,22 +46,43 @@ export class HomeComponent implements OnInit {
     this.initTooltips();
   }
 
-  onViewMenu() {
+  onViewMenu(): void {
     this.router.navigate(['/menu']);
   }
 
-  onReserveTable() {
+  onReserveTable(): void {
     this.router.navigate(['/reservations']);
   }
 
-  onAddToCart(dishName: string) {
+  onSearch(): void {
+    // Simple search for featured dishes
+    if (this.searchTerm.trim()) {
+      this.menuItems$.subscribe(items => {
+        this.filteredDishes = items
+          .filter(item =>
+            item.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+            item.description.toLowerCase().includes(this.searchTerm.toLowerCase())
+          )
+          .slice(0, 3);
+      });
+    } else {
+      this.menuItems$.subscribe(items => {
+        this.filteredDishes = items.slice(0, 3);
+      });
+    }
+  }
+
+  onAddToCart(dish: MenuItem): void {
+    console.log('Adding to cart:', dish.name);
     // TODO: Implement cart functionality
-    console.log(`Adding ${dishName} to cart`);
-    // For now, just show a toast or alert
-    this.showToast(`${dishName} agregado al carrito`, 'success');
+  }
+
+  trackByDish(index: number, dish: MenuItem): string {
+    return dish.id;
   }
 
   private initScrollAnimations(): void {
+    // Scroll animations implementation
     const observerOptions = {
       threshold: 0.1,
       rootMargin: '0px 0px -50px 0px'
@@ -51,109 +91,82 @@ export class HomeComponent implements OnInit {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('fade-in-up');
+          entry.target.classList.add('animate__animated', 'animate__fadeInUp');
         }
       });
     }, observerOptions);
 
-    // Observe elements for animation
-    const animatedElements = document.querySelectorAll('.feature-card, .dish-card, .testimonial-card');
-    animatedElements.forEach(el => observer.observe(el));
+    // Observe elements
+    setTimeout(() => {
+      const animatedElements = document.querySelectorAll('.feature-card-modern, .stat-item, .testimonial-card');
+      animatedElements.forEach(el => observer.observe(el));
+    }, 100);
   }
 
   private initCarousel(): void {
-    // Auto-play carousel every 5 seconds
-    const carousel = document.getElementById('promotionsCarousel');
-    if (carousel) {
-      setInterval(() => {
-        const bsCarousel = new (window as any).bootstrap.Carousel(carousel);
-        bsCarousel.next();
-      }, 5000);
-    }
-  }
-
-  private showWelcomeToast(): void {
-    // Show welcome toast after 2 seconds
+    // Carousel auto-play
     setTimeout(() => {
-      this.showToast('¡Bienvenido a Sabores del Perú!', 'Disfruta de nuestros deliciosos platos tradicionales.', 'success');
-    }, 2000);
+      const carousel = document.getElementById('promotionsCarousel');
+      if (carousel) {
+        // Auto-play every 5 seconds
+        setInterval(() => {
+          const activeItem = carousel.querySelector('.carousel-item.active');
+          const nextItem = activeItem?.nextElementSibling || carousel.querySelector('.carousel-item:first-child');
+          if (nextItem && nextItem.classList.contains('carousel-item')) {
+            (nextItem as HTMLElement).classList.add('active');
+            activeItem?.classList.remove('active');
+          }
+        }, 5000);
+      }
+    }, 1000);
   }
 
   private initCounters(): void {
-    const counterObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          this.animateCounters();
-          counterObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-
-    const counterSection = document.querySelector('.stats-counter');
-    if (counterSection) {
-      counterObserver.observe(counterSection);
-    }
-  }
-
-  private animateCounters(): void {
-    const counters = document.querySelectorAll('.counter-number[data-target]');
-
+    // Counter animations
+    const counters = document.querySelectorAll('.counter-number');
     counters.forEach(counter => {
       const target = parseInt(counter.getAttribute('data-target') || '0');
-      const duration = 2000; // 2 seconds
-      const step = target / (duration / 16); // 60fps
       let current = 0;
+      const increment = target / 100;
 
-      const timer = setInterval(() => {
-        current += step;
-        if (current >= target) {
-          counter.textContent = target.toString();
-          clearInterval(timer);
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          (counter as HTMLElement).textContent = Math.floor(current).toString();
+          requestAnimationFrame(updateCounter);
         } else {
-          counter.textContent = Math.floor(current).toString();
+          (counter as HTMLElement).textContent = target.toString();
         }
-      }, 16);
+      };
+
+      // Start animation when element is visible
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            updateCounter();
+            observer.unobserve(entry.target);
+          }
+        });
+      });
+
+      observer.observe(counter);
     });
+  }
+
+  private showWelcomeToast(): void {
+    // Welcome toast
+    setTimeout(() => {
+      console.log('Welcome to Sabores del Perú!');
+    }, 1000);
   }
 
   private initTooltips(): void {
     // Initialize Bootstrap tooltips
-    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-    tooltipTriggerList.map(function (tooltipTriggerEl) {
-      return new (window as any).bootstrap.Tooltip(tooltipTriggerEl);
-    });
-  }
-
-  private showToast(title: string, message?: string, type: 'success' | 'warning' | 'error' = 'success'): void {
-    const toastContainer = document.querySelector('.toast-container');
-    if (!toastContainer) return;
-
-    const toastId = 'toast-' + Date.now();
-    const toastHTML = `
-      <div id="${toastId}" class="toast toast-custom ${type}" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="toast-header">
-          <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'times-circle'} me-2"></i>
-          <strong class="me-auto">${title}</strong>
-          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-        </div>
-        ${message ? `<div class="toast-body">${message}</div>` : ''}
-      </div>
-    `;
-
-    toastContainer.insertAdjacentHTML('beforeend', toastHTML);
-
-    const toastElement = document.getElementById(toastId);
-    if (toastElement) {
-      const bsToast = new (window as any).bootstrap.Toast(toastElement, {
-        autohide: true,
-        delay: 5000
+    setTimeout(() => {
+      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+      tooltipTriggerList.map((tooltipTriggerEl) => {
+        return new (window as any).bootstrap.Tooltip(tooltipTriggerEl);
       });
-      bsToast.show();
-
-      // Remove toast from DOM after hiding
-      toastElement.addEventListener('hidden.bs.toast', () => {
-        toastElement.remove();
-      });
-    }
+    }, 1000);
   }
 }

@@ -169,8 +169,14 @@
                 <!-- Item Image -->
                 <div class="col-auto">
                   <div class="item-image-wrapper">
-                    <img [src]="cartItem.item.image || '/assets/default-food.jpg'"
-                         [alt]="cartItem.item.name"
+                    <img [src]="cartItem.item.image" [alt]="cartItem.item.name"
+                         *ngIf="cartItem.item.image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="d-flex justify-content-center align-items-center bg-light" style="height: 100px;" *ngIf="!cartItem.item.image">
+                      <i class="fas fa-utensils fa-2x text-muted"></i>
+                    </div>
+                    <div class="d-none justify-content-center align-items-center bg-light" style="height: 100px;">
+                      <i class="fas fa-utensils fa-2x text-muted"></i>
+                    </div>
                          class="item-image rounded-3"
                          onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjgwIiBoZWlnaHQ9IjgwIiBmaWxsPSIjRjNGNEY2Ii8+Cjx0ZXh0IHg9IjQwIiB5PSI0NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzZDNzU3ZCIgZm9udC1zaXplPSIxNiI+Q2V2aWNoZTwvdGV4dD4KPHN2Zz4='">
                     <div class="item-image-overlay">

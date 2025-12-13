@@ -1,0 +1,91 @@
+<div class="restaurant-management">
+  <div class="header">
+    <h2>Gestión de Restaurantes</h2>
+    <button class="btn-primary" (click)="addNewRestaurant()">Agregar Restaurante</button>
+  </div>
+
+  <div class="filters">
+    <div class="search-box">
+      <input type="text" placeholder="Buscar restaurantes..." [(ngModel)]="searchTerm" (input)="onSearch()">
+    </div>
+  </div>
+
+  <div class="restaurant-grid">
+    <div *ngFor="let restaurant of filteredRestaurants" class="restaurant-card">
+      <div class="restaurant-header">
+        <div class="restaurant-info">
+          <img *ngIf="restaurant.logoUrl" [src]="restaurant.logoUrl" [alt]="restaurant.name" class="restaurant-logo">
+          <h3>{{restaurant.name}}</h3>
+        </div>
+        <div class="restaurant-actions">
+          <button class="btn-edit" (click)="editRestaurant(restaurant)">Editar</button>
+          <button class="btn-delete" (click)="deleteRestaurant(restaurant)">Eliminar</button>
+        </div>
+      </div>
+
+      <div class="restaurant-details">
+        <p class="restaurant-id">ID: {{restaurant.restaurantId}}</p>
+        <p class="address">{{restaurant.address}}</p>
+        <p class="phone">{{restaurant.phone}}</p>
+        <p class="tax">Impuesto: {{restaurant.taxPercentage}}%</p>
+        <p class="timezone">Zona horaria: {{restaurant.timeZone}}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Form Modal -->
+  <div *ngIf="showAddForm" class="modal-overlay" (click)="cancelEdit()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{editingRestaurant ? 'Editar Restaurante' : 'Agregar Nuevo Restaurante'}}</h3>
+        <button class="close-btn" (click)="cancelEdit()">&times;</button>
+      </div>
+
+      <form (ngSubmit)="saveRestaurant()" class="restaurant-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="restaurantId">ID del Restaurante *</label>
+            <input type="text" id="restaurantId" [(ngModel)]="newRestaurant.restaurantId" name="restaurantId" required placeholder="RS1">
+          </div>
+
+          <div class="form-group">
+            <label for="name">Nombre *</label>
+            <input type="text" id="name" [(ngModel)]="newRestaurant.name" name="name" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="logoUrl">URL del Logo</label>
+          <input type="url" id="logoUrl" [(ngModel)]="newRestaurant.logoUrl" name="logoUrl">
+        </div>
+
+        <div class="form-group">
+          <label for="address">Dirección *</label>
+          <input type="text" id="address" [(ngModel)]="newRestaurant.address" name="address" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Teléfono</label>
+            <input type="tel" id="phone" [(ngModel)]="newRestaurant.phone" name="phone">
+          </div>
+
+          <div class="form-group">
+            <label for="taxPercentage">Porcentaje de Impuesto</label>
+            <input type="text" id="taxPercentage" [(ngModel)]="newRestaurant.taxPercentage" name="taxPercentage" placeholder="18 %">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="timeZone">Zona Horaria</label>
+          <input type="text" id="timeZone" [(ngModel)]="newRestaurant.timeZone" name="timeZone" placeholder="8 pm - 10 pm">
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

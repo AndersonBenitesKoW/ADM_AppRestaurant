@@ -6,24 +6,46 @@
     </button>
   </div>
 
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
   <!-- Create User Form -->
+   <div *ngIf="successMessage" class="alert-success">
+  {{ successMessage }}
+</div>
+
   <div *ngIf="showCreateForm" class="create-form">
     <h3>Crear Nuevo Usuario</h3>
     <form (ngSubmit)="createUser()">
       <div class="form-row">
         <div class="form-group">
           <label>Nombre:</label>
-          <input type="text" [(ngModel)]="newUser.name" name="name" required>
+          <input type="text" [(ngModel)]="nombre" name="nombre">
         </div>
         <div class="form-group">
+          <label>Apellidos:</label>
+          <input type="text" [(ngModel)]="apellidos" name="apellidos">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
           <label>Email:</label>
-          <input type="email" [(ngModel)]="newUser.email" name="email" required>
+          <input type="email" [(ngModel)]="newUser.email" name="email">
+        </div>
+        <div class="form-group">
+          <label>Contraseña:</label>
+          <input type="password" [(ngModel)]="newUser.password" name="password">
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label>Rol:</label>
-          <select [(ngModel)]="newUser.role" name="role" required>
+          <select [(ngModel)]="newUser.role" name="role">
             <option value="staff">Staff</option>
             <option value="admin">Admin</option>
           </select>
@@ -43,6 +65,7 @@
       <thead>
         <tr>
           <th>Nombre</th>
+          <th>Apellidos</th>
           <th>Email</th>
           <th>Rol</th>
           <th>Sucursal</th>
@@ -52,31 +75,34 @@
       </thead>
       <tbody>
         <tr *ngFor="let user of users">
-          <td *ngIf="editingUser?.id !== user.id">{{ user.name }}</td>
-          <td *ngIf="editingUser?.id === user.id">
-            <input type="text" [(ngModel)]="editingUser!.name">
-          </td>
+          <td *ngIf="editingUser?.id !== user.id">{{ user.firstName }}</td>
+          <td *ngIf="editingUser?.id !== user.id">{{ user.lastName }}</td>
           <td *ngIf="editingUser?.id !== user.id">{{ user.email }}</td>
-          <td *ngIf="editingUser?.id === user.id">
-            <input type="email" [(ngModel)]="editingUser!.email">
-          </td>
           <td *ngIf="editingUser?.id !== user.id">{{ user.role }}</td>
-          <td *ngIf="editingUser?.id === user.id">
-            <select [(ngModel)]="editingUser!.role">
-              <option value="staff">Staff</option>
-              <option value="admin">Admin</option>
-            </select>
-          </td>
           <td *ngIf="editingUser?.id !== user.id">{{ user.branchId || 'N/A' }}</td>
-          <td *ngIf="editingUser?.id === user.id">
-            <input type="text" [(ngModel)]="editingUser!.branchId">
-          </td>
           <td>{{ user.createdAt | date:'short' }}</td>
           <td>
             <button *ngIf="editingUser?.id !== user.id" (click)="editUser(user)" class="btn-edit">Editar</button>
             <button *ngIf="editingUser?.id === user.id" (click)="updateUser()" class="btn-save">Guardar</button>
             <button *ngIf="editingUser?.id === user.id" (click)="cancelEdit()" class="btn-cancel">Cancelar</button>
             <button (click)="deleteUser(user)" class="btn-delete">Eliminar</button>
+          </td>
+        </tr>
+        <tr *ngIf="editingUser">
+          <td><input type="text" [(ngModel)]="editingNombre" placeholder="Nombre"></td>
+          <td><input type="text" [(ngModel)]="editingApellidos" placeholder="Apellidos"></td>
+          <td><input type="email" [(ngModel)]="editingUser!.email"></td>
+          <td>
+            <select [(ngModel)]="editingUser!.role">
+              <option value="staff">Staff</option>
+              <option value="admin">Admin</option>
+            </select>
+          </td>
+          <td><input type="text" [(ngModel)]="editingUser!.branchId"></td>
+          <td>{{ editingUser!.createdAt | date:'short' }}</td>
+          <td>
+            <button (click)="updateUser()" class="btn-save">Guardar</button>
+            <button (click)="cancelEdit()" class="btn-cancel">Cancelar</button>
           </td>
         </tr>
       </tbody>

@@ -21,10 +21,12 @@ export class TableManagement implements OnInit {
 
   // Form data
   newTable: Partial<Table> = {
+    branchId: '001',
     name: '',
     number: 0,
-    status: 'available',
-    capacity: 4
+    status: 'free',
+    capacity: 4,
+    currentOrderId: null
   };
 
   constructor(private tableService: TableService) {}
@@ -61,35 +63,42 @@ export class TableManagement implements OnInit {
     this.newTable = { ...table };
   }
 
-  saveTable() {
-    if (this.editingTable) {
-      // Update existing table
-      console.log('Updating table:', this.newTable);
-      this.tableService.updateTable(this.editingTable.id, this.newTable).then(() => {
+  async saveTable() {
+    try {
+      if (this.editingTable) {
+        // Update existing table
+        console.log('Updating table:', this.newTable);
+        await this.tableService.updateTable(this.editingTable.id, this.newTable);
         this.cancelEdit();
-      });
-    } else {
-      // Add new table
-      const tableToAdd: Table = {
-        ...this.newTable,
-        id: Date.now().toString(),
-        branchId: 'default', // TODO: Get from context
-        currentOrderId: null,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      } as Table;
-      console.log('Adding table:', tableToAdd);
-      this.tableService.createTable(tableToAdd).then(() => {
+      } else {
+        // Add new table
+        const tableToAdd: Omit<Table, 'id' | 'createdAt' | 'updatedAt'> = {
+          branchId: this.newTable.branchId || '001',
+          name: this.newTable.name || '',
+          number: this.newTable.number || 0,
+          status: this.newTable.status || 'free',
+          capacity: this.newTable.capacity || 4,
+          currentOrderId: this.newTable.currentOrderId || null
+        };
+        console.log('Adding table:', tableToAdd);
+        await this.tableService.createTable(tableToAdd);
         this.cancelEdit();
-      });
+      }
+    } catch (error) {
+      console.error('Error saving table:', error);
+      alert('Error al guardar la mesa. Por favor, inténtalo de nuevo.');
     }
   }
 
-  deleteTable(table: Table) {
+  async deleteTable(table: Table) {
     if (confirm(`¿Estás seguro de que quieres eliminar la mesa "${table.name}"?`)) {
-      this.tableService.deleteTable(table.id).then(() => {
+      try {
+        await this.tableService.deleteTable(table.id);
         console.log('Table deleted');
-      });
+      } catch (error) {
+        console.error('Error deleting table:', error);
+        alert('Error al eliminar la mesa. Por favor, inténtalo de nuevo.');
+      }
     }
   }
 
@@ -101,10 +110,12 @@ export class TableManagement implements OnInit {
 
   private resetForm() {
     this.newTable = {
+      branchId: '001',
       name: '',
       number: 0,
-      status: 'available',
-      capacity: 4
+      status: 'free',
+      capacity: 4,
+      currentOrderId: null
     };
   }
 }

@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { MenuCategory } from '../models/menu-category';
+import { collection, addDoc, getDocs, doc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { db } from '../firebase.config';
 
 @Injectable({
   providedIn: 'root'
@@ -9,10 +11,58 @@ export class MenuCategoryService {
   private categoriesSubject = new BehaviorSubject<MenuCategory[]>([]);
   public categories$ = this.categoriesSubject.asObservable();
 
-  constructor() { }
+  constructor() {
+    // Load categories from Firestore on init
+    this.loadCategoriesFromFirestore();
+  }
+
+  private async loadCategoriesFromFirestore() {
+    try {
+      const categoriesCollection = collection(db, 'menu_categories');
+      const categoriesSnapshot = await getDocs(categoriesCollection);
+      const categories: MenuCategory[] = [];
+      categoriesSnapshot.forEach(doc => {
+        const data = doc.data();
+        categories.push({
+          id: doc.id,
+          restaurantId: data['restaurantId'] || '',
+          name: data['name'] || '',
+          active: data['active'] ?? true,
+          createdAt: new Date(), // Default since not stored
+          updatedAt: new Date()  // Default since not stored
+        } as MenuCategory);
+      });
+      console.log('Loaded categories from Firestore:', categories);
+      this.categoriesSubject.next(categories);
+    } catch (error) {
+      console.error('Error loading categories from Firestore:', error);
+    }
+  }
 
   getCategories(): Observable<MenuCategory[]> {
     return this.categories$;
+  }
+
+  async createCategory(category: Omit<MenuCategory, 'id' | 'createdAt' | 'updatedAt'>): Promise<void> {
+    try {
+      console.log('MenuCategoryService.createCategory called with:', category);
+      const categoriesCollection = collection(db, 'menu_categories');
+      const dataToSave = {
+        active: category.active,
+        name: category.name,
+        restaurantId: category.restaurantId
+      };
+      console.log('Data to save to Firestore:', dataToSave);
+      console.log('Attempting to save to collection: menu_categories');
+      const docRef = await addDoc(categoriesCollection, dataToSave);
+      console.log('Category created with ID:', docRef.id);
+      // Reload categories to include the new one
+      await this.loadCategoriesFromFirestore();
+      console.log('Categories reloaded from Firestore after create');
+    } catch (error) {
+      console.error('Error creating category in service:', error);
+      throw error;
+    }
   }
 
   getCategoryById(id: string): Observable<MenuCategory | undefined> {
@@ -24,31 +74,38 @@ export class MenuCategoryService {
     });
   }
 
-  createCategory(category: MenuCategory): Promise<void> {
-    return new Promise((resolve) => {
-      const currentCategories = this.categoriesSubject.value;
-      this.categoriesSubject.next([...currentCategories, category]);
-      resolve();
-    });
-  }
-
-  updateCategory(id: string, updates: Partial<MenuCategory>): Promise<void> {
-    return new Promise((resolve) => {
+  async updateCategory(id: string, updates: Partial<MenuCategory>): Promise<void> {
+    try {
+      const categoryDoc = doc(db, 'menu_categories', id);
+      const updateData = {
+        active: updates.active,
+        name: updates.name,
+        restaurantId: updates.restaurantId
+      };
+      await updateDoc(categoryDoc, updateData);
+      // Update local state
       const currentCategories = this.categoriesSubject.value;
       const updatedCategories = currentCategories.map(category =>
         category.id === id ? { ...category, ...updates } : category
       );
       this.categoriesSubject.next(updatedCategories);
-      resolve();
-    });
+    } catch (error) {
+      console.error('Error updating category:', error);
+      throw error;
+    }
   }
 
-  deleteCategory(id: string): Promise<void> {
-    return new Promise((resolve) => {
+  async deleteCategory(id: string): Promise<void> {
+    try {
+      const categoryDoc = doc(db, 'menu_categories', id);
+      await deleteDoc(categoryDoc);
+      // Update local state
       const currentCategories = this.categoriesSubject.value;
       const filteredCategories = currentCategories.filter(category => category.id !== id);
       this.categoriesSubject.next(filteredCategories);
-      resolve();
-    });
+    } catch (error) {
+      console.error('Error deleting category:', error);
+      throw error;
+    }
   }
 }

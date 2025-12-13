@@ -762,3 +762,201 @@
     border: 2px solid #000;
   }
 }
+
+/* ===== MENU MANAGEMENT STYLES (for Top Dishes section) ===== */
+.menu-image-container {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+
+.menu-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.menu-management .menu-item-card:hover .menu-image {
+  transform: scale(1.08);
+}
+
+.hover-lift {
+  transition: all 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== MENU MANAGEMENT STYLES (for Top Dishes section) ===== */
+.menu-management {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.menu-management .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.menu-management .header h2 {
+  color: #8B4513;
+  margin: 0;
+}
+
+.menu-management .filters {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  align-items: center;
+}
+
+.menu-management .search-box input {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 300px;
+}
+
+.menu-management .menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 1.5rem;
+}
+
+.menu-management .menu-item-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  border: 1px solid #e9ecef;
+}
+
+.menu-management .item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.menu-management .item-header h3 {
+  margin: 0;
+  color: #8B4513;
+}
+
+.menu-management .item-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.menu-management .btn-primary {
+  background-color: #8B4513;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+  font-size: 0.875rem;
+}
+
+.menu-management .btn-primary:hover {
+  background-color: #A0522D;
+}
+
+.menu-management .item-content {
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.menu-management .item-image {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #f8f9fa;
+}
+
+.menu-management .item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.menu-management .item-details {
+  flex: 1;
+}
+
+.menu-management .item-details .description {
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.menu-management .item-details .price {
+  color: #8B4513;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.menu-management .item-details .category {
+  color: #495057;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.menu-management .item-status {
+  margin-top: 0.5rem;
+}
+
+.menu-management .badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Responsive adjustments for menu management */
+@media (max-width: 768px) {
+  .menu-management {
+    padding: 1rem;
+  }
+
+  .menu-management .header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .menu-management .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-management .search-box input {
+    width: 100%;
+  }
+
+  .menu-management .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-management .item-content {
+    flex-direction: column;
+  }
+
+  .menu-management .item-image {
+    width: 100%;
+    height: 200px;
+  }
+}

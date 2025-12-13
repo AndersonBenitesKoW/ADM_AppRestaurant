@@ -109,6 +109,12 @@
   padding: 1rem;
 }
 
+.branch-id {
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
 .capacity {
   color: #6c757d;
   margin-bottom: 0.5rem;
@@ -120,7 +126,7 @@
   font-size: 0.9rem;
 }
 
-.status.available {
+.status.free {
   color: #28a745;
 }
 

@@ -13,7 +13,10 @@
   <div class="promotion-grid">
     <div *ngFor="let promotion of filteredPromotions" class="promotion-card">
       <div class="promotion-header">
-        <h3>{{promotion.title}}</h3>
+        <div class="promotion-info">
+          <img *ngIf="promotion.image" [src]="promotion.image" [alt]="promotion.title" class="promotion-image">
+          <h3>{{promotion.title}}</h3>
+        </div>
         <div class="promotion-actions">
           <button class="btn-edit" (click)="editPromotion(promotion)">Editar</button>
           <button class="btn-delete" (click)="deletePromotion(promotion)">Eliminar</button>
@@ -26,7 +29,15 @@
       <div class="promotion-details">
         <p class="description">{{promotion.description}}</p>
         <p class="discount">Descuento: {{promotion.discountPercentage}}%</p>
-        <p class="dates">Del {{promotion.startDate | date:'short'}} al {{promotion.endDate | date:'short'}}</p>
+        <p class="type">Tipo: {{promotion.type}}</p>
+        <div class="valid-days" *ngIf="promotion.validDays && promotion.validDays.length > 0">
+          <span class="valid-days-label">Días válidos:</span>
+          <span class="valid-days-list">{{promotion.validDays.join(', ')}}</span>
+        </div>
+        <div class="valid-hours" *ngIf="promotion.validHours">
+          <span class="valid-hours-label">Horario válido:</span>
+          <span class="valid-hours-value">{{promotion.validHours.start}} - {{promotion.validHours.end}}</span>
+        </div>
         <p class="status" [class.active]="promotion.active" [class.inactive]="!promotion.active">
           {{promotion.active ? 'Activa' : 'Inactiva'}}
         </p>
@@ -62,21 +73,31 @@
           <div class="form-group">
             <label for="type">Tipo</label>
             <select id="type" [(ngModel)]="newPromotion.type" name="type">
-              <option value="percentage">Porcentaje</option>
-              <option value="fixed">Fijo</option>
+              <option value="porcentaje">Porcentaje</option>
+              <option value="fijo">Fijo</option>
             </select>
           </div>
         </div>
 
+        <div class="form-group">
+          <label for="image">URL de imagen</label>
+          <input type="url" id="image" [(ngModel)]="newPromotion.image" name="image" placeholder="https://ejemplo.com/imagen.jpg">
+        </div>
+
+        <div class="form-group">
+          <label for="validDays">Días válidos (separados por comas)</label>
+          <input type="text" id="validDays" [(ngModel)]="validDaysString" name="validDays" placeholder="lunes, miércoles, viernes">
+        </div>
+
         <div class="form-row">
           <div class="form-group">
-            <label for="startDate">Fecha de inicio *</label>
-            <input type="date" id="startDate" [(ngModel)]="newPromotion.startDate" name="startDate" required>
+            <label for="validHoursStart">Hora de inicio</label>
+            <input type="time" id="validHoursStart" [(ngModel)]="validHoursStart" name="validHoursStart">
           </div>
 
           <div class="form-group">
-            <label for="endDate">Fecha de fin *</label>
-            <input type="date" id="endDate" [(ngModel)]="newPromotion.endDate" name="endDate" required>
+            <label for="validHoursEnd">Hora de fin</label>
+            <input type="time" id="validHoursEnd" [(ngModel)]="validHoursEnd" name="validHoursEnd">
           </div>
         </div>
 

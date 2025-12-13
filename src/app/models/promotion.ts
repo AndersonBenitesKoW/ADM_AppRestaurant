@@ -1,17 +1,15 @@
 export interface Promotion {
   id: string;
-  restaurantId: string;
-  title: string;
+  active: boolean;
+  appliesTo: Record<string, any>; // Map/object
+  createdAt: Date;
   description: string;
   discountPercentage: number;
+  image: string;
+  restaurantId: string;
+  title: string;
   type: string;
+  updatedAt: Date;
   validDays: string[];
   validHours: { start: string; end: string };
-  appliesTo: { type: string; ids: string[] };
-  image: string;
-  active: boolean;
-  startDate: Date;
-  endDate: Date;
-  createdAt: Date;
-  updatedAt: Date;
 }

@@ -1,10 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
-import { MenuService } from '../../../services/menu.js';
-import { CartService } from '../../../services/cart.js';
-import { MenuItem } from '../../../models/menu-item.js';
+import { Observable, combineLatest } from 'rxjs';
+import { startWith, map } from 'rxjs/operators';
+import { MenuService } from '../../../services/menu';
+import { CartService } from '../../../services/cart';
+import { MenuCategoryService } from '../../../services/menu-category';
+import { MenuItem } from '../../../models/menu-item';
+import { MenuCategory } from '../../../models/menu-category';
 
 @Component({
   selector: 'app-menu',
@@ -14,23 +17,37 @@ import { MenuItem } from '../../../models/menu-item.js';
 })
 export class Menu implements OnInit {
   menuItems$: Observable<MenuItem[]> = new Observable<MenuItem[]>();
+  categories$: Observable<MenuCategory[]> = new Observable<MenuCategory[]>();
+  allItems: MenuItem[] = [];
+  allCategories: MenuCategory[] = [];
   filteredItems: MenuItem[] = [];
-  selectedCategory: string = 'all';
+  selectedCategory: string = 'all'; // Now holds category ID or 'all'
   searchTerm: string = '';
   showAvailableOnly: boolean = false;
   showVegetarianOnly: boolean = false;
 
-  constructor(private menuService: MenuService, private cartService: CartService) {}
+  constructor(
+    private menuService: MenuService,
+    private cartService: CartService,
+    private categoryService: MenuCategoryService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit() {
-    this.menuItems$ = this.menuService.getMenuItems();
-    this.menuItems$.subscribe(items => {
+    this.menuItems$ = this.menuService.getMenuItems().pipe(startWith([]));
+    this.categories$ = this.categoryService.getCategories().pipe(startWith([]));
+
+    // Use combineLatest to reactively update when either items or categories change
+    combineLatest([this.menuItems$, this.categories$]).subscribe(([items, categories]) => {
+      this.allItems = items;
+      this.allCategories = categories;
       this.applyFilters();
+      this.cdr.detectChanges();
     });
   }
 
-  filterByCategory(category: string) {
-    this.selectedCategory = category;
+  filterByCategory(categoryId: string) {
+    this.selectedCategory = categoryId;
     this.applyFilters();
   }
 
@@ -40,23 +57,29 @@ export class Menu implements OnInit {
   }
 
   applyFilters() {
-    this.menuItems$.subscribe(items => {
-      this.filteredItems = items.filter(item => {
-        const categoryMatch = this.selectedCategory === 'all' || item.categoryId === this.selectedCategory;
-        const searchMatch = !this.searchTerm ||
-          item.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-          item.description.toLowerCase().includes(this.searchTerm.toLowerCase());
-        return categoryMatch && searchMatch;
-      });
+    this.filteredItems = this.allItems.filter(item => {
+      const categoryMatch = this.selectedCategory === 'all' ||
+        item.categoryId === this.selectedCategory;
+
+      const searchMatch = !this.searchTerm ||
+        item.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        item.description.toLowerCase().includes(this.searchTerm.toLowerCase());
+
+      const availableMatch = !this.showAvailableOnly || item.isAvailable;
+
+      const vegetarianMatch = !this.showVegetarianOnly ||
+        (item.tags && item.tags.includes('Vegetariano'));
+
+      return categoryMatch && searchMatch && availableMatch && vegetarianMatch;
     });
   }
 
   getTotalItems(): number {
-    return this.filteredItems.length;
+    return this.allItems.length;
   }
 
-  getCategoryCount(category: string): number {
-    return this.filteredItems.filter(item => item.categoryId === category).length;
+  getCategoryCount(categoryId: string): number {
+    return this.allItems.filter(item => item.categoryId === categoryId).length;
   }
 
   addToCart(item: MenuItem) {
@@ -77,13 +100,8 @@ export class Menu implements OnInit {
   }
 
   getCategoryName(categoryId: string): string {
-    const categories = {
-      'entradas': 'Entradas',
-      'principales': 'Platos Principales',
-      'postres': 'Postres',
-      'bebidas': 'Bebidas'
-    };
-    return categories[categoryId as keyof typeof categories] || categoryId;
+    const category = this.allCategories.find(cat => cat.id === categoryId);
+    return category ? category.name : categoryId;
   }
 
   clearSearch() {

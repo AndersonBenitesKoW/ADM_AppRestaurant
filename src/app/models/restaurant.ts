@@ -1,11 +1,12 @@
 export interface Restaurant {
   id: string;
-  name: string;
-  logoUrl: string;
   address: string;
-  phone: string;
-  taxPercentage: number;
-  timeZone: string;
   createdAt: Date;
+  logoUrl: string;
+  name: string;
+  phone: string;
+  restaurantId: string;
+  taxPercentage: string;
+  timeZone: string;
   updatedAt: Date;
 }

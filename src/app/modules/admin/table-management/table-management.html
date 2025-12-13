@@ -21,9 +21,10 @@
       </div>
 
       <div class="table-details">
+        <p class="branch-id">Sucursal: {{table.branchId}}</p>
         <p class="capacity">Capacidad: {{table.capacity}} personas</p>
-        <p class="status" [class.available]="table.status === 'available'" [class.occupied]="table.status === 'occupied'" [class.reserved]="table.status === 'reserved'">
-          {{table.status === 'available' ? 'Disponible' : table.status === 'occupied' ? 'Ocupada' : 'Reservada'}}
+        <p class="status" [class.free]="table.status === 'free'" [class.occupied]="table.status === 'occupied'" [class.reserved]="table.status === 'reserved'">
+          {{table.status === 'free' ? 'Libre' : table.status === 'occupied' ? 'Ocupada' : 'Reservada'}}
         </p>
         <p class="order" *ngIf="table.currentOrderId">Pedido actual: {{table.currentOrderId}}</p>
       </div>
@@ -41,29 +42,41 @@
       <form (ngSubmit)="saveTable()" class="table-form">
         <div class="form-row">
           <div class="form-group">
-            <label for="name">Nombre *</label>
-            <input type="text" id="name" [(ngModel)]="newTable.name" name="name" required>
+            <label for="branchId">ID de Sucursal</label>
+            <input type="text" id="branchId" [(ngModel)]="newTable.branchId" name="branchId" placeholder="001">
           </div>
 
           <div class="form-group">
-            <label for="number">Número *</label>
-            <input type="number" id="number" [(ngModel)]="newTable.number" name="number" min="1" required>
+            <label for="name">Nombre *</label>
+            <input type="text" id="name" [(ngModel)]="newTable.name" name="name" required>
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="capacity">Capacidad *</label>
-            <input type="number" id="capacity" [(ngModel)]="newTable.capacity" name="capacity" min="1" required>
+            <label for="number">Número *</label>
+            <input type="number" id="number" [(ngModel)]="newTable.number" name="number" min="1" required>
           </div>
 
           <div class="form-group">
+            <label for="capacity">Capacidad *</label>
+            <input type="number" id="capacity" [(ngModel)]="newTable.capacity" name="capacity" min="1" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
             <label for="status">Estado</label>
             <select id="status" [(ngModel)]="newTable.status" name="status">
-              <option value="available">Disponible</option>
+              <option value="free">Libre</option>
               <option value="occupied">Ocupada</option>
               <option value="reserved">Reservada</option>
             </select>
+          </div>
+
+          <div class="form-group">
+            <label for="currentOrderId">ID de Pedido Actual</label>
+            <input type="text" id="currentOrderId" [(ngModel)]="newTable.currentOrderId" name="currentOrderId" placeholder="pe001">
           </div>
         </div>
 

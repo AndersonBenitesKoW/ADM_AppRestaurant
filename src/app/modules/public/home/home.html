@@ -463,85 +463,53 @@
 <!-- Featured Dishes Section -->
 <section class="py-5">
   <div class="container">
-    <div class="row justify-content-center mb-5">
-      <div class="col-lg-8 text-center">
-        <h2 class="display-5 fw-bold text-primary mb-3">Platos Destacados</h2>
-        <p class="lead text-muted">Descubre nuestros platos más populares y premiados</p>
+    <div class="menu-management">
+      <div class="header">
+        <h2>Platos Más Vendidos</h2>
+        <button class="btn-primary" (click)="onViewMenu()">Ver Menú Completo</button>
       </div>
-    </div>
 
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-4">
-        <div class="card dish-card h-100 border-0 shadow-sm card-hover">
-          <div class="position-relative">
-            <img src="/assets/lomo-saltado.jpg" class="card-img-top" alt="Lomo Saltado"
-                 onerror="this.src='/assets/default-food.jpg'">
-            <div class="card-badge">
-              <span class="badge bg-danger">Más Popular</span>
+      <div class="filters">
+        <div class="search-box">
+          <input type="text" placeholder="Buscar platos..." [(ngModel)]="searchTerm" (input)="onSearch()">
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <div *ngFor="let dish of filteredDishes; let i = index; trackBy: trackByDish" class="menu-item-card">
+          <div class="item-header">
+            <h3>{{dish.name}}</h3>
+            <div class="item-actions">
+              <button class="btn-primary" (click)="onAddToCart(dish)">
+                <i class="fas fa-cart-plus me-1"></i> Agregar al Carrito
+              </button>
             </div>
           </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Lomo Saltado</h5>
-            <p class="card-text text-muted">Tierno lomo de res salteado con cebolla, tomate y papas fritas. Un clásico de la gastronomía peruana.</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <span class="h5 text-primary fw-bold mb-0">S/ 28.00</span>
-              <button class="btn btn-primary rounded-pill px-3" (click)="onAddToCart('Lomo Saltado')">
-                <i class="fas fa-cart-plus me-1"></i> Agregar
-              </button>
+
+          <div class="item-content">
+            <!-- Image Container -->
+            <div class="menu-image-container">
+              <img [src]="dish.image || '/assets/default-dish.jpg'"
+                   [alt]="dish.name"
+                   class="menu-image"
+                   loading="lazy"
+                   onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgdmlld0JveD0iMCAwIDQwMCA0MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE1MCIgcj0iNDAiIGZpbGw9IiM4QjQ1MTMiIG9wYWNpdHk9IjAuMSIvPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjMwIiBmaWxsPSIjRjM5QzEyIiBvcGFjaXR5PSIwLjA4Ii8+Cjx0ZXh0IHg9IjIwMCIgeT0iMjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNkM3NTdkIiBmb250LXNpemU9IjE0IiBmb250LWZhbWlseT0iQXJpYWwiPkltYWdlbiBkZSBwbGF0bzwvdGV4dD4KPC9zdmc+'">
+            </div>
+
+            <div class="item-details">
+              <p class="description">Uno de nuestros platos más populares según las preferencias de nuestros clientes.</p>
+              <p class="price">S/ {{dish.price.toFixed(2)}}</p>
+              <p class="category">#{{i + 1}} Más Vendido</p>
+
+              <div class="item-status">
+                <span class="badge" [class]="dish.isAvailable ? 'bg-success' : 'bg-warning'">
+                  {{dish.isAvailable ? 'Disponible' : 'No disponible'}}
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card dish-card h-100 border-0 shadow-sm card-hover">
-          <div class="position-relative">
-            <img src="/assets/ceviche.jpg" class="card-img-top" alt="Ceviche"
-                 onerror="this.src='/assets/default-food.jpg'">
-            <div class="card-badge">
-              <span class="badge bg-success">Vegetariano</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Ceviche Mixto</h5>
-            <p class="card-text text-muted">Fresco ceviche de pescado y mariscos con cebolla roja, ají limo y cilantro. Refrescante y delicioso.</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <span class="h5 text-primary fw-bold mb-0">S/ 32.00</span>
-              <button class="btn btn-primary rounded-pill px-3" (click)="onAddToCart('Ceviche Mixto')">
-                <i class="fas fa-cart-plus me-1"></i> Agregar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="card dish-card h-100 border-0 shadow-sm card-hover">
-          <div class="position-relative">
-            <img src="/assets/suspiro.jpg" class="card-img-top" alt="Suspiro Limeño"
-                 onerror="this.src='/assets/default-food.jpg'">
-            <div class="card-badge">
-              <span class="badge bg-warning text-dark">Postre</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <h5 class="card-title fw-bold">Suspiro Limeño</h5>
-            <p class="card-text text-muted">Esponjoso manjar blanco con dulce de leche y galleta molida. El postre perfecto para terminar.</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <span class="h5 text-primary fw-bold mb-0">S/ 18.00</span>
-              <button class="btn btn-primary rounded-pill px-3" (click)="onAddToCart('Suspiro Limeño')">
-                <i class="fas fa-cart-plus me-1"></i> Agregar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="text-center mt-5">
-      <button class="btn btn-primary btn-lg rounded-pill px-5 btn-modern" (click)="onViewMenu()">
-        <i class="fas fa-arrow-right me-2"></i> Ver Menú Completo
-      </button>
     </div>
   </div>
 </section>
@@ -775,6 +743,30 @@
 
 .testimonial-avatar img {
   border: 4px solid #ECF0F1;
+}
+
+.dish-image-container {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+}
+
+.dish-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+.dish-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.3) 100%);
+  border-radius: 8px 8px 0 0;
 }
 
 .rating-stars .fa-star {

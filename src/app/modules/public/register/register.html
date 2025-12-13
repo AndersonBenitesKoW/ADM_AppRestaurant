@@ -91,24 +91,44 @@
               <!-- Register Form -->
               <form [formGroup]="form" (ngSubmit)="onSubmit()">
                 <div class="mb-3">
-                  <label for="name" class="form-label fw-semibold">
+                  <label for="nombre" class="form-label fw-semibold">
                     <i class="fas fa-user me-1 text-muted"></i>
-                    Nombre completo
+                    Nombres
                   </label>
                   <div class="input-group">
                     <span class="input-group-text">
-                      <i class="fas fa-user"></i>
+                      <i class="fas fa-signature"></i>
                     </span>
                     <input type="text"
                            class="form-control form-control-lg"
-                           id="name"
-                           formControlName="name"
-                           placeholder="Ingresa tu nombre completo"
-                           autocomplete="name">
+                           id="nombre"
+                           formControlName="nombre"
+                           placeholder="Tu nombre"
+                           autocomplete="given-name">
                   </div>
-                  <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="text-danger small mt-1">
-                    <div *ngIf="form.get('name')?.errors?.['required']">Nombre es requerido</div>
-                    <div *ngIf="form.get('name')?.errors?.['minlength']">Mínimo 2 caracteres</div>
+                  <div *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched" class="text-danger small mt-1">
+                    <div *ngIf="form.get('nombre')?.errors?.['required']">Nombre es requerido</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="apellidos" class="form-label fw-semibold">
+                    <i class="fas fa-user me-1 text-muted"></i>
+                    Apellidos
+                  </label>
+                  <div class="input-group">
+                    <span class="input-group-text">
+                      <i class="fas fa-address-card"></i>
+                    </span>
+                    <input type="text"
+                           class="form-control form-control-lg"
+                           id="apellidos"
+                           formControlName="apellidos"
+                           placeholder="Tus apellidos"
+                           autocomplete="family-name">
+                  </div>
+                  <div *ngIf="form.get('apellidos')?.invalid && form.get('apellidos')?.touched" class="text-danger small mt-1">
+                    <div *ngIf="form.get('apellidos')?.errors?.['required']">Apellidos son requeridos</div>
                   </div>
                 </div>
 
@@ -131,28 +151,6 @@
                   <div *ngIf="form.get('email')?.invalid && form.get('email')?.touched" class="text-danger small mt-1">
                     <div *ngIf="form.get('email')?.errors?.['required']">Email es requerido</div>
                     <div *ngIf="form.get('email')?.errors?.['email']">Email inválido</div>
-                  </div>
-                </div>
-
-                <div class="mb-3">
-                  <label for="phone" class="form-label fw-semibold">
-                    <i class="fas fa-phone me-1 text-muted"></i>
-                    Teléfono
-                  </label>
-                  <div class="input-group">
-                    <span class="input-group-text">
-                      <i class="fas fa-phone"></i>
-                    </span>
-                    <input type="tel"
-                           class="form-control form-control-lg"
-                           id="phone"
-                           formControlName="phone"
-                           placeholder="Ingresa tu número de teléfono"
-                           autocomplete="tel">
-                  </div>
-                  <div *ngIf="form.get('phone')?.invalid && form.get('phone')?.touched" class="text-danger small mt-1">
-                    <div *ngIf="form.get('phone')?.errors?.['required']">Teléfono es requerido</div>
-                    <div *ngIf="form.get('phone')?.errors?.['pattern']">Teléfono inválido (mínimo 9 dígitos)</div>
                   </div>
                 </div>
 

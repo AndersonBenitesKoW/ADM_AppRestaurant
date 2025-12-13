@@ -22,7 +22,6 @@ export class MenuCategoryManagement implements OnInit {
   // Form data
   newCategory: Partial<MenuCategory> = {
     name: '',
-    order: 0,
     active: true
   };
 
@@ -59,32 +58,44 @@ export class MenuCategoryManagement implements OnInit {
     this.newCategory = { ...category };
   }
 
-  saveCategory() {
-    if (this.editingCategory) {
-      // Update existing category
-      console.log('Updating category:', this.newCategory);
-      this.categoryService.updateCategory(this.editingCategory.id, this.newCategory).then(() => {
+  async saveCategory() {
+    try {
+      console.log('saveCategory called with newCategory:', this.newCategory);
+      if (this.editingCategory) {
+        // Update existing category
+        console.log('Updating category:', this.newCategory);
+        await this.categoryService.updateCategory(this.editingCategory.id, this.newCategory);
+        console.log('Category updated successfully');
         this.cancelEdit();
-      });
-    } else {
-      // Add new category
-      const categoryToAdd: MenuCategory = {
-        ...this.newCategory,
-        id: Date.now().toString(),
-        restaurantId: 'default' // TODO: Get from context
-      } as MenuCategory;
-      console.log('Adding category:', categoryToAdd);
-      this.categoryService.createCategory(categoryToAdd).then(() => {
+      } else {
+        // Add new category
+        const categoryToAdd: Omit<MenuCategory, 'id' | 'createdAt' | 'updatedAt'> = {
+          ...this.newCategory,
+          restaurantId: 'default', // TODO: Get from context
+          name: this.newCategory.name || '',
+          active: this.newCategory.active ?? true
+        };
+        console.log('About to create category:', categoryToAdd);
+        await this.categoryService.createCategory(categoryToAdd);
+        console.log('Category created successfully');
         this.cancelEdit();
-      });
+      }
+    } catch (error) {
+      console.error('Error saving category:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Error desconocido';
+      alert(`Error al guardar la categoría: ${errorMessage}. Por favor, inténtalo de nuevo.`);
     }
   }
 
-  deleteCategory(category: MenuCategory) {
+  async deleteCategory(category: MenuCategory) {
     if (confirm(`¿Estás seguro de que quieres eliminar la categoría "${category.name}"?`)) {
-      this.categoryService.deleteCategory(category.id).then(() => {
+      try {
+        await this.categoryService.deleteCategory(category.id);
         console.log('Category deleted');
-      });
+      } catch (error) {
+        console.error('Error deleting category:', error);
+        alert('Error al eliminar la categoría. Por favor, inténtalo de nuevo.');
+      }
     }
   }
 
@@ -97,7 +108,6 @@ export class MenuCategoryManagement implements OnInit {
   private resetForm() {
     this.newCategory = {
       name: '',
-      order: 0,
       active: true
     };
   }

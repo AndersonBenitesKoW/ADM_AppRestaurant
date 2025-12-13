@@ -1,9 +1,11 @@
-export interface User {
+export interface AppUser {
   id: string;
   restaurantId: string;
   branchId: string | null;
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
+  password: string;
   role: string;
   createdAt: Date;
 }
