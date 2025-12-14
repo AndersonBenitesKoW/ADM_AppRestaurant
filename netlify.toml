@@ -1,7 +1,7 @@
 [build]
-  base    = "Restaurante"
+  base    = "."
   command = "npm run build"
-  publish = "Restaurante/dist/Restaurante"
+  publish = "dist/Restaurante"
 
 # Redirect all routes to index.html for Angular SPA
 [[redirects]]
