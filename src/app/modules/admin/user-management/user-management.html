@@ -14,6 +14,9 @@
   <!-- Create User Form -->
    <div *ngIf="successMessage" class="alert-success">
   {{ successMessage }}
+  <div *ngIf="generatedPassword" class="generated-password">
+    <strong>Contraseña generada:</strong> {{ generatedPassword }}
+  </div>
 </div>
 
   <div *ngIf="showCreateForm" class="create-form">
@@ -36,20 +39,30 @@
         </div>
         <div class="form-group">
           <label>Contraseña:</label>
-          <input type="password" [(ngModel)]="newUser.password" name="password">
+          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="newUser.password" name="password" placeholder="Ingresa o genera automáticamente">
+          <button type="button" (click)="generateAndShowPassword()" class="btn-generate">Generar</button>
+        </div>
+        <div class="form-group">
+          <label for="showPassword" class="checkbox-label">Ver contraseña</label>
+          <input type="checkbox" id="showPassword" [(ngModel)]="showPassword" name="showPassword" class="checkbox-input">
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label>Rol:</label>
           <select [(ngModel)]="newUser.role" name="role">
-            <option value="staff">Staff</option>
             <option value="admin">Admin</option>
+            <option value="cook">Cocinero</option>
+            <option value="waiter">Mozo</option>
+            <option value="user">Cliente</option>
           </select>
         </div>
         <div class="form-group">
-          <label>ID Sucursal (opcional):</label>
-          <input type="text" [(ngModel)]="newUser.branchId" name="branchId">
+          <label>Sucursal (opcional):</label>
+          <select [(ngModel)]="newUser.branchId" name="branchId">
+            <option value="">Ninguna</option>
+            <option *ngFor="let branch of branches$ | async" [value]="branch.id">{{branch.name}}</option>
+          </select>
         </div>
       </div>
       <button type="submit" class="btn-submit">Crear Usuario</button>
@@ -64,6 +77,7 @@
           <th>Nombre</th>
           <th>Apellidos</th>
           <th>Email</th>
+          <th>Contraseña</th>
           <th>Rol</th>
           <th>Sucursal</th>
           <th>Fecha Creación</th>
@@ -75,8 +89,9 @@
           <td *ngIf="editingUser?.id !== user.id">{{ user.firstName }}</td>
           <td *ngIf="editingUser?.id !== user.id">{{ user.lastName }}</td>
           <td *ngIf="editingUser?.id !== user.id">{{ user.email }}</td>
-          <td *ngIf="editingUser?.id !== user.id">{{ user.role }}</td>
-          <td *ngIf="editingUser?.id !== user.id">{{ user.branchId || 'N/A' }}</td>
+          <td *ngIf="editingUser?.id !== user.id">{{ user.password }}</td>
+          <td *ngIf="editingUser?.id !== user.id">{{ getRoleLabel(user.role) }}</td>
+          <td *ngIf="editingUser?.id !== user.id">{{ getBranchName(user.branchId) }}</td>
           <td>{{ user.createdAt | date:'short' }}</td>
           <td>
             <button *ngIf="editingUser?.id !== user.id" (click)="editUser(user)" class="btn-edit">Editar</button>
@@ -89,13 +104,21 @@
           <td><input type="text" [(ngModel)]="editingNombre" placeholder="Nombre"></td>
           <td><input type="text" [(ngModel)]="editingApellidos" placeholder="Apellidos"></td>
           <td><input type="email" [(ngModel)]="editingUser!.email"></td>
+          <td><input type="text" [(ngModel)]="editingUser!.password" placeholder="Contraseña"></td>
           <td>
             <select [(ngModel)]="editingUser!.role">
-              <option value="staff">Staff</option>
               <option value="admin">Admin</option>
+              <option value="cook">Cocinero</option>
+              <option value="waiter">Mozo</option>
+              <option value="user">Cliente</option>
             </select>
           </td>
-          <td><input type="text" [(ngModel)]="editingUser!.branchId"></td>
+          <td>
+            <select [(ngModel)]="editingUser!.branchId">
+              <option value="">Ninguna</option>
+              <option *ngFor="let branch of branches$ | async" [value]="branch.id">{{branch.name}}</option>
+            </select>
+          </td>
           <td>{{ editingUser!.createdAt | date:'short' }}</td>
           <td>
             <button (click)="updateUser()" class="btn-save">Guardar</button>

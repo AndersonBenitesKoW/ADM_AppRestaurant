@@ -25,6 +25,11 @@
           </li>
         </ul>
         <ul class="navbar-nav">
+          <li class="nav-item" *ngIf="isAdmin">
+            <button class="nav-link px-3 btn btn-warning text-dark rounded-pill me-2" (click)="goToAdmin()">
+              <i class="fas fa-cog me-1"></i>Panel Admin
+            </button>
+          </li>
           <li class="nav-item">
             <a class="nav-link px-3 position-relative" routerLink="/cart" routerLinkActive="active">
               <i class="fas fa-shopping-cart me-1"></i>Carrito
@@ -36,6 +41,9 @@
           </li>
           <li class="nav-item">
             <a class="nav-link px-3 btn btn-outline-light rounded-pill ms-2" routerLink="/register" routerLinkActive="active">Registrarse</a>
+          </li>
+          <li class="nav-item" *ngIf="isLoggedIn">
+            <button class="nav-link px-3 btn btn-outline-light rounded-pill ms-2" (click)="logout()">Cerrar Sesión</button>
           </li>
         </ul>
       </div>

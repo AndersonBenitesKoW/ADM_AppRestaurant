@@ -15,4 +15,8 @@ export class AdminLayoutComponent {
     this.auth.logout();
     this.router.navigate(['/']);
   }
+
+  goToPublic() {
+    this.router.navigate(['/']);
+  }
 }

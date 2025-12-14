@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { OrdersService } from '../../../services/orders';
-import { Order } from '../../../models/order';
+import { Order, OrderItem } from '../../../models/order';
+import { Auth } from '../../../services/auth';
 
 @Component({
   selector: 'app-orders',
@@ -17,6 +18,13 @@ export class Orders implements OnInit {
   filteredOrders: Order[] = [];
   selectedStatus: string = 'all';
   selectedType: string = 'all';
+  showCreateOrderForm: boolean = false;
+  newOrder: Partial<Order> = {
+    type: 'dine_in',
+    tableId: null,
+    status: 'pending'
+  };
+  orderItems: { name: string; qty: number; price: number }[] = [];
   statusOptions = [
     { value: 'all', label: 'Todas' },
     { value: 'pending', label: 'Pendientes' },
@@ -27,7 +35,7 @@ export class Orders implements OnInit {
     { value: 'cancelled', label: 'Canceladas' }
   ];
 
-  constructor(private ordersService: OrdersService) {}
+  constructor(private ordersService: OrdersService, private auth: Auth) {}
 
   ngOnInit() {
     this.orders$ = this.ordersService.getOrders();
@@ -38,10 +46,24 @@ export class Orders implements OnInit {
   }
 
   applyFilter() {
+    const userRole = this.auth.getUserRole();
     this.filteredOrders = this.orders.filter(order => {
+      // Filter by user role
+      let roleMatch = true;
+      if (userRole === 'cook') {
+        // Cocinero solo ve órdenes en preparación o listas
+        roleMatch = ['pending', 'confirmed', 'preparing', 'ready'].includes(order.status);
+      } else if (userRole === 'waiter') {
+        // Mozo ve todas las órdenes
+        roleMatch = true;
+      } else {
+        // Admin ve todas
+        roleMatch = true;
+      }
+
       const statusMatch = this.selectedStatus === 'all' || order.status === this.selectedStatus;
       const typeMatch = this.selectedType === 'all' || order.type === this.selectedType;
-      return statusMatch && typeMatch;
+      return roleMatch && statusMatch && typeMatch;
     });
   }
 
@@ -143,5 +165,58 @@ export class Orders implements OnInit {
 
   canDeliver(order: Order): boolean {
     return order.status === 'ready';
+  }
+
+  addItem() {
+    this.orderItems.push({ name: '', qty: 1, price: 0 });
+  }
+
+  removeItem(index: number) {
+    this.orderItems.splice(index, 1);
+  }
+
+  calculateTotal(): number {
+    return this.orderItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  }
+
+  createOrder() {
+    if (this.orderItems.length === 0) {
+      alert('Agregue al menos un item al pedido');
+      return;
+    }
+
+    const items: OrderItem[] = this.orderItems.map(item => ({
+      itemId: item.name.toLowerCase().replace(/\s+/g, '-'),
+      name: item.name,
+      price: item.price,
+      qty: item.qty,
+      modifiers: [],
+      notes: ''
+    }));
+
+    const subtotal = this.calculateTotal();
+    const tax = subtotal * 0.18; // 18% IGV
+    const total = subtotal + tax;
+
+    const orderData: Omit<Order, 'id' | 'createdAt' | 'updatedAt'> = {
+      restaurantId: '001',
+      branchId: '001',
+      tableId: this.newOrder.tableId || null,
+      customerId: null,
+      type: this.newOrder.type as string,
+      status: 'pending',
+      items: items,
+      subtotal: subtotal,
+      tax: tax,
+      total: total,
+      paymentMethod: 'cash',
+      paymentStatus: 'pending'
+    };
+
+    this.ordersService.createOrder(orderData).then(() => {
+      this.showCreateOrderForm = false;
+      this.newOrder = { type: 'dine_in', tableId: null, status: 'pending' };
+      this.orderItems = [];
+    });
   }
 }

@@ -11,7 +11,7 @@
   </div>
 
   <div class="category-grid">
-    <div *ngFor="let category of filteredCategories" class="category-card">
+    <div *ngFor="let category of filteredCategories$ | async" class="category-card">
       <div class="category-header">
         <h3>{{category.name}}</h3>
         <div class="category-actions">

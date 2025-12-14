@@ -156,3 +156,31 @@ th {
   text-align: center;
   padding: 20px;
 }
+
+.checkbox-label {
+  font-weight: bold;
+  color: #007bff;
+  margin-bottom: 5px;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.checkbox-input {
+  width: 20px;
+  height: 20px;
+  accent-color: #007bff;
+}
+
+.btn-generate {
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.btn-generate:hover {
+  background-color: #138496;
+}

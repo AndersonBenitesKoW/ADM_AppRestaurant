@@ -1,6 +1,9 @@
 <div class="orders-container">
   <div class="orders-header">
     <h2>Gestión de Pedidos</h2>
+    <button class="btn-create-order" (click)="showCreateOrderForm = !showCreateOrderForm">
+      Nueva Orden
+    </button>
     <div class="header-stats">
       <div class="stat-card">
         <span class="stat-number">{{getOrdersCount('pending')}}</span>
@@ -14,6 +17,70 @@
         <span class="stat-number">{{getOrdersCount('ready')}}</span>
         <span class="stat-label">Listos</span>
       </div>
+    </div>
+  </div>
+
+  <!-- Create Order Form -->
+  <div *ngIf="showCreateOrderForm" class="create-order-form card shadow-lg border-0">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h3 class="card-title mb-0">
+        <i class="fas fa-plus me-2"></i>Crear Nueva Orden
+      </h3>
+      <button type="button" class="btn-close btn-close-white" (click)="showCreateOrderForm = false"></button>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="createOrder()">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Tipo de Orden</label>
+            <select class="form-select" [(ngModel)]="newOrder.type" name="type" required>
+              <option value="dine_in">Comer aquí</option>
+              <option value="takeout">Para llevar</option>
+            </select>
+          </div>
+          <div class="col-md-6" *ngIf="newOrder.type === 'dine_in'">
+            <label class="form-label fw-semibold">Mesa</label>
+            <input type="text" class="form-control" [(ngModel)]="newOrder.tableId" name="tableId" placeholder="Número de mesa">
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label class="form-label fw-semibold">Items del Pedido</label>
+          <div class="items-list mb-3" *ngIf="orderItems.length > 0">
+            <div class="item-row d-flex align-items-center justify-content-between p-2 border rounded mb-2" *ngFor="let item of orderItems; let i = index">
+              <div class="d-flex align-items-center">
+                <input type="text" class="form-control form-control-sm me-2" [(ngModel)]="item.name" [name]="'itemName' + i" placeholder="Nombre del item">
+                <input type="number" class="form-control form-control-sm me-2" [(ngModel)]="item.qty" [name]="'itemQty' + i" min="1" placeholder="Cant.">
+                <input type="number" class="form-control form-control-sm me-2" [(ngModel)]="item.price" [name]="'itemPrice' + i" step="0.01" placeholder="Precio">
+              </div>
+              <div class="d-flex align-items-center">
+                <span class="fw-bold me-3">S/ {{(item.price * item.qty).toFixed(2)}}</span>
+                <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeItem(i)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="addItem()">
+            <i class="fas fa-plus me-1"></i>Agregar Item
+          </button>
+        </div>
+
+        <div class="mt-4 pt-3 border-top">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Total: S/ {{calculateTotal().toFixed(2)}}</h5>
+          </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save me-1"></i>Crear Orden
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="showCreateOrderForm = false">
+            <i class="fas fa-times me-1"></i>Cancelar
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 

@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { MenuCategoryService } from '../../../services/menu-category';
 import { MenuCategory } from '../../../models/menu-category';
 
@@ -13,9 +14,9 @@ import { MenuCategory } from '../../../models/menu-category';
 })
 export class MenuCategoryManagement implements OnInit {
   categories$: Observable<MenuCategory[]> = new Observable<MenuCategory[]>();
-  categories: MenuCategory[] = [];
-  filteredCategories: MenuCategory[] = [];
   searchTerm: string = '';
+  searchTerm$ = new BehaviorSubject<string>('');
+  filteredCategories$: Observable<MenuCategory[]>;
   showAddForm: boolean = false;
   editingCategory: MenuCategory | null = null;
 
@@ -25,26 +26,24 @@ export class MenuCategoryManagement implements OnInit {
     active: true
   };
 
-  constructor(private categoryService: MenuCategoryService) {}
+  constructor(private categoryService: MenuCategoryService) {
+    this.categories$ = this.categoryService.getCategories();
+    this.filteredCategories$ = combineLatest([this.categories$, this.searchTerm$]).pipe(
+      map(([categories, term]) =>
+        categories.filter(category =>
+          category.name.toLowerCase().includes(term.toLowerCase())
+        )
+      )
+    );
+  }
 
   ngOnInit() {
-    this.categories$ = this.categoryService.getCategories();
-    this.categories$.subscribe(categories => {
-      this.categories = categories;
-      this.applyFilters();
-    });
+    // No need to subscribe manually, using async pipe in template
   }
 
-  applyFilters() {
-    this.filteredCategories = this.categories.filter(category => {
-      const matchesSearch = category.name.toLowerCase().includes(this.searchTerm.toLowerCase());
-      return matchesSearch;
-    });
-  }
-
-  onSearch() {
-    this.applyFilters();
-  }
+    onSearch() {
+      this.searchTerm$.next(this.searchTerm);
+    }
 
   addNewCategory() {
     this.showAddForm = true;

@@ -1,7 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { MenuService } from '../../../services/menu';
 import { MenuCategoryService } from '../../../services/menu-category';
 import { MenuItem } from '../../../models/menu-item';
@@ -15,10 +16,11 @@ import { MenuCategory } from '../../../models/menu-category';
 })
 export class MenuManagement implements OnInit {
   menuItems$: Observable<MenuItem[]> = new Observable<MenuItem[]>();
-  menuItems: MenuItem[] = [];
-  filteredItems: MenuItem[] = [];
   selectedCategory: string = 'all';
   searchTerm: string = '';
+  selectedCategory$ = new BehaviorSubject<string>('all');
+  searchTerm$ = new BehaviorSubject<string>('');
+  filteredItems$: Observable<MenuItem[]>;
   showAddForm: boolean = false;
   editingItem: MenuItem | null = null;
   successMessage: string = '';
@@ -44,11 +46,21 @@ export class MenuManagement implements OnInit {
   variantsString: string = '';
   modifiersString: string = '';
 
-  constructor(private menuService: MenuService, private categoryService: MenuCategoryService) {}
+  constructor(private menuService: MenuService, private categoryService: MenuCategoryService) {
+    this.menuItems$ = this.menuService.getMenuItems();
+    this.filteredItems$ = combineLatest([this.menuItems$, this.selectedCategory$, this.searchTerm$]).pipe(
+      map(([items, category, term]) =>
+        items.filter(item => {
+          const matchesCategory = category === 'all' || item.categoryId === category;
+          const matchesSearch = item.name.toLowerCase().includes(term.toLowerCase()) ||
+                                item.description.toLowerCase().includes(term.toLowerCase());
+          return matchesCategory && matchesSearch;
+        })
+      )
+    );
+  }
 
   ngOnInit() {
-    this.loadMenuItems();
-
     // Load categories
     this.categoryService.getCategories().subscribe(categories => {
       console.log('MenuManagement: Loaded categories from service:', categories);
@@ -58,34 +70,12 @@ export class MenuManagement implements OnInit {
     });
   }
 
-  loadMenuItems() {
-    this.menuItems$ = this.menuService.getMenuItems();
-    this.menuItems$.subscribe(items => {
-      console.log('Loaded menu items:', items);
-      this.menuItems = items;
-      this.applyFilters();
-    });
-  }
-
-  applyFilters() {
-    console.log('Applying filters - selectedCategory:', this.selectedCategory, 'searchTerm:', this.searchTerm);
-    this.filteredItems = this.menuItems.filter(item => {
-      const matchesCategory = this.selectedCategory === 'all' || item.categoryId === this.selectedCategory;
-      const matchesSearch = item.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                            item.description.toLowerCase().includes(this.searchTerm.toLowerCase());
-      console.log('Item:', item.name, 'categoryId:', item.categoryId, 'matchesCategory:', matchesCategory, 'matchesSearch:', matchesSearch);
-      return matchesCategory && matchesSearch;
-    });
-    console.log('Filtered items count:', this.filteredItems.length);
-  }
-
   onSearch() {
-    this.applyFilters();
+    this.searchTerm$.next(this.searchTerm);
   }
 
   filterByCategory(categoryId: string) {
-    this.selectedCategory = categoryId;
-    this.applyFilters();
+    this.selectedCategory$.next(categoryId);
   }
 
   addNewItem() {

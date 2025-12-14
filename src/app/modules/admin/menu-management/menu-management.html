@@ -35,7 +35,7 @@
   </div>
 
   <div class="menu-grid">
-    <div *ngFor="let item of filteredItems" class="menu-item-card">
+    <div *ngFor="let item of filteredItems$ | async" class="menu-item-card">
       <div class="item-header">
         <h3>{{item.name}}</h3>
         <div class="item-actions">

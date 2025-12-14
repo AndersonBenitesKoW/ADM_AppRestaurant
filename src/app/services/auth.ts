@@ -2,13 +2,21 @@ import { Injectable } from '@angular/core';
 import { collection, query, where, getDocs } from 'firebase/firestore';
 import { db } from '../firebase.config';
 
-export type UserRole = 'customer' | 'staff' | 'admin' | 'cocinero' | 'cliente';
+export type UserRole = 'admin' | 'cook' | 'waiter' | 'user';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Auth {
   private currentUser: { email: string; role: UserRole } | null = null;
+
+  constructor() {
+    // Load from localStorage
+    const stored = localStorage.getItem('currentUser');
+    if (stored) {
+      this.currentUser = JSON.parse(stored);
+    }
+  }
 
   async login(email: string, password: string): Promise<{ success: boolean; role?: UserRole; message?: string }> {
     console.log('Auth.login called with email:', email);
@@ -25,6 +33,7 @@ export class Auth {
         if (email.includes('admin')) {
           console.log('Using simulated admin login');
           this.currentUser = { email, role: 'admin' };
+          localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
           return { success: true, role: 'admin' };
         }
         return { success: false, message: 'Usuario no encontrado' };
@@ -42,6 +51,7 @@ export class Auth {
       const role = userData['role'] as UserRole;
       console.log('Login successful with role:', role);
       this.currentUser = { email, role };
+      localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
       return { success: true, role };
     } catch (error) {
       console.error('Error during login:', error);
@@ -67,6 +77,7 @@ export class Auth {
 
   logout(): void {
     this.currentUser = null;
+    localStorage.removeItem('currentUser');
   }
 
   getCurrentUser() {

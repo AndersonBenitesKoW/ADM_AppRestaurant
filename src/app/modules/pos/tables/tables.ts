@@ -220,6 +220,19 @@ export class Tables implements OnInit {
     this.showNewOrderModal = true;
   }
 
+  viewOrder(order: Order) {
+    // Navigate to order details or show modal
+    this.router.navigate(['/pos/orders'], {
+      queryParams: { orderId: order.id }
+    });
+  }
+
+  createOrder() {
+    // TODO: Implement create order logic
+    alert('Funcionalidad de crear pedido próximamente disponible');
+    this.closeModal();
+  }
+
   onPayment(order: Order) {
     // Navigate to payment component
     this.router.navigate(['/pos/payment'], {

@@ -87,7 +87,7 @@
               </button>
             </div>
             <div *ngIf="table.status === 'occupied' && table.currentOrder">
-              <button class="btn btn-sm btn-outline-primary w-100" (click)="$event.stopPropagation()">
+              <button class="btn btn-sm btn-outline-primary w-100" (click)="viewOrder(table.currentOrder); $event.stopPropagation()">
                 <i class="fas fa-eye me-1"></i> Ver Pedido
               </button>
             </div>
@@ -199,7 +199,7 @@
             <i class="fas fa-plus fa-2x"></i>
           </div>
           <h6 class="card-title mb-2">Nuevo Pedido</h6>
-          <button class="btn btn-primary btn-sm w-100" data-bs-toggle="modal" data-bs-target="#newOrderModal">
+          <button class="btn btn-primary btn-sm w-100" (click)="onNewOrder()">
             <i class="fas fa-plus me-1"></i> Crear
           </button>
         </div>
@@ -251,14 +251,15 @@
 </div>
 
 <!-- New Order Modal -->
-<div class="modal fade" id="newOrderModal" tabindex="-1" aria-labelledby="newOrderModalLabel" aria-hidden="true">
+<div *ngIf="showNewOrderModal" class="modal fade show d-block" tabindex="-1" aria-labelledby="newOrderModalLabel" aria-hidden="true">
+  <div class="modal-backdrop fade show" (click)="closeModal()"></div>
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header bg-primary text-white">
         <h5 class="modal-title" id="newOrderModalLabel">
           <i class="fas fa-plus me-2"></i> Nuevo Pedido
         </h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close btn-close-white" (click)="closeModal()" aria-label="Close"></button>
       </div>
       <div class="modal-body">
         <div class="row g-3">
@@ -337,10 +338,10 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">
           <i class="fas fa-times me-1"></i> Cancelar
         </button>
-        <button type="button" class="btn btn-primary">
+        <button type="button" class="btn btn-primary" (click)="createOrder()">
           <i class="fas fa-check me-1"></i> Guardar Pedido
         </button>
       </div>

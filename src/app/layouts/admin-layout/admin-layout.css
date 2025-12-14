@@ -101,6 +101,22 @@
   background-color: #c82333;
 }
 
+.view-site-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background-color 0.3s;
+  margin-right: 1rem;
+}
+
+.view-site-btn:hover {
+  background-color: #0056b3;
+}
+
 .content-body {
   flex: 1;
   padding: 2rem;

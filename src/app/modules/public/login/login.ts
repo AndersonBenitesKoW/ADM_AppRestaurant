@@ -61,11 +61,11 @@ export class Login {
       case 'admin':
         this.router.navigate(['/admin']);
         break;
-      case 'staff':
-      case 'cocinero':
+      case 'cook':
+      case 'waiter':
         this.router.navigate(['/pos']);
         break;
-      case 'customer':
+      case 'user':
       default:
         this.router.navigate(['/']);
         break;
