@@ -11,7 +11,7 @@
   </div>
 
   <div class="branch-grid">
-    <div *ngFor="let branch of filteredBranches" class="branch-card">
+    <div *ngFor="let branch of filteredBranches$ | async" class="branch-card">
       <div class="branch-header">
         <h3>{{branch.name}}</h3>
         <div class="branch-actions">

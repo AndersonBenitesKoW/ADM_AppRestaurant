@@ -11,7 +11,7 @@
   </div>
 
   <div class="promotion-grid">
-    <div *ngFor="let promotion of filteredPromotions" class="promotion-card">
+    <div *ngFor="let promotion of filteredPromotions$ | async" class="promotion-card">
       <div class="promotion-header">
         <div class="promotion-info">
           <img *ngIf="promotion.image" [src]="promotion.image" [alt]="promotion.title" class="promotion-image">

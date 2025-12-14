@@ -1,7 +1,8 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { BranchService } from '../../../services/branch';
 import { Branch } from '../../../models/branch';
 
@@ -13,9 +14,9 @@ import { Branch } from '../../../models/branch';
 })
 export class BranchManagement implements OnInit {
   branches$: Observable<Branch[]> = new Observable<Branch[]>();
-  branches: Branch[] = [];
-  filteredBranches: Branch[] = [];
   searchTerm: string = '';
+  searchTerm$ = new BehaviorSubject<string>('');
+  filteredBranches$: Observable<Branch[]>;
   showAddForm: boolean = false;
   editingBranch: Branch | null = null;
 
@@ -37,28 +38,27 @@ export class BranchManagement implements OnInit {
     status: 'open'
   };
 
-  constructor(private branchService: BranchService) {}
-ngOnInit() {
-   this.branches$ = this.branchService.getBranches();
-  this.branches$.subscribe(branches => {
-    this.branches = branches;
-    this.filteredBranches = branches; // Aseguramos que el array filtrado se llene de inmediato
-    this.applyFilters();
-  });
-}
-
-
-  applyFilters() {
-    this.filteredBranches = this.branches.filter(branch => {
-      const matchesSearch = branch.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                            branch.address.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                            branch.phone.toLowerCase().includes(this.searchTerm.toLowerCase());
-      return matchesSearch;
-    });
+  constructor(private branchService: BranchService) {
+    this.branches$ = this.branchService.getBranches();
+    this.filteredBranches$ = combineLatest([this.branches$, this.searchTerm$]).pipe(
+      map(([branches, term]) =>
+        branches.filter(branch =>
+          branch.name.toLowerCase().includes(term.toLowerCase()) ||
+          branch.address.toLowerCase().includes(term.toLowerCase()) ||
+          branch.phone.toLowerCase().includes(term.toLowerCase())
+        )
+      )
+    );
   }
 
+  ngOnInit() {
+    // No need to subscribe manually, using async pipe in template
+  }
+
+
   onSearch() {
-    this.applyFilters();
+    // Emit the current search term to trigger filtering
+    this.searchTerm$.next(this.searchTerm);
   }
 
   addNewBranch() {

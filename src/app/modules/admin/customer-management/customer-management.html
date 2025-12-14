@@ -11,7 +11,7 @@
   </div>
 
   <div class="customer-grid">
-    <div *ngFor="let customer of filteredCustomers" class="customer-card">
+    <div *ngFor="let customer of filteredCustomers$ | async" class="customer-card">
       <div class="customer-header">
         <h3>{{customer.name}}</h3>
         <div class="customer-actions">

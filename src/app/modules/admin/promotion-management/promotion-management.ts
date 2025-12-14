@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { PromotionsService } from '../../../services/promotions';
 import { Promotion } from '../../../models/promotion';
 
@@ -13,9 +14,9 @@ import { Promotion } from '../../../models/promotion';
 })
 export class PromotionManagement implements OnInit {
   promotions$: Observable<Promotion[]> = new Observable<Promotion[]>();
-  promotions: Promotion[] = [];
-  filteredPromotions: Promotion[] = [];
   searchTerm: string = '';
+  searchTerm$ = new BehaviorSubject<string>('');
+  filteredPromotions$: Observable<Promotion[]>;
   showAddForm: boolean = false;
   editingPromotion: Promotion | null = null;
 
@@ -38,37 +39,29 @@ export class PromotionManagement implements OnInit {
   validHoursStart: string = '12';
   validHoursEnd: string = '22';
 
-  constructor(private promotionsService: PromotionsService) {}
-
-ngOnInit() {
-  this.promotions$ = this.promotionsService.getPromotions();
-
-  this.promotions$.subscribe(promotions => {
-    this.promotions = promotions;
-    this.filteredPromotions = promotions; // ✅ CLAVE
-    this.applyFilters();
-  });
-}
-
-applyFilters() {
-  const term = this.searchTerm.toLowerCase();
-
-  this.filteredPromotions = this.promotions.filter(promotion => {
-    const title = promotion.title?.toLowerCase() || '';
-    const description = promotion.description?.toLowerCase() || '';
-    const type = promotion.type?.toLowerCase() || '';
-
-    return (
-      title.includes(term) ||
-      description.includes(term) ||
-      type.includes(term)
+  constructor(private promotionsService: PromotionsService) {
+    this.promotions$ = this.promotionsService.getPromotions();
+    this.filteredPromotions$ = combineLatest([this.promotions$, this.searchTerm$]).pipe(
+      map(([promotions, term]) =>
+        promotions.filter(promotion => {
+          const title = promotion.title?.toLowerCase() || '';
+          const description = promotion.description?.toLowerCase() || '';
+          const type = promotion.type?.toLowerCase() || '';
+          return title.includes(term.toLowerCase()) ||
+                 description.includes(term.toLowerCase()) ||
+                 type.includes(term.toLowerCase());
+        })
+      )
     );
-  });
-}
+  }
 
+  ngOnInit() {
+    // No need to subscribe manually, using async pipe in template
+  }
 
   onSearch() {
-    this.applyFilters();
+    // Emit the current search term to trigger filtering
+    this.searchTerm$.next(this.searchTerm);
   }
 
   addNewPromotion() {

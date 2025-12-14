@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { CustomerService } from '../../../services/customer';
 import { Customer } from '../../../models/customer';
 
@@ -13,9 +14,9 @@ import { Customer } from '../../../models/customer';
 })
 export class CustomerManagement implements OnInit {
   customers$: Observable<Customer[]> = new Observable<Customer[]>();
-  customers: Customer[] = [];
-  filteredCustomers: Customer[] = [];
   searchTerm: string = '';
+  searchTerm$ = new BehaviorSubject<string>('');
+  filteredCustomers$: Observable<Customer[]>;
   showAddForm: boolean = false;
   editingCustomer: Customer | null = null;
 
@@ -32,39 +33,30 @@ export class CustomerManagement implements OnInit {
   // Helper properties for form
   favoriteItemsString: string = '';
 
-  constructor(private customerService: CustomerService) {}
-
-  ngOnInit() {
-    this.loadCustomers();
+  constructor(private customerService: CustomerService) {
+    this.customers$ = this.customerService.getCustomers();
+    this.filteredCustomers$ = combineLatest([this.customers$, this.searchTerm$]).pipe(
+      map(([customers, term]) =>
+        customers.filter(customer => {
+          const name = customer.name?.toLowerCase() || '';
+          const email = customer.email?.toLowerCase() || '';
+          const phone = customer.phone?.toLowerCase() || '';
+          return name.includes(term.toLowerCase()) ||
+                 email.includes(term.toLowerCase()) ||
+                 phone.includes(term.toLowerCase());
+        })
+      )
+    );
   }
 
- loadCustomers() {
-  this.customers$ = this.customerService.getCustomers();
-  this.customers$.subscribe(customers => {
-    this.customers = customers;
-    this.filteredCustomers = customers; // Aseguramos que el array filtrado se llene de inmediato
-    this.applyFilters();
-  });
-}
+  ngOnInit() {
+    // No need to subscribe manually, using async pipe in template
+  }
 
 
-applyFilters() {
-  const term = this.searchTerm.toLowerCase();
-
-  this.filteredCustomers = this.customers.filter(customer => {
-    const name = customer.name?.toLowerCase() || '';
-    const email = customer.email?.toLowerCase() || '';
-    const phone = customer.phone?.toLowerCase() || '';
-
-    return (
-      name.includes(term) ||
-      email.includes(term) ||
-      phone.includes(term)
-    );
-  });
-}
   onSearch() {
-    this.applyFilters();
+    // Emit the current search term to trigger filtering
+    this.searchTerm$.next(this.searchTerm);
   }
 
   addNewCustomer() {

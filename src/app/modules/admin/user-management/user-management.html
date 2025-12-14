@@ -71,7 +71,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let user of users">
+        <tr *ngFor="let user of users$ | async">
           <td *ngIf="editingUser?.id !== user.id">{{ user.firstName }}</td>
           <td *ngIf="editingUser?.id !== user.id">{{ user.lastName }}</td>
           <td *ngIf="editingUser?.id !== user.id">{{ user.email }}</td>

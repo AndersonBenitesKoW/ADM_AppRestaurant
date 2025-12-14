@@ -11,7 +11,7 @@
   </div>
 
   <div class="notification-grid">
-    <div *ngFor="let notification of filteredNotifications" class="notification-card">
+    <div *ngFor="let notification of filteredNotifications$ | async" class="notification-card">
       <div class="notification-header">
         <div class="notification-info">
           <h3>{{notification.title}}</h3>

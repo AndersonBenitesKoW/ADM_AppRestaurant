@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { NotificationService } from '../../../services/notification';
 import { Notification } from '../../../models/notification';
 
@@ -13,9 +14,9 @@ import { Notification } from '../../../models/notification';
 })
 export class NotificationManagement implements OnInit {
   notifications$: Observable<Notification[]> = new Observable<Notification[]>();
-  notifications: Notification[] = [];
-  filteredNotifications: Notification[] = [];
   searchTerm: string = '';
+  searchTerm$ = new BehaviorSubject<string>('');
+  filteredNotifications$: Observable<Notification[]>;
   showAddForm: boolean = false;
   editingNotification: Notification | null = null;
 
@@ -29,28 +30,27 @@ export class NotificationManagement implements OnInit {
     read: false
   };
 
-  constructor(private notificationService: NotificationService) {}
+  constructor(private notificationService: NotificationService) {
+    this.notifications$ = this.notificationService.getNotifications();
+    this.filteredNotifications$ = combineLatest([this.notifications$, this.searchTerm$]).pipe(
+      map(([notifications, term]) =>
+        notifications.filter(notification =>
+          notification.title.toLowerCase().includes(term.toLowerCase()) ||
+          notification.message.toLowerCase().includes(term.toLowerCase()) ||
+          notification.type.toLowerCase().includes(term.toLowerCase())
+        )
+      )
+    );
+  }
 
   ngOnInit() {
-    this.notifications$ = this.notificationService.getNotifications();
-    this.notifications$.subscribe(notifications => {
-      this.notifications = notifications;
-      this.applyFilters();
-    });
+    // No need to subscribe manually, using async pipe in template
   }
 
-  applyFilters() {
-    this.filteredNotifications = this.notifications.filter(notification => {
-      const matchesSearch = notification.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                            notification.message.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                            notification.type.toLowerCase().includes(this.searchTerm.toLowerCase());
-      return matchesSearch;
-    });
-  }
-
-  onSearch() {
-    this.applyFilters();
-  }
+    onSearch() {
+      // Emit the current search term to trigger filtering
+      this.searchTerm$.next(this.searchTerm);
+    }
 
   addNewNotification() {
     this.showAddForm = true;

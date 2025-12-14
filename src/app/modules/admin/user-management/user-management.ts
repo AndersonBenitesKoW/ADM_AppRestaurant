@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Observable } from 'rxjs';
 import { AppUser } from '../../../models/user';
 import { UserService } from '../../../services/user';
 
@@ -11,7 +12,7 @@ import { UserService } from '../../../services/user';
   styleUrl: './user-management.css',
 })
 export class UserManagement implements OnInit {
-  users: AppUser[] = [];
+  users$: Observable<AppUser[]> = new Observable<AppUser[]>();
   isLoading: boolean = false;
   showCreateForm: boolean = false;
   editingUser: AppUser | null = null;
@@ -37,17 +38,8 @@ export class UserManagement implements OnInit {
   constructor(private userService: UserService) {}
 
   ngOnInit() {
-    this.loadUsers();
+    this.users$ = this.userService.getUsers();
   }
-
-  loadUsers() {
-  this.isLoading = true;
-
-  this.userService.getUsers().subscribe(users => {
-    this.users = users;
-    this.isLoading = false; // 🔥 SIEMPRE se apaga
-  });
-}
 
   createUser() {
     console.log('createUser called');
@@ -77,7 +69,6 @@ export class UserManagement implements OnInit {
       this.apellidos = '';
       this.newUser = { firstName: '', lastName: '', email: '', password: '', role: 'staff', restaurantId: '1', branchId: null };
       this.showCreateForm = false;
-      this.loadUsers();
     }).catch((error) => {
       console.error('Error creating user:', error);
       alert('Error al crear el usuario');
@@ -100,15 +91,12 @@ export class UserManagement implements OnInit {
       this.editingUser = null;
       this.editingNombre = '';
       this.editingApellidos = '';
-      this.loadUsers();
     });
   }
 
   deleteUser(user: AppUser) {
     if (confirm(`¿Está seguro de eliminar al usuario ${this.getFullName(user)}?`)) {
-      this.userService.deleteUser(user.id).then(() => {
-        this.loadUsers();
-      });
+      this.userService.deleteUser(user.id);
     }
   }
 
