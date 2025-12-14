@@ -41,13 +41,13 @@ export class UserManagement implements OnInit {
   }
 
   loadUsers() {
-    this.isLoading = true;
-    this.userService.getUsers().subscribe(users => {
-      console.log('Users received in component:', users);
-      this.users = users;
-      this.isLoading = false;
-    });
-  }
+  this.isLoading = true;
+
+  this.userService.getUsers().subscribe(users => {
+    this.users = users;
+    this.isLoading = false; // 🔥 SIEMPRE se apaga
+  });
+}
 
   createUser() {
     console.log('createUser called');

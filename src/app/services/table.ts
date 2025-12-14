@@ -10,10 +10,10 @@ import { db } from '../firebase.config';
 export class TableService {
   private tablesSubject = new BehaviorSubject<Table[]>([]);
   public tables$ = this.tablesSubject.asObservable();
+  private loaded = false;
 
   constructor() {
-    // Load tables from Firestore on init
-    this.loadTablesFromFirestore();
+    // Load will be triggered when getTables() is called
   }
 
   private async loadTablesFromFirestore() {
@@ -42,9 +42,14 @@ export class TableService {
     }
   }
 
-  getTables(): Observable<Table[]> {
-    return this.tables$;
+ getTables(): Observable<Table[]> {
+  if (!this.loaded) {
+    this.loaded = true;
+    this.loadTablesFromFirestore(); // 🔥 ESTA ERA LA LÍNEA QUE FALTABA
   }
+  return this.tables$;
+}
+
 
   getTableById(id: string): Observable<Table | undefined> {
     return new Observable(observer => {

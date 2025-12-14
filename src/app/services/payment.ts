@@ -16,7 +16,7 @@ export interface Payment {
   processedAt?: Date;
 }
 
-export type PaymentMethod = 'cash' | 'card' | 'transfer' | 'mobile';
+export type PaymentMethod = 'card' | 'mobile';
 export type PaymentStatus = 'pending' | 'processing' | 'completed' | 'failed' | 'cancelled';
 
 export interface PaymentResult {
@@ -88,9 +88,6 @@ export class PaymentService {
           payment.processedAt = new Date();
           payment.transactionId = `TXN${Date.now()}`;
 
-          if (method === 'cash') {
-            payment.change = paymentData.cashReceived - amount;
-          }
 
           // Add to payments
           const currentPayments = this.paymentsSubject.value;

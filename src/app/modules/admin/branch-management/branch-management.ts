@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
@@ -38,14 +38,15 @@ export class BranchManagement implements OnInit {
   };
 
   constructor(private branchService: BranchService) {}
+ngOnInit() {
+   this.branches$ = this.branchService.getBranches();
+  this.branches$.subscribe(branches => {
+    this.branches = branches;
+    this.filteredBranches = branches; // Aseguramos que el array filtrado se llene de inmediato
+    this.applyFilters();
+  });
+}
 
-  ngOnInit() {
-    this.branches$ = this.branchService.getBranches();
-    this.branches$.subscribe(branches => {
-      this.branches = branches;
-      this.applyFilters();
-    });
-  }
 
   applyFilters() {
     this.filteredBranches = this.branches.filter(branch => {

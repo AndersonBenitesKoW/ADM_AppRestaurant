@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { RestaurantService } from '../../../services/restaurant';
 import { BranchService } from '../../../services/branch';
 import { ReservationsService } from '../../../services/reservations';
@@ -9,19 +9,21 @@ import { Branch } from '../../../models/branch';
 
 @Component({
   selector: 'app-reservations',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './reservations.html',
   styleUrl: './reservations.css',
 })
 export class Reservations implements OnInit {
-  name: string = '';
-  email: string = '';
-  phone: string = '';
-  date: string = '';
-  time: string = '';
-  guests: number = 1;
-  specialRequests: string = '';
-  acceptTerms: boolean = false;
+  reservationForm: FormGroup = new FormGroup({
+    name: new FormControl('', [Validators.required]),
+    email: new FormControl('', [Validators.required, Validators.email]),
+    phone: new FormControl('', [Validators.required, Validators.pattern(/^[\+]?[0-9\-\(\)\s]+$/)]),
+    date: new FormControl('', [Validators.required]),
+    time: new FormControl('', [Validators.required]),
+    guests: new FormControl(1, [Validators.required, Validators.min(1)]),
+    specialRequests: new FormControl(''),
+    acceptTerms: new FormControl(false, [Validators.requiredTrue])
+  });
   isLoading: boolean = false;
   successMessage: string = '';
   errorMessage: string = '';
@@ -63,13 +65,14 @@ export class Reservations implements OnInit {
   }
 
   async onSubmit() {
-    if (!this.name || !this.email || !this.phone || !this.date || !this.time || !this.selectedRestaurantId || !this.selectedBranchId) {
-      this.errorMessage = 'Por favor complete todos los campos requeridos';
+    if (this.reservationForm.invalid) {
+      this.reservationForm.markAllAsTouched();
+      this.errorMessage = 'Por favor complete todos los campos correctamente';
       return;
     }
 
-    if (!this.acceptTerms) {
-      this.errorMessage = 'Debe aceptar los términos y condiciones';
+    if (!this.selectedRestaurantId || !this.selectedBranchId) {
+      this.errorMessage = 'Por favor seleccione restaurante y sucursal';
       return;
     }
 
@@ -77,16 +80,18 @@ export class Reservations implements OnInit {
     this.errorMessage = '';
     this.successMessage = '';
 
+    const { name, email, phone, date, time, guests, specialRequests } = this.reservationForm.value;
+
     try {
       await this.reservationsService.createReservation({
         restaurantId: this.selectedRestaurantId,
         branchId: this.selectedBranchId,
-        customerName: this.name,
-        customerPhone: this.phone,
-        date: this.date,
-        time: this.time,
-        peopleCount: this.guests,
-        notes: this.specialRequests,
+        customerName: name,
+        customerPhone: phone,
+        date: date,
+        time: time,
+        peopleCount: guests,
+        notes: specialRequests,
         status: 'pending'
       });
       this.successMessage = '¡Reserva realizada con éxito! Recibirás una confirmación por email con todos los detalles.';
@@ -100,14 +105,16 @@ export class Reservations implements OnInit {
   }
 
   resetForm() {
-    this.name = '';
-    this.email = '';
-    this.phone = '';
-    this.date = '';
-    this.time = '';
-    this.guests = 1;
-    this.specialRequests = '';
-    this.acceptTerms = false;
+    this.reservationForm.reset({
+      name: '',
+      email: '',
+      phone: '',
+      date: '',
+      time: '',
+      guests: 1,
+      specialRequests: '',
+      acceptTerms: false
+    });
     this.selectedBranchId = '';
   }
 
@@ -118,7 +125,7 @@ export class Reservations implements OnInit {
 
   onDateChange() {
     // Clear time selection when date changes
-    this.time = '';
+    this.reservationForm.get('time')?.setValue('');
   }
 
   scrollToForm() {
@@ -128,3 +135,6 @@ export class Reservations implements OnInit {
     }
   }
 }
+
+
+//rama con cambios  

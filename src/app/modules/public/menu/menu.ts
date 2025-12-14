@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Observable, combineLatest } from 'rxjs';
 import { startWith, map } from 'rxjs/operators';
 import { MenuService } from '../../../services/menu';
@@ -30,6 +31,7 @@ export class Menu implements OnInit {
     private menuService: MenuService,
     private cartService: CartService,
     private categoryService: MenuCategoryService,
+    private router: Router,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -115,5 +117,18 @@ export class Menu implements OnInit {
     this.showAvailableOnly = false;
     this.showVegetarianOnly = false;
     this.applyFilters();
+  }
+
+  goToCart() {
+    this.router.navigate(['/cart']);
+  }
+
+  goToReservations() {
+    this.router.navigate(['/reservations']);
+  }
+
+  callNow() {
+    // Replace with actual phone number
+    window.location.href = 'tel:+51123456789';
   }
 }

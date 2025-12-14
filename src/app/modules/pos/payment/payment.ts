@@ -30,22 +30,14 @@ export class Payment implements OnInit {
   paymentResult: PaymentResult | null = null;
   errorMessage: string = '';
 
-  // Cash payment
-  cashReceived: number = 0;
-  change: number = 0;
-
   // Card payment
   cardNumber: string = '';
   cardExpiry: string = '';
   cardCVV: string = '';
   cardName: string = '';
 
-  // Mobile payment
+  // Mobile payment (Yape)
   mobileNumber: string = '';
-  mobileApp: string = 'yape';
-
-  // Transfer payment
-  transferCode: string = '';
 
   constructor(
     private paymentService: PaymentService,
@@ -74,14 +66,11 @@ export class Payment implements OnInit {
   }
 
   resetPaymentData() {
-    this.cashReceived = 0;
-    this.change = 0;
     this.cardNumber = '';
     this.cardExpiry = '';
     this.cardCVV = '';
     this.cardName = '';
     this.mobileNumber = '';
-    this.transferCode = '';
   }
 
   calculateSubtotal(): number {
@@ -97,13 +86,6 @@ export class Payment implements OnInit {
     return this.calculateSubtotal() + this.calculateTax();
   }
 
-  calculateChange() {
-    if (this.selectedMethod === 'cash' && this.cashReceived > 0) {
-      this.change = this.cashReceived - this.calculateTotal();
-    } else {
-      this.change = 0;
-    }
-  }
 
   formatCardNumber() {
     // Remove spaces and limit to 16 digits
@@ -131,20 +113,39 @@ export class Payment implements OnInit {
   canProcessPayment(): boolean {
     if (!this.selectedMethod || !this.currentOrder) return false;
 
-    const total = this.calculateTotal();
-
     switch (this.selectedMethod) {
-      case 'cash':
-        return this.cashReceived >= total;
       case 'card':
-        return !!(this.cardNumber && this.cardExpiry && this.cardCVV && this.cardName);
+        return this.validateCard();
       case 'mobile':
-        return !!(this.mobileNumber && this.mobileNumber.length === 9);
-      case 'transfer':
-        return !!this.transferCode;
+        return !!(this.mobileNumber && this.mobileNumber.length === 9 && this.mobileNumber.startsWith('9'));
       default:
         return false;
     }
+  }
+
+  private validateCard(): boolean {
+    if (!this.cardNumber || !this.cardExpiry || !this.cardCVV || !this.cardName) return false;
+
+    // Basic card number validation (16 digits)
+    const cardNum = this.cardNumber.replace(/\s+/g, '');
+    if (cardNum.length !== 16 || !/^\d+$/.test(cardNum)) return false;
+
+    // Basic expiry validation (MM/YY)
+    const expiry = this.cardExpiry.replace(/\D/g, '');
+    if (expiry.length !== 4) return false;
+    const month = parseInt(expiry.substr(0, 2));
+    const year = parseInt('20' + expiry.substr(2, 2));
+    const now = new Date();
+    const expiryDate = new Date(year, month - 1);
+    if (month < 1 || month > 12 || expiryDate < now) return false;
+
+    // Basic CVV validation (3-4 digits)
+    if (!/^\d{3,4}$/.test(this.cardCVV)) return false;
+
+    // Name validation (at least 2 words)
+    if (this.cardName.trim().split(' ').length < 2) return false;
+
+    return true;
   }
 
   async processPayment() {
@@ -159,9 +160,6 @@ export class Payment implements OnInit {
 
     // Add method-specific data
     switch (this.selectedMethod) {
-      case 'cash':
-        paymentData.cashReceived = this.cashReceived;
-        break;
       case 'card':
         paymentData.cardLastFour = this.cardNumber.slice(-4);
         break;

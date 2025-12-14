@@ -6,31 +6,33 @@
 
   <div class="filters">
     <div class="search-box">
-      <input type="text" placeholder="Buscar restaurantes..." [(ngModel)]="searchTerm" (input)="onSearch()">
+      <input type="text" placeholder="Buscar restaurantes..." [(ngModel)]="searchTerm">
     </div>
   </div>
 
   <div class="restaurant-grid">
-    <div *ngFor="let restaurant of filteredRestaurants" class="restaurant-card">
-      <div class="restaurant-header">
-        <div class="restaurant-info">
-          <img *ngIf="restaurant.logoUrl" [src]="restaurant.logoUrl" [alt]="restaurant.name" class="restaurant-logo">
-          <h3>{{restaurant.name}}</h3>
+    <ng-container *ngFor="let restaurant of restaurants$ | async">
+      <div *ngIf="applyFilters(restaurant)" class="restaurant-card">
+        <div class="restaurant-header">
+          <div class="restaurant-info">
+            <img *ngIf="restaurant.logoUrl" [src]="restaurant.logoUrl" [alt]="restaurant.name" class="restaurant-logo">
+            <h3>{{restaurant.name}}</h3>
+          </div>
+          <div class="restaurant-actions">
+            <button class="btn-edit" (click)="editRestaurant(restaurant)">Editar</button>
+            <button class="btn-delete" (click)="deleteRestaurant(restaurant)">Eliminar</button>
+          </div>
         </div>
-        <div class="restaurant-actions">
-          <button class="btn-edit" (click)="editRestaurant(restaurant)">Editar</button>
-          <button class="btn-delete" (click)="deleteRestaurant(restaurant)">Eliminar</button>
-        </div>
-      </div>
 
-      <div class="restaurant-details">
-        <p class="restaurant-id">ID: {{restaurant.restaurantId}}</p>
-        <p class="address">{{restaurant.address}}</p>
-        <p class="phone">{{restaurant.phone}}</p>
-        <p class="tax">Impuesto: {{restaurant.taxPercentage}}%</p>
-        <p class="timezone">Zona horaria: {{restaurant.timeZone}}</p>
+        <div class="restaurant-details">
+          <p class="restaurant-id">ID: {{restaurant.restaurantId}}</p>
+          <p class="address">{{restaurant.address}}</p>
+          <p class="phone">{{restaurant.phone}}</p>
+          <p class="tax">Impuesto: {{restaurant.taxPercentage}}%</p>
+          <p class="business-hours">Horarios: Lunes {{restaurant.businessHours?.['lunes']?.open}} - {{restaurant.businessHours?.['lunes']?.close}}</p>
+        </div>
       </div>
-    </div>
+    </ng-container>
   </div>
 
   <!-- Add/Edit Form Modal -->
@@ -71,14 +73,14 @@
           </div>
 
           <div class="form-group">
-            <label for="taxPercentage">Porcentaje de Impuesto</label>
-            <input type="text" id="taxPercentage" [(ngModel)]="newRestaurant.taxPercentage" name="taxPercentage" placeholder="18 %">
+            <label for="taxPercentage">Porcentaje de Impuesto (%)</label>
+            <input type="number" id="taxPercentage" [(ngModel)]="newRestaurant.taxPercentage" name="taxPercentage" placeholder="18">
           </div>
         </div>
 
         <div class="form-group">
           <label for="timeZone">Zona Horaria</label>
-          <input type="text" id="timeZone" [(ngModel)]="newRestaurant.timeZone" name="timeZone" placeholder="8 pm - 10 pm">
+          <input type="text" id="timeZone" [(ngModel)]="newRestaurant.timeZone" name="timeZone" placeholder="America/Lima">
         </div>
 
         <div class="form-actions">

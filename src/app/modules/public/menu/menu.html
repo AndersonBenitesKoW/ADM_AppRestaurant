@@ -334,18 +334,18 @@
                 </div>
               </div>
               <div class="col-md-8 text-end">
-                <button class="btn btn-success btn-lg rounded-pill px-4 me-3" *ngIf="getCartItemCount() > 0">
+                <button class="btn btn-success btn-lg rounded-pill px-4 me-3" *ngIf="getCartItemCount() > 0" (click)="goToCart()">
                   <i class="fas fa-shopping-cart me-2"></i>
                   <span class="d-none d-sm-inline">Ver Carrito</span>
                   <span class="d-inline d-sm-none">Carrito</span>
                   <span class="ms-2 badge bg-white text-success">S/ {{ getCartTotal() }}</span>
                 </button>
-                <button class="btn btn-outline-primary btn-lg rounded-pill px-4 me-3">
+                <button class="btn btn-outline-primary btn-lg rounded-pill px-4 me-3" (click)="goToReservations()">
                   <i class="fas fa-calendar-alt me-2"></i>
                   <span class="d-none d-sm-inline">Reservar Mesa</span>
                   <span class="d-inline d-sm-none">Reservar</span>
                 </button>
-                <button class="btn btn-warning btn-lg rounded-pill px-4">
+                <button class="btn btn-warning btn-lg rounded-pill px-4" (click)="callNow()">
                   <i class="fas fa-phone me-2"></i>
                   <span class="d-none d-sm-inline">Llamar Ahora</span>
                   <span class="d-inline d-sm-none">Llamar</span>

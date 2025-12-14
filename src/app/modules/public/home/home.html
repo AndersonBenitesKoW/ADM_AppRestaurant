@@ -117,14 +117,14 @@
             </div>
 
             <div class="floating-card card-2">
-              <div class="card-icon">
-                <i class="fas fa-clock text-info"></i>
-              </div>
-              <div class="card-content">
-                <div class="card-title">15-20min</div>
-                <div class="card-subtitle">Tiempo de espera</div>
-              </div>
-            </div>
+               <div class="card-icon">
+                 <i class="fas fa-clock text-maroon"></i>
+               </div>
+               <div class="card-content">
+                 <div class="card-title">15-20min</div>
+                 <div class="card-subtitle">Tiempo de espera</div>
+               </div>
+             </div>
 
             <div class="floating-card card-3">
               <div class="card-icon">
@@ -234,8 +234,8 @@
              data-bs-target="#featureModal3">
           <div class="card-front">
             <div class="feature-icon-wrapper">
-              <div class="feature-icon-bg bg-info-subtle"></div>
-              <i class="fas fa-clock feature-icon text-info"></i>
+              <div class="feature-icon-bg bg-maroon-light"></div>
+              <i class="fas fa-clock feature-icon text-maroon"></i>
             </div>
             <h5 class="card-title fw-bold text-dark">Servicio Rápido</h5>
             <p class="card-text text-muted">Atención eficiente sin comprometer la calidad</p>
@@ -292,7 +292,7 @@
             </div>
             <div class="col-md-3">
               <div class="counter-item">
-                <div class="counter-number text-info fw-bold fs-1" data-target="25">0</div>
+                <div class="counter-number text-maroon fw-bold fs-1" data-target="25">0</div>
                 <div class="counter-label text-muted">Premios Ganados</div>
               </div>
             </div>
@@ -376,7 +376,7 @@
   <div class="modal fade" id="featureModal3" tabindex="-1">
     <div class="modal-dialog modal-lg">
       <div class="modal-content">
-        <div class="modal-header bg-info text-white">
+        <div class="modal-header bg-maroon text-white">
           <h5 class="modal-title">
             <i class="fas fa-clock me-2"></i>Servicio Rápido
           </h5>
@@ -472,7 +472,9 @@
       <div class="filters">
         <div class="search-box">
           <input type="text" placeholder="Buscar platos..." [(ngModel)]="searchTerm" (input)="onSearch()">
+          <i *ngIf="isSearching" class="fas fa-spinner fa-spin ms-2 text-primary"></i>
         </div>
+        <div *ngIf="searchError" class="text-danger mt-1">{{searchError}}</div>
       </div>
 
       <div class="menu-grid">
@@ -664,7 +666,7 @@
 </section>
 
 <!-- CTA Section -->
-<section class="py-5 bg-primary text-white">
+<section class="py-5 cta-section text-white">
   <div class="container">
     <div class="row justify-content-center text-center">
       <div class="col-lg-8">
@@ -679,6 +681,20 @@
           <button class="btn btn-outline-light btn-lg rounded-pill px-4 btn-modern">
             <i class="fas fa-phone me-2"></i> Llamar: (01) 123-4567
           </button>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <div class="newsletter-signup mt-4 text-center">
+          <h5 class="text-white mb-3">Suscríbete a nuestro newsletter</h5>
+          <form [formGroup]="newsletterForm" (ngSubmit)="onSubscribe()" class="d-flex gap-2 justify-content-center flex-wrap">
+            <input type="email" formControlName="email" class="form-control rounded-pill" placeholder="Tu email" style="max-width: 300px;" [class.is-invalid]="submitted && f['email'].invalid">
+            <button type="submit" class="btn btn-warning rounded-pill px-4" [disabled]="newsletterForm.invalid">
+              <i class="fas fa-envelope me-2"></i> Suscribirse
+            </button>
+          </form>
+          <div *ngIf="submitted && f['email'].errors?.['required']" class="text-danger mt-2">El email es requerido.</div>
+          <div *ngIf="submitted && f['email'].errors?.['email']" class="text-danger mt-2">Ingresa un email válido.</div>
+          <div *ngIf="submitted && f['email'].errors?.['pattern']" class="text-danger mt-2">Formato de email inválido.</div>
         </div>
       </div>
     </div>

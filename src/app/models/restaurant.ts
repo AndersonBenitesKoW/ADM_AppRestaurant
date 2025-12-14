@@ -6,7 +6,8 @@ export interface Restaurant {
   name: string;
   phone: string;
   restaurantId: string;
-  taxPercentage: string;
-  timeZone: string;
+  taxPercentage: number;
+  businessHours: { [key: string]: { open: string; close: string } };
+  timeZone?: string;
   updatedAt: Date;
 }

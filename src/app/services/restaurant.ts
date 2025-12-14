@@ -31,8 +31,9 @@ export class RestaurantService {
           name: data['name'] || '',
           phone: data['phone'] || '',
           restaurantId: data['restaurantId'] || '',
-          taxPercentage: data['taxPercentage'] || '0',
-          timeZone: data['timeZone'] || '',
+          taxPercentage: data['taxPercentage'] || 0,
+          businessHours: data['businessHours'] || {},
+          timeZone: data['timeZone'],
           updatedAt: data['updatedAt']?.toDate ? data['updatedAt'].toDate() : new Date(data['updatedAt'])
         } as Restaurant);
       });

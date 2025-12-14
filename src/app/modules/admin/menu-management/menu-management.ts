@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
@@ -47,12 +47,7 @@ export class MenuManagement implements OnInit {
   constructor(private menuService: MenuService, private categoryService: MenuCategoryService) {}
 
   ngOnInit() {
-    this.menuItems$ = this.menuService.getMenuItems();
-    this.menuItems$.subscribe(items => {
-      console.log('Loaded menu items:', items);
-      this.menuItems = items;
-      this.applyFilters();
-    });
+    this.loadMenuItems();
 
     // Load categories
     this.categoryService.getCategories().subscribe(categories => {
@@ -60,6 +55,15 @@ export class MenuManagement implements OnInit {
       this.categories = categories.filter(cat => cat.active); // Only show active categories
       console.log('MenuManagement: Filtered active categories:', this.categories);
       console.log('MenuManagement: Categories available for dropdown:', this.categories.map(c => ({ id: c.id, name: c.name })));
+    });
+  }
+
+  loadMenuItems() {
+    this.menuItems$ = this.menuService.getMenuItems();
+    this.menuItems$.subscribe(items => {
+      console.log('Loaded menu items:', items);
+      this.menuItems = items;
+      this.applyFilters();
     });
   }
 

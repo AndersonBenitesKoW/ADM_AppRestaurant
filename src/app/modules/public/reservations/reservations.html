@@ -97,7 +97,7 @@
           </div>
 
           <div class="card-body p-4 p-md-5">
-            <form (ngSubmit)="onSubmit()" class="reservation-form">
+            <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()" class="reservation-form">
               <!-- Personal Information Section -->
               <div class="form-section mb-4">
                 <h4 class="section-title mb-3">
@@ -114,10 +114,11 @@
                     <input type="text"
                            class="form-control form-control-lg"
                            id="name"
-                           [(ngModel)]="name"
-                           name="name"
-                           required
+                           formControlName="name"
                            placeholder="Ingrese su nombre completo">
+                  </div>
+                  <div *ngIf="reservationForm.get('name')?.invalid && reservationForm.get('name')?.touched" class="text-danger small mt-1">
+                    <div *ngIf="reservationForm.get('name')?.errors?.['required']">Nombre es requerido</div>
                   </div>
 
                   <div class="col-md-6">
@@ -128,10 +129,12 @@
                     <input type="email"
                            class="form-control form-control-lg"
                            id="email"
-                           [(ngModel)]="email"
-                           name="email"
-                           required
+                           formControlName="email"
                            placeholder="ejemplo@email.com">
+                  </div>
+                  <div *ngIf="reservationForm.get('email')?.invalid && reservationForm.get('email')?.touched" class="text-danger small mt-1">
+                    <div *ngIf="reservationForm.get('email')?.errors?.['required']">Email es requerido</div>
+                    <div *ngIf="reservationForm.get('email')?.errors?.['email']">Email inválido</div>
                   </div>
 
                   <div class="col-md-6">
@@ -142,10 +145,12 @@
                     <input type="tel"
                            class="form-control form-control-lg"
                            id="phone"
-                           [(ngModel)]="phone"
-                           name="phone"
-                           required
+                           formControlName="phone"
                            placeholder="+51 999 999 999">
+                  </div>
+                  <div *ngIf="reservationForm.get('phone')?.invalid && reservationForm.get('phone')?.touched" class="text-danger small mt-1">
+                    <div *ngIf="reservationForm.get('phone')?.errors?.['required']">Teléfono es requerido</div>
+                    <div *ngIf="reservationForm.get('phone')?.errors?.['pattern']">Formato de teléfono inválido</div>
                   </div>
 
                   <div class="col-md-6">
@@ -155,8 +160,7 @@
                     </label>
                     <select class="form-select form-select-lg"
                             id="guests"
-                            [(ngModel)]="guests"
-                            name="guests">
+                            formControlName="guests">
                       <option *ngFor="let num of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]"
                               [value]="num">
                         {{num}} {{num === 1 ? 'persona' : 'personas'}}
@@ -182,11 +186,12 @@
                     <input type="date"
                            class="form-control form-control-lg"
                            id="date"
-                           [(ngModel)]="date"
-                           name="date"
-                           required
+                           formControlName="date"
                            [min]="getMinDate()"
                            (change)="onDateChange()">
+                  </div>
+                  <div *ngIf="reservationForm.get('date')?.invalid && reservationForm.get('date')?.touched" class="text-danger small mt-1">
+                    <div *ngIf="reservationForm.get('date')?.errors?.['required']">Fecha es requerida</div>
                   </div>
 
                   <div class="col-md-6">
@@ -196,10 +201,8 @@
                     </label>
                     <select class="form-select form-select-lg"
                             id="time"
-                            [(ngModel)]="time"
-                            name="time"
-                            required>
-                      <option value="" disabled selected>Seleccione una hora</option>
+                            formControlName="time">
+                      <option value="" disabled>Seleccione una hora</option>
                       <optgroup label="Almuerzo">
                         <option value="12:00">12:00 PM</option>
                         <option value="12:30">12:30 PM</option>
@@ -220,6 +223,9 @@
                         <option value="22:00">10:00 PM</option>
                       </optgroup>
                     </select>
+                  </div>
+                  <div *ngIf="reservationForm.get('time')?.invalid && reservationForm.get('time')?.touched" class="text-danger small mt-1">
+                    <div *ngIf="reservationForm.get('time')?.errors?.['required']">Hora es requerida</div>
                   </div>
                 </div>
 
@@ -250,8 +256,7 @@
                 <div class="mb-3">
                   <textarea class="form-control form-control-lg"
                             id="specialRequests"
-                            [(ngModel)]="specialRequests"
-                            name="specialRequests"
+                            formControlName="specialRequests"
                             rows="4"
                             placeholder="¿Tiene alguna alergia alimentaria? ¿Preferencias dietéticas? ¿Celebración especial? ¿Necesita silla para bebé?"></textarea>
                   <div class="form-text">
@@ -266,19 +271,20 @@
                 <input class="form-check-input"
                        type="checkbox"
                        id="termsCheck"
-                       [(ngModel)]="acceptTerms"
-                       name="acceptTerms"
-                       required>
+                       formControlName="acceptTerms">
                 <label class="form-check-label" for="termsCheck">
                   Acepto los <a href="#" class="text-primary text-decoration-none">términos y condiciones</a>
                   y la <a href="#" class="text-primary text-decoration-none">política de privacidad</a>
                 </label>
               </div>
+              <div *ngIf="reservationForm.get('acceptTerms')?.invalid && reservationForm.get('acceptTerms')?.touched" class="text-danger small mt-1">
+                Debe aceptar los términos y condiciones
+              </div>
 
               <!-- Submit Button -->
               <div class="text-center">
                 <button type="submit"
-                        [disabled]="isLoading || !acceptTerms"
+                        [disabled]="isLoading || reservationForm.invalid"
                         class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-lg">
                   <span *ngIf="!isLoading">
                     <i class="fas fa-calendar-check me-2"></i>

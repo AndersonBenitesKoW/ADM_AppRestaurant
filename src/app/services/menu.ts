@@ -12,11 +12,10 @@ import { db } from '../firebase.config';
 export class MenuService {
   public menuItemsSubject = new BehaviorSubject<MenuItem[]>([]);
   public menuItems$ = this.menuItemsSubject.asObservable();
-  
+  private loaded = false;
 
   constructor(private categoryService: MenuCategoryService) {
-    // Load menu items from Firestore on init
-    this.loadMenuItemsFromFirestore();
+    // Load will be triggered when getMenuItems() is called
   }
 
   getMenuCategories(): Observable<MenuCategory[]> {
@@ -59,6 +58,10 @@ export class MenuService {
   }
 
   getMenuItems(): Observable<MenuItem[]> {
+    if (!this.loaded) {
+      this.loaded = true;
+      this.loadMenuItemsFromFirestore();
+    }
     return this.menuItems$;
   }
 

@@ -1,4 +1,5 @@
 <div class="table-management">
+
   <div class="header">
     <h2>Gestión de Mesas</h2>
     <button class="btn-primary" (click)="addNewTable()">Agregar Mesa</button>
@@ -6,14 +7,20 @@
 
   <div class="filters">
     <div class="search-box">
-      <input type="text" placeholder="Buscar mesas..." [(ngModel)]="searchTerm" (input)="onSearch()">
+      <input
+        type="text"
+        placeholder="Buscar mesas..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()">
     </div>
   </div>
 
   <div class="table-grid">
-    <div *ngFor="let table of filteredTables" class="table-card">
+    <div *ngFor="let table of filteredTables$ | async" class="table-card">
+
       <div class="table-header">
-        <h3>{{table.name}} (Mesa {{table.number}})</h3>
+        <h3>{{ table.name }} (Mesa {{ table.number }})</h3>
+
         <div class="table-actions">
           <button class="btn-edit" (click)="editTable(table)">Editar</button>
           <button class="btn-delete" (click)="deleteTable(table)">Eliminar</button>
@@ -21,53 +28,78 @@
       </div>
 
       <div class="table-details">
-        <p class="branch-id">Sucursal: {{table.branchId}}</p>
-        <p class="capacity">Capacidad: {{table.capacity}} personas</p>
-        <p class="status" [class.free]="table.status === 'free'" [class.occupied]="table.status === 'occupied'" [class.reserved]="table.status === 'reserved'">
-          {{table.status === 'free' ? 'Libre' : table.status === 'occupied' ? 'Ocupada' : 'Reservada'}}
+        <p class="branch-id">Sucursal: {{ table.branchId }}</p>
+        <p class="capacity">Capacidad: {{ table.capacity }} personas</p>
+
+        <p
+          class="status"
+          [class.free]="table.status === 'free'"
+          [class.occupied]="table.status === 'occupied'"
+          [class.reserved]="table.status === 'reserved'">
+          {{
+            table.status === 'free'
+              ? 'Libre'
+              : table.status === 'occupied'
+              ? 'Ocupada'
+              : 'Reservada'
+          }}
         </p>
-        <p class="order" *ngIf="table.currentOrderId">Pedido actual: {{table.currentOrderId}}</p>
+
+        <p class="order" *ngIf="table.currentOrderId">
+          Pedido actual: {{ table.currentOrderId }}
+        </p>
       </div>
+
     </div>
   </div>
 
-  <!-- Add/Edit Form Modal -->
+  <!-- MODAL -->
   <div *ngIf="showAddForm" class="modal-overlay" (click)="cancelEdit()">
     <div class="modal-content" (click)="$event.stopPropagation()">
+
       <div class="modal-header">
-        <h3>{{editingTable ? 'Editar Mesa' : 'Agregar Nueva Mesa'}}</h3>
+        <h3>{{ editingTable ? 'Editar Mesa' : 'Agregar Nueva Mesa' }}</h3>
         <button class="close-btn" (click)="cancelEdit()">&times;</button>
       </div>
 
       <form (ngSubmit)="saveTable()" class="table-form">
+
         <div class="form-row">
           <div class="form-group">
-            <label for="branchId">ID de Sucursal</label>
-            <input type="text" id="branchId" [(ngModel)]="newTable.branchId" name="branchId" placeholder="001">
+            <label>ID de Sucursal</label>
+            <input [(ngModel)]="newTable.branchId" name="branchId">
           </div>
 
           <div class="form-group">
-            <label for="name">Nombre *</label>
-            <input type="text" id="name" [(ngModel)]="newTable.name" name="name" required>
+            <label>Nombre *</label>
+            <input [(ngModel)]="newTable.name" name="name" required>
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="number">Número *</label>
-            <input type="number" id="number" [(ngModel)]="newTable.number" name="number" min="1" required>
+            <label>Número *</label>
+            <input
+              type="number"
+              [(ngModel)]="newTable.number"
+              name="number"
+              required>
           </div>
 
           <div class="form-group">
-            <label for="capacity">Capacidad *</label>
-            <input type="number" id="capacity" [(ngModel)]="newTable.capacity" name="capacity" min="1" required>
+            <label>Capacidad *</label>
+            <input
+              type="number"
+              [(ngModel)]="newTable.capacity"
+              name="capacity"
+              required>
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="status">Estado</label>
-            <select id="status" [(ngModel)]="newTable.status" name="status">
+            <label>Estado</label>
+            <select [(ngModel)]="newTable.status" name="status">
               <option value="free">Libre</option>
               <option value="occupied">Ocupada</option>
               <option value="reserved">Reservada</option>
@@ -75,16 +107,26 @@
           </div>
 
           <div class="form-group">
-            <label for="currentOrderId">ID de Pedido Actual</label>
-            <input type="text" id="currentOrderId" [(ngModel)]="newTable.currentOrderId" name="currentOrderId" placeholder="pe001">
+            <label>ID Pedido Actual</label>
+            <input [(ngModel)]="newTable.currentOrderId" name="currentOrderId">
           </div>
         </div>
 
         <div class="form-actions">
-          <button type="button" class="btn-secondary" (click)="cancelEdit()">Cancelar</button>
-          <button type="submit" class="btn-primary">Guardar</button>
+          <button
+            type="button"
+            class="btn-secondary"
+            (click)="cancelEdit()">
+            Cancelar
+          </button>
+
+          <button type="submit" class="btn-primary">
+            Guardar
+          </button>
         </div>
+
       </form>
     </div>
   </div>
+
 </div>

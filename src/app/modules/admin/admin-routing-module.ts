@@ -6,7 +6,7 @@ import { MenuManagement } from './menu-management/menu-management';
 import { UserManagement } from './user-management/user-management';
 import { CustomerManagement } from './customer-management/customer-management';
 import { BranchManagement } from './branch-management/branch-management';
-import { RestaurantManagement } from './restaurant-management/restaurant-management';
+import { RestaurantManagementComponent } from './restaurant-management/restaurant-management';
 import { StockMovementManagement } from './stock-movement-management/stock-movement-management';
 import { MenuCategoryManagement } from './menu-category-management/menu-category-management';
 import { PromotionManagement } from './promotion-management/promotion-management';
@@ -23,7 +23,7 @@ export const routes: Routes = [
       { path: 'user-management', component: UserManagement },
       { path: 'customer-management', component: CustomerManagement },
       { path: 'branch-management', component: BranchManagement },
-      { path: 'restaurant-management', component: RestaurantManagement },
+      { path: 'restaurant-management', component: RestaurantManagementComponent },
       { path: 'stock-movement-management', component: StockMovementManagement },
       { path: 'menu-category-management', component: MenuCategoryManagement },
       { path: 'promotion-management', component: PromotionManagement },

@@ -40,21 +40,32 @@ export class PromotionManagement implements OnInit {
 
   constructor(private promotionsService: PromotionsService) {}
 
-  ngOnInit() {
-    this.promotions$ = this.promotionsService.getPromotions();
-    this.promotions$.subscribe(promotions => {
-      this.promotions = promotions;
-      this.applyFilters();
-    });
-  }
+ngOnInit() {
+  this.promotions$ = this.promotionsService.getPromotions();
 
-  applyFilters() {
-    this.filteredPromotions = this.promotions.filter(promotion => {
-      const matchesSearch = promotion.title.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                            promotion.description.toLowerCase().includes(this.searchTerm.toLowerCase());
-      return matchesSearch;
-    });
-  }
+  this.promotions$.subscribe(promotions => {
+    this.promotions = promotions;
+    this.filteredPromotions = promotions; // ✅ CLAVE
+    this.applyFilters();
+  });
+}
+
+applyFilters() {
+  const term = this.searchTerm.toLowerCase();
+
+  this.filteredPromotions = this.promotions.filter(promotion => {
+    const title = promotion.title?.toLowerCase() || '';
+    const description = promotion.description?.toLowerCase() || '';
+    const type = promotion.type?.toLowerCase() || '';
+
+    return (
+      title.includes(term) ||
+      description.includes(term) ||
+      type.includes(term)
+    );
+  });
+}
+
 
   onSearch() {
     this.applyFilters();

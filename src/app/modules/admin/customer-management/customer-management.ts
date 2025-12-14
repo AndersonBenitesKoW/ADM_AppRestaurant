@@ -35,22 +35,34 @@ export class CustomerManagement implements OnInit {
   constructor(private customerService: CustomerService) {}
 
   ngOnInit() {
-    this.customers$ = this.customerService.getCustomers();
-    this.customers$.subscribe(customers => {
-      this.customers = customers;
-      this.applyFilters();
-    });
+    this.loadCustomers();
   }
 
-  applyFilters() {
-    this.filteredCustomers = this.customers.filter(customer => {
-      const matchesSearch = customer.name.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                            customer.email.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-                            customer.phone.toLowerCase().includes(this.searchTerm.toLowerCase());
-      return matchesSearch;
-    });
-  }
+ loadCustomers() {
+  this.customers$ = this.customerService.getCustomers();
+  this.customers$.subscribe(customers => {
+    this.customers = customers;
+    this.filteredCustomers = customers; // Aseguramos que el array filtrado se llene de inmediato
+    this.applyFilters();
+  });
+}
 
+
+applyFilters() {
+  const term = this.searchTerm.toLowerCase();
+
+  this.filteredCustomers = this.customers.filter(customer => {
+    const name = customer.name?.toLowerCase() || '';
+    const email = customer.email?.toLowerCase() || '';
+    const phone = customer.phone?.toLowerCase() || '';
+
+    return (
+      name.includes(term) ||
+      email.includes(term) ||
+      phone.includes(term)
+    );
+  });
+}
   onSearch() {
     this.applyFilters();
   }
