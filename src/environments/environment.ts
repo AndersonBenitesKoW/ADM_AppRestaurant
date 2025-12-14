@@ -1,5 +1,5 @@
 export const environment = {
-  production: false,
+  production: true,
   firebase: {
     apiKey: "AIzaSyB-iTgRAg4ZTeQTP-l_qK3_snsaVt-8hew", // Obtén esto de Firebase Console > Project Settings > General > Web apps
     authDomain: "restaurante-37332.firebaseapp.com",
