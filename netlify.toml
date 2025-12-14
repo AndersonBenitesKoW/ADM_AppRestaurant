@@ -1,7 +1,7 @@
 [build]
 
   command = "npm install && npm run build"
-  publish = "Restaurante/dist/Restaurante"
+  publish = "dist/Restaurante/browser"
 
 # Redirect all routes to index.html for Angular SPA
 [[redirects]]
