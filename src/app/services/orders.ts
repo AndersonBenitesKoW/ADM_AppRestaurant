@@ -37,6 +37,7 @@ export class OrdersService {
           total: data['total'] || 0,
           paymentMethod: data['paymentMethod'] || '',
           paymentStatus: data['paymentStatus'] || '',
+          notes: data['notes'] || '',
           createdAt: data['createdAt']?.toDate ? data['createdAt'].toDate() : new Date(data['createdAt']),
           updatedAt: data['updatedAt']?.toDate ? data['updatedAt'].toDate() : new Date(data['updatedAt'])
         } as Order);
@@ -61,7 +62,7 @@ export class OrdersService {
     });
   }
 
-  async createOrder(order: Omit<Order, 'id' | 'createdAt' | 'updatedAt'>): Promise<void> {
+  async createOrder(order: Omit<Order, 'id' | 'createdAt' | 'updatedAt'>): Promise<string> {
     try {
       console.log('OrdersService.createOrder called with:', order);
       const ordersCollection = collection(db, 'orders');
@@ -76,6 +77,7 @@ export class OrdersService {
       // Reload orders to include the new one
       await this.loadOrdersFromFirestore();
       console.log('Orders reloaded from Firestore after create');
+      return docRef.id;
     } catch (error) {
       console.error('Error creating order:', error);
       throw error;

@@ -12,6 +12,7 @@ export interface Order {
   total: number;
   paymentMethod: string;
   paymentStatus: string;
+  notes?: string;
   createdAt: Date;
   updatedAt: Date;
 }

@@ -1,10 +1,17 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {
+  FormsModule,
+  ReactiveFormsModule,
+  FormBuilder,
+  FormGroup,
+  Validators
+} from '@angular/forms';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
+
 // Asegúrate de que las rutas a tus servicios/modelos sean correctas
-import { MenuService } from '../../../services/menu'; 
+import { MenuService } from '../../../services/menu';
 import { MenuItem } from '../../../models/menu-item';
 
 @Component({
@@ -15,9 +22,10 @@ import { MenuItem } from '../../../models/menu-item';
   styleUrls: ['./home.css']
 })
 export class HomeComponent implements OnInit {
+
   menuItems$: Observable<MenuItem[]> = new Observable<MenuItem[]>();
   filteredDishes: MenuItem[] = [];
-  
+
   // Estado del buscador
   searchTerm: string = '';
   searchError: string = '';
@@ -28,16 +36,19 @@ export class HomeComponent implements OnInit {
   submitted = false;
 
   constructor(
-    private router: Router, 
+    private router: Router,
     private menuService: MenuService,
     private fb: FormBuilder
-  ) { 
+  ) {
     this.newsletterForm = this.fb.group({
-      email: ['', [
-        Validators.required, 
-        Validators.email, 
-        Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')
-      ]]
+      email: [
+        '',
+        [
+          Validators.required,
+          Validators.email,
+          Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')
+        ]
+      ]
     });
   }
 
@@ -67,61 +78,79 @@ export class HomeComponent implements OnInit {
 
     this.searchError = '';
 
-    setTimeout(() => {
-      if (this.searchTerm.trim()) {
-        this.menuItems$.subscribe(items => {
-          this.filteredDishes = items
-            .filter(item =>
-              item.name.toLowerCase().includes(this.searchTerm.toLowerCase())
-            )
-            .slice(0, 3);
-        });
-      } else {
-        this.menuItems$.subscribe(items => {
-          this.filteredDishes = items.slice(0, 3);
-        });
-      }
-      this.isSearching = false;
-    }, 300);
+    if (this.searchTerm.trim()) {
+      this.menuItems$.subscribe(items => {
+        this.filteredDishes = items
+          .filter(item =>
+            item.name.toLowerCase().includes(this.searchTerm.toLowerCase())
+          )
+          .slice(0, 3);
+      });
+    } else {
+      this.menuItems$.subscribe(items => {
+        this.filteredDishes = items.slice(0, 3);
+      });
+    }
+
+    this.isSearching = false;
   }
 
   // --- Lógica del Formulario ---
-  get f() { return this.newsletterForm.controls; }
+  get f() {
+    return this.newsletterForm.controls;
+  }
 
   onSubscribe(): void {
     this.submitted = true;
+
     if (this.newsletterForm.invalid) {
       return;
     }
+
     // Lógica de suscripción
     console.log('Suscripción exitosa:', this.newsletterForm.value);
+
     // Podrías usar un Toast service aquí en lugar de alert
     alert('¡Gracias por suscribirte a nuestras novedades culinarias!');
+
     this.submitted = false;
     this.newsletterForm.reset();
   }
 
   // --- Navegación ---
-  onViewMenu(): void { this.router.navigate(['/menu']); }
-  onReserveTable(): void { this.router.navigate(['/reservations']); }
-  
+  onViewMenu(): void {
+    this.router.navigate(['/menu']);
+  }
+
+  onReserveTable(): void {
+    this.router.navigate(['/reservations']);
+  }
+
   // --- Utilidades ---
-  onAddToCart(dish: MenuItem): void { console.log('Añadido:', dish.name); }
-  
+  onAddToCart(dish: MenuItem): void {
+    console.log('Añadido:', dish.name);
+  }
+
   // Asegúrate de que tu modelo MenuItem tenga 'id'. Si no, usa otro campo único.
-  trackByDish(index: number, dish: MenuItem): string | number { return dish.id; }
+  trackByDish(index: number, dish: MenuItem): string | number {
+    return dish.id;
+  }
 
   private initScrollAnimations(): void {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
 
     setTimeout(() => {
-      // Asegúrate de añadir la clase 'animate-on-scroll' en el HTML a los elementos que quieras animar
+      // Asegúrate de añadir la clase 'animate-on-scroll'
+      // en el HTML a los elementos que quieras animar
       const elements = document.querySelectorAll('.animate-on-scroll');
       elements.forEach(el => observer.observe(el));
     }, 100);

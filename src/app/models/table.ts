@@ -6,6 +6,8 @@ export interface Table {
   status: string;
   currentOrderId: string | null;
   capacity: number;
+  occupiedTime?: Date | null;
+  reservationTime?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }

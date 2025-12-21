@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 import { OrdersService } from '../../../services/orders';
+import { TableService } from '../../../services/table';
 import { Order, OrderItem } from '../../../models/order';
 import { Auth } from '../../../services/auth';
 
@@ -24,7 +26,7 @@ export class Orders implements OnInit {
     tableId: null,
     status: 'pending'
   };
-  orderItems: { name: string; qty: number; price: number }[] = [];
+  orderItems: { name: string; qty: number; price: number; notes: string }[] = [];
   statusOptions = [
     { value: 'all', label: 'Todas' },
     { value: 'pending', label: 'Pendientes' },
@@ -35,13 +37,23 @@ export class Orders implements OnInit {
     { value: 'cancelled', label: 'Canceladas' }
   ];
 
-  constructor(private ordersService: OrdersService, private auth: Auth) {}
+  constructor(private ordersService: OrdersService, private tableService: TableService, private auth: Auth, private route: ActivatedRoute, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.orders$ = this.ordersService.getOrders();
     this.orders$.subscribe(orders => {
       this.orders = orders;
       this.applyFilter();
+    });
+
+    // Check query params for create mode
+    this.route.queryParams.subscribe(params => {
+      if (params['create'] === 'true') {
+        this.showCreateOrderForm = true;
+      }
+      if (params['tableId']) {
+        this.newOrder.tableId = params['tableId'];
+      }
     });
   }
 
@@ -168,7 +180,7 @@ export class Orders implements OnInit {
   }
 
   addItem() {
-    this.orderItems.push({ name: '', qty: 1, price: 0 });
+    this.orderItems.push({ name: '', qty: 1, price: 0, notes: '' });
   }
 
   removeItem(index: number) {
@@ -179,7 +191,7 @@ export class Orders implements OnInit {
     return this.orderItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
   }
 
-  createOrder() {
+  async createOrder() {
     if (this.orderItems.length === 0) {
       alert('Agregue al menos un item al pedido');
       return;
@@ -191,7 +203,7 @@ export class Orders implements OnInit {
       price: item.price,
       qty: item.qty,
       modifiers: [],
-      notes: ''
+      notes: item.notes
     }));
 
     const subtotal = this.calculateTotal();
@@ -213,10 +225,23 @@ export class Orders implements OnInit {
       paymentStatus: 'pending'
     };
 
-    this.ordersService.createOrder(orderData).then(() => {
+    try {
+      const orderId = await this.ordersService.createOrder(orderData);
+      if (orderData.tableId) {
+        await this.tableService.updateTable(orderData.tableId, {
+          status: 'occupied',
+          currentOrderId: orderId,
+          occupiedTime: new Date()
+        });
+      }
       this.showCreateOrderForm = false;
+      this.cdr.detectChanges();
       this.newOrder = { type: 'dine_in', tableId: null, status: 'pending' };
       this.orderItems = [];
-    });
+      alert('Pedido creado exitosamente');
+    } catch (error) {
+      console.error('Error creating order:', error);
+      alert('Error al crear el pedido. Por favor, inténtelo de nuevo.');
+    }
   }
 }

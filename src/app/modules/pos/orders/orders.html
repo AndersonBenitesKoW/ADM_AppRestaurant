@@ -1,273 +1,362 @@
-<div class="orders-container">
-  <div class="orders-header">
-    <h2>Gestión de Pedidos</h2>
-    <button class="btn-create-order" (click)="showCreateOrderForm = !showCreateOrderForm">
-      Nueva Orden
-    </button>
-    <div class="header-stats">
-      <div class="stat-card">
-        <span class="stat-number">{{getOrdersCount('pending')}}</span>
-        <span class="stat-label">Pendientes</span>
+<div class="min-vh-100 bg-light p-4 p-md-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);">
+  <div class="container-fluid">
+    <!-- Header Section -->
+    <header class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-4 mb-5">
+      <div>
+        <h1 class="display-5 fw-bold text-primary d-flex align-items-center gap-3 mb-0">
+          <span class="p-3 bg-primary text-white rounded-circle shadow-lg">
+            <i class="fas fa-clipboard-list fa-lg"></i>
+          </span>
+          Gestión de Pedidos
+        </h1>
+        <p class="text-muted mt-2 fs-5">Administra y monitorea todos los pedidos del restaurante</p>
       </div>
-      <div class="stat-card">
-        <span class="stat-number">{{getOrdersCount('preparing')}}</span>
-        <span class="stat-label">Preparando</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-number">{{getOrdersCount('ready')}}</span>
-        <span class="stat-label">Listos</span>
-      </div>
-    </div>
-  </div>
 
-  <!-- Create Order Form -->
-  <div *ngIf="showCreateOrderForm" class="create-order-form card shadow-lg border-0">
-    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-      <h3 class="card-title mb-0">
-        <i class="fas fa-plus me-2"></i>Crear Nueva Orden
-      </h3>
-      <button type="button" class="btn-close btn-close-white" (click)="showCreateOrderForm = false"></button>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-primary btn-lg d-flex align-items-center gap-2 shadow-lg" (click)="showCreateOrderForm = !showCreateOrderForm">
+          <i class="fas fa-plus"></i>
+          <span>Nueva Orden</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Stats Section -->
+    <div class="row g-4 mb-5">
+      <div class="col-12 col-md-4">
+        <div class="card p-4 border-0 shadow-lg bg-white rounded-4 position-relative overflow-hidden" style="transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.1)';">
+          <div class="position-absolute top-0 end-0 opacity-10 rounded-circle" style="width: 80px; height: 80px; background: var(--bs-warning); transform: translate(20px, -20px);"></div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="p-3 bg-warning bg-opacity-10 text-warning rounded-circle">
+              <i class="fas fa-clock fa-2x"></i>
+            </div>
+            <div>
+              <h3 class="h1 fw-bold text-warning mb-0">{{getOrdersCount('pending')}}</h3>
+              <p class="text-muted mb-0 fw-semibold">Pendientes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card p-4 border-0 shadow-lg bg-white rounded-4 position-relative overflow-hidden" style="transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.1)';">
+          <div class="position-absolute top-0 end-0 opacity-10 rounded-circle" style="width: 80px; height: 80px; background: var(--bs-primary); transform: translate(20px, -20px);"></div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="p-3 bg-primary bg-opacity-10 text-primary rounded-circle">
+              <i class="fas fa-utensils fa-2x"></i>
+            </div>
+            <div>
+              <h3 class="h1 fw-bold text-primary mb-0">{{getOrdersCount('preparing')}}</h3>
+              <p class="text-muted mb-0 fw-semibold">Preparando</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="card p-4 border-0 shadow-lg bg-white rounded-4 position-relative overflow-hidden" style="transition: transform 0.3s ease, box-shadow 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.2)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.1)';">
+          <div class="position-absolute top-0 end-0 opacity-10 rounded-circle" style="width: 80px; height: 80px; background: var(--bs-success); transform: translate(20px, -20px);"></div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="p-3 bg-success bg-opacity-10 text-success rounded-circle">
+              <i class="fas fa-check-circle fa-2x"></i>
+            </div>
+            <div>
+              <h3 class="h1 fw-bold text-success mb-0">{{getOrdersCount('ready')}}</h3>
+              <p class="text-muted mb-0 fw-semibold">Listos</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="card-body">
-      <form (ngSubmit)="createOrder()">
-        <div class="row g-3">
+
+    <!-- Create Order Form -->
+    <div *ngIf="showCreateOrderForm" class="card shadow-xl border-0 rounded-4 overflow-hidden mb-5" style="background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);">
+      <div class="card-header bg-gradient bg-primary text-white d-flex justify-content-between align-items-center">
+        <h3 class="card-title mb-0 d-flex align-items-center gap-2">
+          <div class="p-2 bg-white bg-opacity-20 rounded-circle">
+            <i class="fas fa-plus"></i>
+          </div>
+          Crear Nueva Orden
+        </h3>
+        <button type="button" class="btn-close btn-close-white" (click)="showCreateOrderForm = false"></button>
+      </div>
+      <div class="card-body p-4">
+        <form (ngSubmit)="createOrder()">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <label class="form-label fw-bold text-primary">Tipo de Servicio</label>
+              <select class="form-select form-select-lg border-0 shadow-sm" [(ngModel)]="newOrder.type" name="type" required>
+                <option value="dine_in">🍽️ Comer en el restaurante</option>
+                <option value="takeout">🥡 Para llevar</option>
+              </select>
+            </div>
+            <div class="col-md-6" *ngIf="newOrder.type === 'dine_in'">
+              <label class="form-label fw-bold text-primary">Número de Mesa</label>
+              <input type="text" class="form-control form-control-lg border-0 shadow-sm" [(ngModel)]="newOrder.tableId" name="tableId" placeholder="Ej: 5">
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label class="form-label fw-bold text-primary d-flex align-items-center gap-2 mb-4">
+              <i class="fas fa-utensils text-primary"></i>
+              Items del Pedido
+            </label>
+            <div class="mb-4" *ngIf="orderItems.length > 0">
+              <div class="card border-0 shadow-sm mb-3 rounded-3" *ngFor="let item of orderItems; let i = index" style="transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.01)';" onmouseout="this.style.transform='scale(1)';">
+                <div class="card-body p-4">
+                  <div class="d-flex align-items-start justify-content-between">
+                    <div class="d-flex align-items-start flex-grow-1 gap-3">
+                      <div class="p-3 bg-primary bg-opacity-10 text-primary rounded-circle">
+                        <i class="fas fa-utensils fa-lg"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <input type="text" class="form-control form-control-lg border-0 bg-light mb-3 fw-semibold" [(ngModel)]="item.name" [name]="'itemName' + i" placeholder="Ej: Lomo Saltado">
+                        <div class="row g-3">
+                          <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-muted">Cantidad</label>
+                            <input type="number" class="form-control border-0 bg-light" [(ngModel)]="item.qty" [name]="'itemQty' + i" min="1" placeholder="1">
+                          </div>
+                          <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-muted">Precio (S/)</label>
+                            <input type="number" class="form-control border-0 bg-light" [(ngModel)]="item.price" [name]="'itemPrice' + i" step="0.01" placeholder="28.00">
+                          </div>
+                        </div>
+                        <input type="text" class="form-control border-0 bg-light mt-3" [(ngModel)]="item.notes" [name]="'itemNotes' + i" placeholder="Ej: Sin cebolla, extra picante">
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="text-end">
+                        <div class="h4 fw-bold text-success mb-0">S/ {{(item.price * item.qty).toFixed(2)}}</div>
+                        <small class="text-muted">{{item.qty}} x S/ {{item.price}}</small>
+                      </div>
+                      <button type="button" class="btn btn-outline-danger btn-lg rounded-circle" (click)="removeItem(i)" title="Eliminar item">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline-primary btn-lg d-flex align-items-center gap-2" (click)="addItem()">
+              <i class="fas fa-plus"></i>
+              <span>Agregar Item</span>
+            </button>
+          </div>
+
+          <div class="mt-5 pt-4 border-top border-2">
+            <div class="d-flex justify-content-between align-items-center">
+              <h4 class="mb-0 text-primary fw-bold">Total: S/ {{calculateTotal().toFixed(2)}}</h4>
+            </div>
+          </div>
+
+          <div class="mt-4 d-flex gap-3">
+            <button type="submit" class="btn btn-primary btn-lg d-flex align-items-center gap-2">
+              <i class="fas fa-save"></i>
+              <span>Crear Orden</span>
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-lg" (click)="showCreateOrderForm = false">
+              <i class="fas fa-times me-1"></i>Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="card border-0 shadow-lg rounded-4 mb-5">
+      <div class="card-body p-4">
+        <div class="row g-4 align-items-end">
           <div class="col-md-6">
-            <label class="form-label fw-semibold">Tipo de Orden</label>
-            <select class="form-select" [(ngModel)]="newOrder.type" name="type" required>
-              <option value="dine_in">Comer aquí</option>
-              <option value="takeout">Para llevar</option>
+            <label for="status-filter" class="form-label fw-bold text-primary">Filtrar por estado</label>
+            <select id="status-filter" class="form-select form-select-lg border-0 shadow-sm" [(ngModel)]="selectedStatus" (change)="applyFilter()">
+              <option *ngFor="let option of statusOptions" [value]="option.value">
+                {{option.label}}
+              </option>
             </select>
           </div>
-          <div class="col-md-6" *ngIf="newOrder.type === 'dine_in'">
-            <label class="form-label fw-semibold">Mesa</label>
-            <input type="text" class="form-control" [(ngModel)]="newOrder.tableId" name="tableId" placeholder="Número de mesa">
+          <div class="col-md-6">
+            <label for="type-filter" class="form-label fw-bold text-primary">Tipo de pedido</label>
+            <select id="type-filter" class="form-select form-select-lg border-0 shadow-sm" [(ngModel)]="selectedType" (change)="applyFilter()">
+              <option value="all">🌟 Todos</option>
+              <option value="dine_in">🍽️ Comer aquí</option>
+              <option value="takeout">🥡 Para llevar</option>
+              <option value="delivery">🚚 Domicilio</option>
+            </select>
           </div>
-        </div>
-
-        <div class="mt-4">
-          <label class="form-label fw-semibold">Items del Pedido</label>
-          <div class="items-list mb-3" *ngIf="orderItems.length > 0">
-            <div class="item-row d-flex align-items-center justify-content-between p-2 border rounded mb-2" *ngFor="let item of orderItems; let i = index">
-              <div class="d-flex align-items-center">
-                <input type="text" class="form-control form-control-sm me-2" [(ngModel)]="item.name" [name]="'itemName' + i" placeholder="Nombre del item">
-                <input type="number" class="form-control form-control-sm me-2" [(ngModel)]="item.qty" [name]="'itemQty' + i" min="1" placeholder="Cant.">
-                <input type="number" class="form-control form-control-sm me-2" [(ngModel)]="item.price" [name]="'itemPrice' + i" step="0.01" placeholder="Precio">
-              </div>
-              <div class="d-flex align-items-center">
-                <span class="fw-bold me-3">S/ {{(item.price * item.qty).toFixed(2)}}</span>
-                <button type="button" class="btn btn-sm btn-outline-danger" (click)="removeItem(i)">
-                  <i class="fas fa-trash"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="btn btn-outline-primary btn-sm" (click)="addItem()">
-            <i class="fas fa-plus me-1"></i>Agregar Item
-          </button>
-        </div>
-
-        <div class="mt-4 pt-3 border-top">
-          <div class="d-flex justify-content-between align-items-center">
-            <h5 class="mb-0">Total: S/ {{calculateTotal().toFixed(2)}}</h5>
-          </div>
-        </div>
-
-        <div class="mt-4 d-flex gap-2">
-          <button type="submit" class="btn btn-primary">
-            <i class="fas fa-save me-1"></i>Crear Orden
-          </button>
-          <button type="button" class="btn btn-secondary" (click)="showCreateOrderForm = false">
-            <i class="fas fa-times me-1"></i>Cancelar
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div class="filters-section">
-    <div class="filters">
-      <div class="filter-group">
-        <label for="status-filter">Filtrar por estado:</label>
-        <select id="status-filter" [(ngModel)]="selectedStatus" (change)="applyFilter()">
-          <option *ngFor="let option of statusOptions" [value]="option.value">
-            {{option.label}}
-          </option>
-        </select>
-      </div>
-      <div class="filter-group">
-        <label for="type-filter">Tipo de pedido:</label>
-        <select id="type-filter" [(ngModel)]="selectedType" (change)="applyFilter()">
-          <option value="all">Todos</option>
-          <option value="dine_in">Comer aquí</option>
-          <option value="takeout">Para llevar</option>
-          <option value="delivery">Domicilio</option>
-        </select>
-      </div>
-    </div>
-  </div>
-
-  <div class="orders-grid">
-    <div *ngFor="let order of filteredOrders"
-         class="order-card"
-         [class.priority]="isPriorityOrder(order)"
-         [class.urgent]="isUrgentOrder(order)">
-
-      <!-- Order Header -->
-      <div class="order-header">
-        <div class="order-title">
-          <h3>Pedido #{{order.id.slice(-6)}}</h3>
-          <div class="order-badges">
-            <span class="order-type-badge" [class]="'type-' + order.type">
-              {{getTypeLabel(order.type)}}
-            </span>
-            <span *ngIf="isPriorityOrder(order)" class="priority-badge">PRIORIDAD</span>
-          </div>
-        </div>
-        <div class="order-status-section">
-          <span class="order-status" [style.background-color]="getStatusColor(order.status)">
-            {{getStatusLabel(order.status)}}
-          </span>
-          <div class="order-timer" *ngIf="order.status === 'preparing'">
-            <span class="timer-label">Tiempo:</span>
-            <span class="timer-value">{{getElapsedTime(order)}}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Customer & Table Info -->
-      <div class="order-meta">
-        <div class="meta-section">
-          <div class="meta-item" *ngIf="order.tableId">
-            <i class="fas fa-chair"></i>
-            <span>Mesa {{order.tableId}}</span>
-          </div>
-          <div class="meta-item">
-            <i class="fas fa-clock"></i>
-            <span>{{order.createdAt | date:'short'}}</span>
-          </div>
-          <div class="meta-item" *ngIf="order.customerId">
-            <i class="fas fa-user"></i>
-            <span>Cliente registrado</span>
-          </div>
-        </div>
-        <div class="order-total">
-          <span class="total-label">Total:</span>
-          <span class="total-amount">S/ {{order.total.toFixed(2)}}</span>
-        </div>
-      </div>
-
-      <!-- Order Items -->
-      <div class="order-items">
-        <h4>Items del Pedido</h4>
-        <div class="items-list">
-          <div *ngFor="let item of order.items" class="order-item">
-            <div class="item-main">
-              <div class="item-quantity">{{item.qty}}x</div>
-              <div class="item-details">
-                <div class="item-name">{{item.name}}</div>
-                <div class="item-price">S/ {{(item.price * item.qty).toFixed(2)}}</div>
-              </div>
-            </div>
-            <div class="item-extras" *ngIf="(item.modifiers && item.modifiers.length > 0) || item.notes">
-              <div class="item-modifiers" *ngIf="item.modifiers && item.modifiers.length > 0">
-                <small *ngFor="let modifier of item.modifiers">{{modifier.name}} (+S/{{modifier.price || 0}})</small>
-              </div>
-              <div class="item-notes" *ngIf="item.notes">
-                <small><i class="fas fa-sticky-note"></i> {{item.notes}}</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Order Summary -->
-      <div class="order-summary">
-        <div class="summary-row">
-          <span>Subtotal:</span>
-          <span>S/ {{order.subtotal.toFixed(2)}}</span>
-        </div>
-        <div class="summary-row" *ngIf="order.tax > 0">
-          <span>IGV (18%):</span>
-          <span>S/ {{order.tax.toFixed(2)}}</span>
-        </div>
-        <div class="summary-row total-row">
-          <span><strong>Total:</strong></span>
-          <span><strong>S/ {{order.total.toFixed(2)}}</strong></span>
-        </div>
-      </div>
-
-      <!-- Payment Info -->
-      <div class="payment-info" *ngIf="order.paymentMethod">
-        <div class="payment-details">
-          <span class="payment-method">
-            <i class="fas fa-credit-card"></i>
-            {{getPaymentMethodLabel(order.paymentMethod)}}
-          </span>
-          <span class="payment-status" [class]="'status-' + order.paymentStatus">
-            {{getPaymentStatusLabel(order.paymentStatus)}}
-          </span>
-        </div>
-      </div>
-
-      <!-- Order Actions -->
-      <div class="order-actions">
-        <div class="action-buttons">
-          <button *ngIf="canConfirmOrder(order)"
-                  class="btn-action btn-confirm"
-                  (click)="updateOrderStatus(order.id, 'confirmed')">
-            <i class="fas fa-check"></i> Confirmar
-          </button>
-          <button *ngIf="canStartPreparing(order)"
-                  class="btn-action btn-prepare"
-                  (click)="updateOrderStatus(order.id, 'preparing')">
-            <i class="fas fa-utensils"></i> Preparar
-          </button>
-          <button *ngIf="canMarkReady(order)"
-                  class="btn-action btn-ready"
-                  (click)="updateOrderStatus(order.id, 'ready')">
-            <i class="fas fa-check-circle"></i> Listo
-          </button>
-          <button *ngIf="canDeliver(order)"
-                  class="btn-action btn-deliver"
-                  (click)="updateOrderStatus(order.id, 'delivered')">
-            <i class="fas fa-truck"></i> Entregar
-          </button>
-        </div>
-        <div class="action-select" *ngIf="order.status !== 'delivered' && order.status !== 'cancelled'">
-          <select (change)="updateOrderStatus(order.id, $any($event.target).value)">
-            <option value="" disabled selected>Más acciones</option>
-            <option value="cancelled" *ngIf="!['delivered', 'cancelled'].includes(order.status)">Cancelar pedido</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Order Timeline -->
-      <div class="order-timeline" *ngIf="order.status !== 'pending'">
-        <div class="timeline-item" [class.active]="['confirmed', 'preparing', 'ready', 'delivered'].includes(order.status)">
-          <i class="fas fa-check-circle"></i>
-          <span>Confirmado</span>
-        </div>
-        <div class="timeline-item" [class.active]="['preparing', 'ready', 'delivered'].includes(order.status)">
-          <i class="fas fa-utensils"></i>
-          <span>Preparando</span>
-        </div>
-        <div class="timeline-item" [class.active]="['ready', 'delivered'].includes(order.status)">
-          <i class="fas fa-check-circle"></i>
-          <span>Listo</span>
-        </div>
-        <div class="timeline-item" [class.active]="order.status === 'delivered'">
-          <i class="fas fa-truck"></i>
-          <span>Entregado</span>
         </div>
       </div>
     </div>
-  </div>
 
-  <div *ngIf="filteredOrders.length === 0" class="no-orders">
-    <div class="no-orders-content">
-      <i class="fas fa-clipboard-list"></i>
-      <h3>No hay pedidos</h3>
-      <p>No se encontraron pedidos con los filtros seleccionados.</p>
+    <!-- Orders Grid -->
+    <div class="row g-4">
+      <div *ngFor="let order of filteredOrders" class="col-12 col-lg-6 col-xl-4">
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden"
+             [class]="isPriorityOrder(order) ? 'border-warning border-3' : isUrgentOrder(order) ? 'border-danger border-3' : ''"
+             style="transition: transform 0.3s ease, box-shadow 0.3s ease;"
+             onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 15px 35px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 20px rgba(0,0,0,0.1)';">
+
+          <!-- Order Header -->
+          <div class="card-header bg-gradient bg-primary bg-opacity-10 border-0 d-flex justify-content-between align-items-start p-4">
+            <div>
+              <h5 class="card-title mb-2 fw-bold text-primary">Pedido #{{order.id.slice(-6)}}</h5>
+              <div class="d-flex gap-2 flex-wrap">
+                <span class="badge" [class]="order.type === 'dine_in' ? 'bg-success' : order.type === 'takeout' ? 'bg-warning' : 'bg-info'">
+                  <i class="fas fa-utensils me-1"></i>{{getTypeLabel(order.type)}}
+                </span>
+                <span *ngIf="isPriorityOrder(order)" class="badge bg-warning text-dark fw-bold">
+                  <i class="fas fa-exclamation-triangle me-1"></i>PRIORIDAD
+                </span>
+              </div>
+            </div>
+            <div class="text-end">
+              <span class="badge fs-6 px-3 py-2" [style.background-color]="getStatusColor(order.status)">
+                {{getStatusLabel(order.status)}}
+              </span>
+              <div class="mt-2" *ngIf="order.status === 'preparing'">
+                <small class="text-muted fw-semibold">Tiempo:</small>
+                <div class="fw-bold text-primary">{{getElapsedTime(order)}}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Body -->
+          <div class="card-body p-4">
+            <!-- Meta Info -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="d-flex gap-3">
+                <div *ngIf="order.tableId" class="d-flex align-items-center gap-2 text-muted">
+                  <i class="fas fa-chair text-primary"></i>
+                  <span class="small fw-semibold">Mesa {{order.tableId}}</span>
+                </div>
+                <div class="d-flex align-items-center gap-2 text-muted">
+                  <i class="fas fa-clock text-primary"></i>
+                  <span class="small fw-semibold">{{order.createdAt | date:'short'}}</span>
+                </div>
+                <div *ngIf="order.customerId" class="d-flex align-items-center gap-2 text-muted">
+                  <i class="fas fa-user text-primary"></i>
+                  <span class="small fw-semibold">Registrado</span>
+                </div>
+              </div>
+              <div class="text-end">
+                <small class="text-muted">Total</small>
+                <div class="h5 fw-bold text-success mb-0">S/ {{order.total.toFixed(2)}}</div>
+              </div>
+            </div>
+
+            <!-- Order Items -->
+            <div class="mb-4">
+              <h6 class="fw-bold text-primary mb-3 d-flex align-items-center gap-2">
+                <i class="fas fa-list-ul"></i>Items del Pedido
+              </h6>
+              <div class="bg-light rounded-3 p-3">
+                <div *ngFor="let item of order.items" class="mb-3">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div class="d-flex align-items-center gap-3">
+                      <span class="badge bg-primary">{{item.qty}}x</span>
+                      <div>
+                        <div class="fw-semibold">{{item.name}}</div>
+                        <div class="small text-muted">S/ {{(item.price * item.qty).toFixed(2)}}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div *ngIf="item.notes" class="mt-2">
+                    <small class="text-muted"><i class="fas fa-sticky-note me-1"></i>{{item.notes}}</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="bg-light rounded-3 p-3 mb-4">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="small fw-semibold">Subtotal:</span>
+                <span class="small">S/ {{order.subtotal.toFixed(2)}}</span>
+              </div>
+              <div class="d-flex justify-content-between mb-1" *ngIf="order.tax > 0">
+                <span class="small fw-semibold">IGV (18%):</span>
+                <span class="small">S/ {{order.tax.toFixed(2)}}</span>
+              </div>
+              <hr class="my-2">
+              <div class="d-flex justify-content-between">
+                <span class="fw-bold">Total:</span>
+                <span class="fw-bold text-success">S/ {{order.total.toFixed(2)}}</span>
+              </div>
+            </div>
+
+            <!-- Payment Info -->
+            <div class="mb-4" *ngIf="order.paymentMethod">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="d-flex align-items-center gap-2">
+                  <i class="fas fa-credit-card text-primary"></i>
+                  <span class="small fw-semibold">{{getPaymentMethodLabel(order.paymentMethod)}}</span>
+                </span>
+                <span class="badge" [class]="order.paymentStatus === 'paid' ? 'bg-success' : 'bg-warning'">
+                  {{getPaymentStatusLabel(order.paymentStatus)}}
+                </span>
+              </div>
+            </div>
+
+            <!-- Order Actions -->
+            <div class="d-flex gap-2 flex-wrap mb-3">
+              <button *ngIf="canConfirmOrder(order)" class="btn btn-success btn-sm d-flex align-items-center gap-1" (click)="updateOrderStatus(order.id, 'confirmed')">
+                <i class="fas fa-check"></i>Confirmar
+              </button>
+              <button *ngIf="canStartPreparing(order)" class="btn btn-primary btn-sm d-flex align-items-center gap-1" (click)="updateOrderStatus(order.id, 'preparing')">
+                <i class="fas fa-utensils"></i>Preparar
+              </button>
+              <button *ngIf="canMarkReady(order)" class="btn btn-info btn-sm d-flex align-items-center gap-1" (click)="updateOrderStatus(order.id, 'ready')">
+                <i class="fas fa-check-circle"></i>Listo
+              </button>
+              <button *ngIf="canDeliver(order)" class="btn btn-warning btn-sm d-flex align-items-center gap-1" (click)="updateOrderStatus(order.id, 'delivered')">
+                <i class="fas fa-truck"></i>Entregar
+              </button>
+            </div>
+
+            <!-- More Actions -->
+            <div *ngIf="order.status !== 'delivered' && order.status !== 'cancelled'">
+              <select class="form-select form-select-sm" (change)="updateOrderStatus(order.id, $any($event.target).value)">
+                <option value="" disabled selected>Más acciones...</option>
+                <option value="cancelled" *ngIf="!['delivered', 'cancelled'].includes(order.status)">❌ Cancelar pedido</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Order Timeline -->
+          <div class="card-footer bg-light border-0 p-4" *ngIf="order.status !== 'pending'">
+            <div class="d-flex justify-content-between">
+              <div class="timeline-item d-flex flex-column align-items-center" [class.active]="['confirmed', 'preparing', 'ready', 'delivered'].includes(order.status)">
+                <i class="fas fa-check-circle fa-lg mb-1" [class]="['confirmed', 'preparing', 'ready', 'delivered'].includes(order.status) ? 'text-success' : 'text-muted'"></i>
+                <small class="text-center fw-semibold">Confirmado</small>
+              </div>
+              <div class="timeline-item d-flex flex-column align-items-center" [class.active]="['preparing', 'ready', 'delivered'].includes(order.status)">
+                <i class="fas fa-utensils fa-lg mb-1" [class]="['preparing', 'ready', 'delivered'].includes(order.status) ? 'text-primary' : 'text-muted'"></i>
+                <small class="text-center fw-semibold">Preparando</small>
+              </div>
+              <div class="timeline-item d-flex flex-column align-items-center" [class.active]="['ready', 'delivered'].includes(order.status)">
+                <i class="fas fa-check-circle fa-lg mb-1" [class]="['ready', 'delivered'].includes(order.status) ? 'text-info' : 'text-muted'"></i>
+                <small class="text-center fw-semibold">Listo</small>
+              </div>
+              <div class="timeline-item d-flex flex-column align-items-center" [class.active]="order.status === 'delivered'">
+                <i class="fas fa-truck fa-lg mb-1" [class]="order.status === 'delivered' ? 'text-warning' : 'text-muted'"></i>
+                <small class="text-center fw-semibold">Entregado</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Orders Message -->
+    <div *ngIf="filteredOrders.length === 0" class="text-center py-5">
+      <div class="card border-0 shadow-lg rounded-4 p-5 bg-light">
+        <div class="card-body">
+          <div class="mb-4">
+            <i class="fas fa-clipboard-list fa-4x text-muted"></i>
+          </div>
+          <h3 class="card-title text-muted mb-3">No hay pedidos</h3>
+          <p class="card-text text-muted fs-5">No se encontraron pedidos con los filtros seleccionados.</p>
+          <button class="btn btn-primary btn-lg mt-3" (click)="showCreateOrderForm = true">
+            <i class="fas fa-plus me-2"></i>Crear Primer Pedido
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
