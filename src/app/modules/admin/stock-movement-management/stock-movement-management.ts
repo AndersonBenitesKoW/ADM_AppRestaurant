@@ -1,9 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Observable } from 'rxjs';
+import { Observable, combineLatest } from 'rxjs';
 import { StockMovementService } from '../../../services/stock-movement';
+import { InventoryItemService } from '../../../services/inventory-item';
+import { UserService } from '../../../services/user';
 import { StockMovement } from '../../../models/stock-movement';
+import { InventoryItem } from '../../../models/inventory-item';
+import { AppUser } from '../../../models/user';
 
 @Component({
   selector: 'app-stock-movement-management',
@@ -19,6 +23,9 @@ export class StockMovementManagement implements OnInit {
   showAddForm: boolean = false;
   editingStockMovement: StockMovement | null = null;
 
+  inventoryItems: InventoryItem[] = [];
+  users: AppUser[] = [];
+
   // Form data
   newStockMovement: Partial<StockMovement> = {
     inventoryItemId: '',
@@ -28,13 +35,25 @@ export class StockMovementManagement implements OnInit {
     userId: ''
   };
 
-  constructor(private stockMovementService: StockMovementService) {}
+  constructor(
+    private stockMovementService: StockMovementService,
+    private inventoryItemService: InventoryItemService,
+    private userService: UserService
+  ) {}
 
   ngOnInit() {
     this.stockMovements$ = this.stockMovementService.getStockMovements();
     this.stockMovements$.subscribe(stockMovements => {
       this.stockMovements = stockMovements;
       this.applyFilters();
+    });
+
+    this.inventoryItemService.getInventoryItems().subscribe(inventoryItems => {
+      this.inventoryItems = inventoryItems;
+    });
+
+    this.userService.getUsers().subscribe(users => {
+      this.users = users;
     });
   }
 
@@ -114,5 +133,15 @@ export class StockMovementManagement implements OnInit {
       reason: '',
       userId: ''
     };
+  }
+
+  getInventoryItemName(id: string): string {
+    const item = this.inventoryItems.find(item => item.id === id);
+    return item ? item.name : 'Item no encontrado';
+  }
+
+  getUserName(id: string): string {
+    const user = this.users.find(user => user.id === id);
+    return user ? `${user.firstName} ${user.lastName}` : 'Usuario no encontrado';
   }
 }

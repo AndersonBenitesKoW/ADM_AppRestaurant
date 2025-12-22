@@ -38,85 +38,8 @@ export class TableService {
         } as Table);
       });
 
-      // If no tables in Firestore, load mock data
-      if (tables.length === 0) {
-        console.log('No tables found in Firestore, loading mock data');
-        const mockTables: Table[] = [
-          {
-            id: '1',
-            branchId: '001',
-            name: 'Mesa #1',
-            number: 1,
-            status: 'occupied',
-            currentOrderId: 'ORD001',
-            capacity: 4,
-            occupiedTime: new Date(),
-            createdAt: new Date(),
-            updatedAt: new Date()
-          },
-          {
-            id: '2',
-            branchId: '001',
-            name: 'Mesa #2',
-            number: 2,
-            status: 'reserved',
-            currentOrderId: null,
-            capacity: 2,
-            reservationTime: '15:00',
-            createdAt: new Date(),
-            updatedAt: new Date()
-          },
-          {
-            id: '3',
-            branchId: '001',
-            name: 'Mesa #3',
-            number: 3,
-            status: 'available',
-            currentOrderId: null,
-            capacity: 6,
-            createdAt: new Date(),
-            updatedAt: new Date()
-          },
-          {
-            id: '4',
-            branchId: '001',
-            name: 'Mesa #4',
-            number: 4,
-            status: 'maintenance',
-            currentOrderId: null,
-            capacity: 4,
-            createdAt: new Date(),
-            updatedAt: new Date()
-          },
-          {
-            id: '5',
-            branchId: '001',
-            name: 'Mesa #5',
-            number: 5,
-            status: 'occupied',
-            currentOrderId: 'ORD002',
-            capacity: 8,
-            occupiedTime: new Date(),
-            createdAt: new Date(),
-            updatedAt: new Date()
-          },
-          {
-            id: '6',
-            branchId: '001',
-            name: 'Mesa #6',
-            number: 6,
-            status: 'available',
-            currentOrderId: null,
-            capacity: 4,
-            createdAt: new Date(),
-            updatedAt: new Date()
-          }
-        ];
-        this.tablesSubject.next(mockTables);
-      } else {
-        console.log('Loaded tables from Firestore:', tables);
-        this.tablesSubject.next(tables);
-      }
+      console.log('Loaded tables from Firestore:', tables);
+      this.tablesSubject.next(tables);
     } catch (error) {
       console.error('Error loading tables from Firestore:', error);
     }

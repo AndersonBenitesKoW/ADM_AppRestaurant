@@ -2,15 +2,22 @@
   <header class="layout-header">
     <h1>Sistema POS - Restaurante Sabores del Perú</h1>
     <nav>
-      <a routerLink="/pos/orders" routerLinkActive="active" class="nav-link">Pedidos</a>
-      <a routerLink="/pos/tables" routerLinkActive="active" class="nav-link">Mesas</a>
+      <a *ngIf="isAdmin() || isWaiter() || isCook()" routerLink="/pos/orders" routerLinkActive="active" class="nav-link">Pedidos</a>
+      <a *ngIf="isAdmin() || isWaiter()" routerLink="/pos/tables" routerLinkActive="active" class="nav-link">Mesas</a>
     </nav>
   </header>
 
   <main class="layout-content">
     <header class="content-header">
-      <h1>Sistema POS</h1>
-      <button class="logout-btn" (click)="logout()">Cerrar Sesión</button>
+      <div class="header-left">
+        <h1>Bienvenido al Sistema POS</h1>
+        <div class="user-info" *ngIf="getCurrentUser()">
+          <span>Usuario: {{ getCurrentUser()?.email }} ({{ getCurrentUser()?.role }})</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="logout-btn" (click)="logout()">Cerrar Sesión</button>
+      </div>
     </header>
     <div class="content-body">
       <router-outlet></router-outlet>

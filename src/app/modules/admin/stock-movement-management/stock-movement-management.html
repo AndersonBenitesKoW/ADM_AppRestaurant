@@ -21,9 +21,9 @@
       </div>
 
       <div class="stock-movement-details">
-        <p class="inventory-item">Item: {{stockMovement.inventoryItemId}}</p>
+        <p class="inventory-item">Item: {{getInventoryItemName(stockMovement.inventoryItemId)}}</p>
         <p class="reason">Razón: {{stockMovement.reason}}</p>
-        <p class="user">Usuario: {{stockMovement.userId}}</p>
+        <p class="user">Usuario: {{getUserName(stockMovement.userId)}}</p>
         <p class="date">Fecha: {{stockMovement.createdAt | date:'short'}}</p>
       </div>
     </div>
@@ -39,8 +39,11 @@
 
       <form (ngSubmit)="saveStockMovement()" class="stock-movement-form">
         <div class="form-group">
-          <label for="inventoryItemId">ID del Item de Inventario *</label>
-          <input type="text" id="inventoryItemId" [(ngModel)]="newStockMovement.inventoryItemId" name="inventoryItemId" required>
+          <label for="inventoryItemId">Item de Inventario *</label>
+          <select id="inventoryItemId" [(ngModel)]="newStockMovement.inventoryItemId" name="inventoryItemId" required>
+            <option value="">Seleccionar item</option>
+            <option *ngFor="let item of inventoryItems" [value]="item.id">{{item.name}} ({{item.unit}})</option>
+          </select>
         </div>
 
         <div class="form-row">
@@ -66,8 +69,11 @@
         </div>
 
         <div class="form-group">
-          <label for="userId">ID del Usuario *</label>
-          <input type="text" id="userId" [(ngModel)]="newStockMovement.userId" name="userId" required>
+          <label for="userId">Usuario *</label>
+          <select id="userId" [(ngModel)]="newStockMovement.userId" name="userId" required>
+            <option value="">Seleccionar usuario</option>
+            <option *ngFor="let user of users" [value]="user.id">{{user.firstName}} {{user.lastName}} ({{user.role}})</option>
+          </select>
         </div>
 
         <div class="form-actions">

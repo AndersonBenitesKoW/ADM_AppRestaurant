@@ -6,13 +6,13 @@
 }
 
 .layout-header {
-  background-color: #343a40;
+  background: linear-gradient(135deg, #343a40 0%, #495057 100%);
   color: white;
-  padding: 1rem;
+  padding: 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
 .layout-header h1 {
@@ -28,15 +28,23 @@
 .nav-link {
   color: white;
   text-decoration: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  transition: background-color 0.3s;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
   font-weight: 500;
+  border: 1px solid transparent;
 }
 
-.nav-link:hover,
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: #8B4513;
+  transform: translateY(-1px);
+}
+
 .nav-link.active {
   background-color: #8B4513;
+  border-color: #8B4513;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .layout-content {
@@ -46,33 +54,59 @@
 }
 
 .content-header {
-  background: white;
-  padding: 1rem 2rem;
-  border-bottom: 1px solid #e9ecef;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding: 1.5rem 2rem;
+  border-bottom: 2px solid #8B4513;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .content-header h1 {
   margin: 0;
   color: #8B4513;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.user-info {
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.user-info span {
+  font-weight: 500;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
 }
 
 .logout-btn {
   background-color: #dc3545;
   color: white;
   border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 0.875rem;
-  transition: background-color 0.3s;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .logout-btn:hover {
   background-color: #c82333;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .content-body {

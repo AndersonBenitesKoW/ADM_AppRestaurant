@@ -21,6 +21,7 @@ export class Orders implements OnInit {
   selectedStatus: string = 'all';
   selectedType: string = 'all';
   showCreateOrderForm: boolean = false;
+  viewOrderId: string | null = null;
   newOrder: Partial<Order> = {
     type: 'dine_in',
     tableId: null,
@@ -54,12 +55,18 @@ export class Orders implements OnInit {
       if (params['tableId']) {
         this.newOrder.tableId = params['tableId'];
       }
+      if (params['orderId']) {
+        this.viewOrderId = params['orderId'];
+        this.applyFilter();
+      }
     });
   }
 
   applyFilter() {
+    console.log('applyFilter called with selectedStatus:', this.selectedStatus, 'selectedType:', this.selectedType);
     const userRole = this.auth.getUserRole();
-    this.filteredOrders = this.orders.filter(order => {
+    console.log('User role:', userRole);
+    let filtered = this.orders.filter(order => {
       // Filter by user role
       let roleMatch = true;
       if (userRole === 'cook') {
@@ -77,11 +84,24 @@ export class Orders implements OnInit {
       const typeMatch = this.selectedType === 'all' || order.type === this.selectedType;
       return roleMatch && statusMatch && typeMatch;
     });
+
+    // If viewing specific order, filter to only that one
+    if (this.viewOrderId) {
+      filtered = filtered.filter(order => order.id === this.viewOrderId);
+    }
+
+    this.filteredOrders = filtered;
+    console.log('Filtered orders:', this.filteredOrders.length);
+    this.cdr.detectChanges();
   }
 
   updateOrderStatus(orderId: string, newStatus: Order['status']) {
+    console.log('updateOrderStatus called with orderId:', orderId, 'newStatus:', newStatus);
     this.ordersService.updateOrderStatus(orderId, newStatus).then(() => {
+      console.log('Order status updated successfully');
       // Status updated, the observable will emit the new data
+    }).catch(error => {
+      console.error('Error updating order status:', error);
     });
   }
 

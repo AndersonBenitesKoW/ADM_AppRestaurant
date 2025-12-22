@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { PaymentService, PaymentMethod, PaymentResult, Receipt } from '../../../services/payment';
+import { SalesService } from '../../../services/sales';
+import { Sale, SaleItem } from '../../../models/sale';
 
 interface OrderItem {
   name: string;
@@ -20,7 +22,7 @@ interface Order {
   selector: 'app-payment',
   imports: [CommonModule, FormsModule],
   templateUrl: './payment.html',
-  styleUrl: './payment.css',
+  styleUrl: './payment.css', 
 })
 export class Payment implements OnInit {
   @Input() currentOrder: Order | null = null;
@@ -41,6 +43,7 @@ export class Payment implements OnInit {
 
   constructor(
     private paymentService: PaymentService,
+    private salesService: SalesService,
     private router: Router
   ) {}
 
@@ -181,6 +184,44 @@ export class Payment implements OnInit {
       if (result.success) {
         // Payment successful
         console.log('Payment processed successfully:', result);
+
+        // Save sale to Firebase
+        const saleItems: SaleItem[] = this.currentOrder!.items.map(item => {
+          const itemSubtotal = item.price * item.quantity;
+          const itemTax = itemSubtotal * 0.18;
+          const itemTotal = itemSubtotal + itemTax;
+          return {
+            itemId: item.name, // Using name as itemId for simplicity
+            name: item.name,
+            price: item.price,
+            qty: item.quantity,
+            tax: itemTax,
+            total: itemTotal
+          };
+        });
+
+        const saleData: Omit<Sale, 'saleId' | 'createdAt'> = {
+          orderId: this.currentOrder!.id,
+          tableId: null,
+          customerId: null,
+          branchId: 'default', // TODO: Get from current branch
+          restaurantId: 'default', // TODO: Get from current restaurant
+          items: saleItems,
+          subtotal: this.calculateSubtotal(),
+          tax: this.calculateTax(),
+          total: this.calculateTotal(),
+          paymentMethod: this.selectedMethod!,
+          paymentStatus: 'completed',
+          saleDate: new Date()
+        };
+
+        try {
+          await this.salesService.createSale(saleData);
+          console.log('Sale saved to Firebase');
+        } catch (saleError) {
+          console.error('Error saving sale:', saleError);
+          // Optionally show error to user, but payment was successful
+        }
       } else {
         this.errorMessage = result.message || 'Error al procesar el pago';
       }

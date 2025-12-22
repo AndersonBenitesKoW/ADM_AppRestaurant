@@ -20,10 +20,13 @@ export class Tables implements OnInit {
 
   private _tables = signal<Table[]>([]);
   private _orders = signal<OrderModel[]>([]);
-  
+
   searchTerm = '';
   selectedStatus = signal<string>('all');
   draggedTable: Table | null = null;
+  selectedTable = signal<Table | null>(null);
+
+  constructor(private tableService: TableService, private ordersService: OrdersService, private router: Router) {}
 
   // --- COMPUTED ---
   filteredTables = computed(() => {
@@ -60,28 +63,14 @@ export class Tables implements OnInit {
   ];
 
   ngOnInit() {
-    this.loadMockData();
+    this.tableService.getTables().subscribe(tables => {
+      this._tables.set(tables);
+    });
+    this.ordersService.getOrders().subscribe(orders => {
+      this._orders.set(orders);
+    });
   }
 
-  loadMockData() {
-    // Simulando carga de datos iniciales
-    this._tables.set([
-      { id: 'T1', branchId: 'B1', name: 'Mesa 01', number: 1, status: 'occupied', currentOrderId: 'ORD-101', capacity: 4, occupiedTime: new Date(Date.now() - 45 * 60000), createdAt: new Date(), updatedAt: new Date() },
-      { id: 'T2', branchId: 'B1', name: 'Mesa 02', number: 2, status: 'available', currentOrderId: null, capacity: 2, createdAt: new Date(), updatedAt: new Date() },
-      { id: 'T3', branchId: 'B1', name: 'Mesa 03', number: 3, status: 'available', currentOrderId: null, capacity: 6, createdAt: new Date(), updatedAt: new Date() },
-      { id: 'T4', branchId: 'B1', name: 'Mesa 04', number: 4, status: 'reserved', currentOrderId: null, capacity: 4, createdAt: new Date(), updatedAt: new Date() },
-      { id: 'T5', branchId: 'B1', name: 'Mesa 05', number: 5, status: 'occupied', currentOrderId: 'ORD-102', capacity: 2, occupiedTime: new Date(Date.now() - 15 * 60000), createdAt: new Date(), updatedAt: new Date() },
-      { id: 'T6', branchId: 'B1', name: 'Mesa 06', number: 6, status: 'maintenance', currentOrderId: null, capacity: 4, createdAt: new Date(), updatedAt: new Date() },
-      { id: 'T7', branchId: 'B1', name: 'Mesa 07', number: 7, status: 'available', currentOrderId: null, capacity: 8, createdAt: new Date(), updatedAt: new Date() },
-      { id: 'T8', branchId: 'B1', name: 'Mesa 08', number: 8, status: 'occupied', currentOrderId: 'ORD-103', capacity: 4, occupiedTime: new Date(Date.now() - 120 * 60000), createdAt: new Date(), updatedAt: new Date() },
-    ]);
-
-    this._orders.set([
-      { id: 'ORD-101', restaurantId: 'R1', branchId: 'B1', tableId: 'T1', customerId: null, type: 'dine-in', status: 'pending', items: [{ itemId: 'I1', name: 'Ceviche', price: 45, qty: 1, modifiers: [], notes: '' }, { itemId: 'I2', name: 'Lomo Saltado', price: 50, qty: 1, modifiers: [], notes: '' }, { itemId: 'I3', name: 'Suspiro', price: 50.50, qty: 1, modifiers: [], notes: '' }], subtotal: 145.50, tax: 0, total: 145.50, paymentMethod: 'cash', paymentStatus: 'pending', createdAt: new Date(Date.now() - 45 * 60000), updatedAt: new Date() },
-      { id: 'ORD-102', restaurantId: 'R1', branchId: 'B1', tableId: 'T5', customerId: null, type: 'dine-in', status: 'pending', items: [{ itemId: 'I4', name: 'Plato 1', price: 20, qty: 1, modifiers: [], notes: '' }, { itemId: 'I5', name: 'Plato 2', price: 22, qty: 1, modifiers: [], notes: '' }], subtotal: 42, tax: 0, total: 42.00, paymentMethod: 'cash', paymentStatus: 'pending', createdAt: new Date(Date.now() - 15 * 60000), updatedAt: new Date() },
-      { id: 'ORD-103', restaurantId: 'R1', branchId: 'B1', tableId: 'T8', customerId: null, type: 'dine-in', status: 'pending', items: [{ itemId: 'I6', name: 'Item 1', price: 58, qty: 1, modifiers: [], notes: '' }, { itemId: 'I7', name: 'Item 2', price: 58, qty: 1, modifiers: [], notes: '' }, { itemId: 'I8', name: 'Item 3', price: 58, qty: 1, modifiers: [], notes: '' }, { itemId: 'I9', name: 'Item 4', price: 58, qty: 1, modifiers: [], notes: '' }, { itemId: 'I10', name: 'Item 5', price: 57.90, qty: 1, modifiers: [], notes: '' }], subtotal: 289.90, tax: 0, total: 289.90, paymentMethod: 'cash', paymentStatus: 'pending', createdAt: new Date(Date.now() - 120 * 60000), updatedAt: new Date() },
-    ]);
-  }
 
   // --- HELPERS ---
   getStatusIcon(status: string) {
@@ -135,22 +124,79 @@ export class Tables implements OnInit {
 
   // --- ACTIONS ---
   onNewOrder(table?: Table) {
-    console.log('Abriendo pedido para:', table?.name || 'Mesa nueva');
-    // Implementar navegación real aquí
+    console.log('onNewOrder called with table:', table);
+    let url = '/pos/orders?create=true';
+    if (table) {
+      url += `&tableId=${table.id}`;
+    }
+    console.log('Navigating to:', url);
+    this.router.navigateByUrl(url);
   }
 
-  viewOrder(order: OrderModel) {
-    console.log('Visualizando orden:', order.id);
+  viewOrder(param: OrderModel | Table) {
+    console.log('viewOrder called with param:', param);
+    let order: OrderModel | undefined;
+    if ('name' in param && 'number' in param) { // es Table
+      const table = param as Table;
+      console.log('Param is table:', table.name);
+      order = this.getCurrentOrderForTable(table);
+      console.log('Order found for table:', order);
+    } else { // es Order
+      order = param as OrderModel;
+      console.log('Param is order:', order.id);
+    }
+    if (order) {
+      console.log('Navigating to orders with orderId:', order.id);
+      this.router.navigateByUrl(`/pos/orders?orderId=${order.id}`);
+    } else {
+      console.log('No order found');
+    }
   }
 
-  completeOrder(order: OrderModel) {
-    // Lógica optimista
-    this._orders.update(orders => orders.map(o => o.id === order.id ? {...o, status: 'completed' as const} : o));
-    this._tables.update(tables => tables.map(t => t.currentOrderId === order.id ? {...t, status: 'available' as const, currentOrderId: null, occupiedTime: null} : t));
+  async completeOrder(order: OrderModel) {
+    try {
+      console.log('Completing order:', order.id);
+      await this.ordersService.updateOrderStatus(order.id, 'completed');
+      if (order.tableId) {
+        console.log('Freeing table:', order.tableId);
+        await this.tableService.updateTable(order.tableId, { status: 'available', currentOrderId: null, occupiedTime: null });
+      }
+      console.log('Order completed and table freed');
+    } catch (error) {
+      console.error('Error completing order:', error);
+    }
   }
 
   showActions(table: Table) {
-    console.log('Opciones para mesa:', table.name);
+    this.selectedTable.set(table);
+  }
+
+  closeTableModal() {
+    this.selectedTable.set(null);
+  }
+
+  async updateTableStatus(status: string) {
+    const table = this.selectedTable();
+    if (table) {
+      try {
+        await this.tableService.updateTable(table.id, { status: status as any });
+        this.closeTableModal();
+      } catch (error) {
+        console.error('Error updating table status:', error);
+      }
+    }
+  }
+
+  async freeTable() {
+    const table = this.selectedTable();
+    if (table) {
+      try {
+        await this.tableService.updateTable(table.id, { status: 'available', currentOrderId: null, occupiedTime: null });
+        this.closeTableModal();
+      } catch (error) {
+        console.error('Error freeing table:', error);
+      }
+    }
   }
 
   // --- DRAG & DROP ---

@@ -115,7 +115,8 @@
                            class="form-control form-control-lg"
                            id="name"
                            formControlName="name"
-                           placeholder="Ingrese su nombre completo">
+                           placeholder="Ingrese su nombre completo"
+                           maxlength="100">
                   </div>
                   <div *ngIf="reservationForm.get('name')?.invalid && reservationForm.get('name')?.touched" class="text-danger small mt-1">
                     <div *ngIf="reservationForm.get('name')?.errors?.['required']">Nombre es requerido</div>
@@ -130,7 +131,8 @@
                            class="form-control form-control-lg"
                            id="email"
                            formControlName="email"
-                           placeholder="ejemplo@email.com">
+                           placeholder="ejemplo@email.com"
+                           maxlength="100">
                   </div>
                   <div *ngIf="reservationForm.get('email')?.invalid && reservationForm.get('email')?.touched" class="text-danger small mt-1">
                     <div *ngIf="reservationForm.get('email')?.errors?.['required']">Email es requerido</div>
@@ -146,7 +148,8 @@
                            class="form-control form-control-lg"
                            id="phone"
                            formControlName="phone"
-                           placeholder="+51 999 999 999">
+                           placeholder="+51 999 999 999"
+                           maxlength="15">
                   </div>
                   <div *ngIf="reservationForm.get('phone')?.invalid && reservationForm.get('phone')?.touched" class="text-danger small mt-1">
                     <div *ngIf="reservationForm.get('phone')?.errors?.['required']">Teléfono es requerido</div>
@@ -258,6 +261,7 @@
                             id="specialRequests"
                             formControlName="specialRequests"
                             rows="4"
+                            maxlength="500"
                             placeholder="¿Tiene alguna alergia alimentaria? ¿Preferencias dietéticas? ¿Celebración especial? ¿Necesita silla para bebé?"></textarea>
                   <div class="form-text">
                     <i class="fas fa-info-circle me-1"></i>

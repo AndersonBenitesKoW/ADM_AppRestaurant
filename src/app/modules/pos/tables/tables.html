@@ -137,7 +137,7 @@
                       <i class="fas fa-play me-1"></i>ABRIR MESA
                     </button>
                   } @else if (table.status === 'occupied') {
-                     <button (click)="viewOrder(getCurrentOrderForTable(table)!)" class="btn btn-outline-primary flex-grow-1 fw-bold">
+                     <button (click)="viewOrder(table)" class="btn btn-outline-primary flex-grow-1 fw-bold">
                       <i class="fas fa-eye me-1"></i>VER CUENTA
                      </button>
                      <button (click)="completeOrder(getCurrentOrderForTable(table)!)" class="btn btn-primary">
@@ -228,4 +228,45 @@
           </section>
         }
       </main>
+
+      <!-- TABLE ACTIONS MODAL -->
+      @if (selectedTable(); as table) {
+        <div class="modal fade show d-block" style="background-color: rgba(0,0,0,0.5);" tabindex="-1">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Acciones para {{ table.name }}</h5>
+                <button type="button" class="btn-close" (click)="closeTableModal()"></button>
+              </div>
+              <div class="modal-body">
+                <div class="d-grid gap-2">
+                  @if (table.status !== 'available') {
+                    <button class="btn btn-success" (click)="updateTableStatus('available')">
+                      <i class="fas fa-check me-2"></i>Liberar Mesa
+                    </button>
+                  }
+                  @if (table.status !== 'maintenance') {
+                    <button class="btn btn-warning" (click)="updateTableStatus('maintenance')">
+                      <i class="fas fa-tools me-2"></i>Poner en Mantenimiento
+                    </button>
+                  }
+                  @if (table.status !== 'reserved') {
+                    <button class="btn btn-info" (click)="updateTableStatus('reserved')">
+                      <i class="fas fa-calendar me-2"></i>Reservar Mesa
+                    </button>
+                  }
+                  @if (table.status === 'occupied') {
+                    <button class="btn btn-primary" (click)="freeTable()">
+                      <i class="fas fa-undo me-2"></i>Finalizar Orden y Liberar
+                    </button>
+                  }
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="closeTableModal()">Cancelar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
     </div>
