@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormsModule,
@@ -38,7 +38,8 @@ export class HomeComponent implements OnInit {
   constructor(
     private router: Router,
     private menuService: MenuService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private cdr: ChangeDetectorRef
   ) {
     this.newsletterForm = this.fb.group({
       email: [
@@ -57,6 +58,7 @@ export class HomeComponent implements OnInit {
     this.menuItems$ = this.menuService.getMenuItems();
     this.menuItems$.subscribe(items => {
       this.filteredDishes = items.slice(0, 3);
+      this.cdr.detectChanges();
     });
 
     this.initScrollAnimations();

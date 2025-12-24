@@ -150,7 +150,7 @@ p, span, button, input { font-family: var(--font-body); }
 .floating-card {
   position: absolute; background: white; padding: 15px 20px; border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 15px;
-  z-index: 3; animation: floatCard 4s ease-in-out infinite;
+  z-index: 3; animation: floatCard 4s ease-in-out infinite; color: var(--text-dark);
 }
 .floating-card .card-icon {
   width: 45px; height: 45px; background: var(--bg-light); border-radius: 50%;

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, NgZone } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { MenuItem } from '../models/menu-item';
 import { MenuCategory } from '../models/menu-category';
@@ -14,7 +14,7 @@ export class MenuService {
   public menuItems$ = this.menuItemsSubject.asObservable();
   private loaded = false;
 
-  constructor(private categoryService: MenuCategoryService) {
+  constructor(private categoryService: MenuCategoryService, private ngZone: NgZone) {
     // Load will be triggered when getMenuItems() is called
   }
 
@@ -49,11 +49,15 @@ export class MenuService {
         } as MenuItem);
       });
       console.log('✅ Items del menú cargados:', menuItems.length, 'items');
-      this.menuItemsSubject.next(menuItems);
+      this.ngZone.run(() => {
+        this.menuItemsSubject.next(menuItems);
+      });
     } catch (error) {
       console.error('❌ Error cargando items del menú:', error);
       // Emit empty array on error to prevent hanging
-      this.menuItemsSubject.next([]);
+      this.ngZone.run(() => {
+        this.menuItemsSubject.next([]);
+      });
     }
   }
 
@@ -114,7 +118,9 @@ export class MenuService {
       const updatedItems = currentItems.map(item =>
         item.id === id ? { ...item, ...updates, updatedAt: new Date() } : item
       );
-      this.menuItemsSubject.next(updatedItems);
+      this.ngZone.run(() => {
+        this.menuItemsSubject.next(updatedItems);
+      });
     } catch (error) {
       console.error('Error updating menu item:', error);
       throw error;
@@ -128,7 +134,9 @@ export class MenuService {
       // Update local state
       const currentItems = this.menuItemsSubject.value;
       const filteredItems = currentItems.filter(item => item.id !== id);
-      this.menuItemsSubject.next(filteredItems);
+      this.ngZone.run(() => {
+        this.menuItemsSubject.next(filteredItems);
+      });
     } catch (error) {
       console.error('Error deleting menu item:', error);
       throw error;
