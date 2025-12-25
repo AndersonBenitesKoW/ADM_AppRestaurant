@@ -4,7 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { Observable, BehaviorSubject, combineLatest } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { BranchService } from '../../../services/branch';
+import { RestaurantService } from '../../../services/restaurant';
 import { Branch } from '../../../models/branch';
+import { Restaurant } from '../../../models/restaurant';
 
 @Component({
   selector: 'app-branch-management',
@@ -14,15 +16,18 @@ import { Branch } from '../../../models/branch';
 })
 export class BranchManagement implements OnInit {
   branches$: Observable<Branch[]> = new Observable<Branch[]>();
+  restaurants$: Observable<Restaurant[]> = new Observable<Restaurant[]>();
   searchTerm: string = '';
   searchTerm$ = new BehaviorSubject<string>('');
   filteredBranches$: Observable<Branch[]>;
   showAddForm: boolean = false;
   editingBranch: Branch | null = null;
+  private currentBranches: Branch[] = [];
 
   // Form data
   newBranch: Partial<Branch> = {
     branchId: '',
+    restaurantId: '',
     name: '',
     address: '',
     phone: '',
@@ -38,8 +43,9 @@ export class BranchManagement implements OnInit {
     status: 'open'
   };
 
-  constructor(private branchService: BranchService) {
+  constructor(private branchService: BranchService, private restaurantService: RestaurantService) {
     this.branches$ = this.branchService.getBranches();
+    this.restaurants$ = this.restaurantService.getRestaurants();
     this.filteredBranches$ = combineLatest([this.branches$, this.searchTerm$]).pipe(
       map(([branches, term]) =>
         branches.filter(branch =>
@@ -52,7 +58,10 @@ export class BranchManagement implements OnInit {
   }
 
   ngOnInit() {
-    // No need to subscribe manually, using async pipe in template
+    // Subscribe to keep currentBranches updated
+    this.branches$.subscribe(branches => {
+      this.currentBranches = branches;
+    });
   }
 
 
@@ -87,7 +96,7 @@ export class BranchManagement implements OnInit {
         // Add new branch
         const branchToAdd: Omit<Branch, 'id' | 'createdAt' | 'updatedAt'> = {
           branchId: this.newBranch.branchId || '',
-          restaurantId: '001', // Según el ejemplo del usuario
+          restaurantId: this.newBranch.restaurantId || '',
           name: this.newBranch.name || '',
           address: this.newBranch.address || '',
           phone: this.newBranch.phone || '',
@@ -125,6 +134,7 @@ export class BranchManagement implements OnInit {
   private resetForm() {
     this.newBranch = {
       branchId: '',
+      restaurantId: '',
       name: '',
       address: '',
       phone: '',
@@ -149,5 +159,28 @@ export class BranchManagement implements OnInit {
       this.newBranch.openingHours[day] = { open: '12:00', close: '22:00' };
     }
     this.newBranch.openingHours[day][type] = value;
+  }
+
+  onRestaurantChange(restaurantId: string) {
+    if (!restaurantId) {
+      this.newBranch.branchId = '';
+      return;
+    }
+
+    // Get current branches
+    const branchesForRestaurant = this.currentBranches.filter((branch: Branch) => branch.restaurantId === restaurantId);
+
+    // Extract numbers from branchIds that start with "SUCC"
+    const numbers = branchesForRestaurant
+      .map((branch: Branch) => branch.branchId)
+      .filter((id: string) => id.startsWith('SUCC'))
+      .map((id: string) => parseInt(id.substring(4), 10))
+      .filter((num: number) => !isNaN(num));
+
+    const maxNumber = numbers.length > 0 ? Math.max(...numbers) : 0;
+    const nextNumber = maxNumber + 1;
+
+    // Format as SUCCXXX (3 digits)
+    this.newBranch.branchId = `SUCC${nextNumber.toString().padStart(3, '0')}`;
   }
 }

@@ -36,6 +36,20 @@ export class Auth {
           localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
           return { success: true, role: 'admin' };
         }
+        // Fallback to simulated login for cook emails
+        if (email.includes('cook') || email.includes('cocinero')) {
+          console.log('Using simulated cook login');
+          this.currentUser = { email, role: 'cook' };
+          localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+          return { success: true, role: 'cook' };
+        }
+        // Fallback to simulated login for waiter emails
+        if (email.includes('waiter') || email.includes('mozo')) {
+          console.log('Using simulated waiter login');
+          this.currentUser = { email, role: 'waiter' };
+          localStorage.setItem('currentUser', JSON.stringify(this.currentUser));
+          return { success: true, role: 'waiter' };
+        }
         return { success: false, message: 'Usuario no encontrado' };
       }
 

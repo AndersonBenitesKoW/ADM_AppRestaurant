@@ -62,6 +62,8 @@ export class Login {
         this.router.navigate(['/admin']);
         break;
       case 'cook':
+        this.router.navigate(['/pos']);
+        break;
       case 'waiter':
         this.router.navigate(['/pos']);
         break;

@@ -5,7 +5,9 @@ import { Observable } from 'rxjs';
 import { AppUser } from '../../../models/user';
 import { UserService } from '../../../services/user';
 import { BranchService } from '../../../services/branch';
+import { RestaurantService } from '../../../services/restaurant';
 import { Branch } from '../../../models/branch';
+import { Restaurant } from '../../../models/restaurant';
 
 @Component({
   selector: 'app-user-management',
@@ -16,6 +18,7 @@ import { Branch } from '../../../models/branch';
 export class UserManagement implements OnInit {
   users$: Observable<AppUser[]> = new Observable<AppUser[]>();
   branches$: Observable<Branch[]> = new Observable<Branch[]>();
+  restaurants$: Observable<Restaurant[]> = new Observable<Restaurant[]>();
   isLoading: boolean = false;
   showCreateForm: boolean = false;
   editingUser: AppUser | null = null;
@@ -32,15 +35,15 @@ export class UserManagement implements OnInit {
     lastName: '',
     email: '',
     password: '',
-    role: 'staff',
-    restaurantId: '1',
+    role: 'waiter',
+    restaurantId: '',
     branchId: null
   };
 
   editingNombre: string = '';
   editingApellidos: string = '';
 
-  constructor(private userService: UserService, private branchService: BranchService) {}
+  constructor(private userService: UserService, private branchService: BranchService, private restaurantService: RestaurantService) {}
 
   createUser() {
     console.log('createUser called');
@@ -53,7 +56,7 @@ export class UserManagement implements OnInit {
     this.successMessage = '';
     this.errorMessage = '';
 
-    if (!this.nombre || !this.apellidos || !this.newUser.email || !this.newUser.role) {
+    if (!this.nombre || !this.apellidos || !this.newUser.email || !this.newUser.role || !this.newUser.restaurantId || !this.newUser.branchId) {
       console.log('Validation failed - missing required fields');
       this.errorMessage = 'Por favor complete todos los campos requeridos';
       return;
@@ -72,7 +75,7 @@ export class UserManagement implements OnInit {
       this.generatedPassword = this.newUser.password;
       this.nombre = '';
       this.apellidos = '';
-      this.newUser = { firstName: '', lastName: '', email: '', password: '', role: 'waiter', restaurantId: '1', branchId: null };
+      this.newUser = { firstName: '', lastName: '', email: '', password: '', role: 'waiter', restaurantId: '', branchId: null };
       this.showCreateForm = false;
     }).catch((error) => {
       console.error('Error creating user:', error);
@@ -139,16 +142,30 @@ export class UserManagement implements OnInit {
   }
 
   branches: Branch[] = [];
+  restaurants: Restaurant[] = [];
 
   ngOnInit() {
     this.users$ = this.userService.getUsers();
     this.branches$ = this.branchService.getBranches();
+    this.restaurants$ = this.restaurantService.getRestaurants();
     this.branches$.subscribe(branches => this.branches = branches);
+    this.restaurants$.subscribe(restaurants => this.restaurants = restaurants);
   }
 
   getBranchName(branchId: string | null): string {
     if (!branchId) return 'N/A';
     const branch = this.branches.find(b => b.id === branchId);
     return branch ? branch.name : branchId;
+  }
+
+  getRestaurantName(restaurantId: string): string {
+    if (!restaurantId) return 'N/A';
+    const restaurant = this.restaurants.find(r => r.restaurantId === restaurantId);
+    return restaurant ? restaurant.name : restaurantId;
+  }
+
+  getFilteredBranches(restaurantId: string): Branch[] {
+    if (!restaurantId) return [];
+    return this.branches.filter(branch => branch.restaurantId === restaurantId);
   }
 }

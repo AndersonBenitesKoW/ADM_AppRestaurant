@@ -22,6 +22,7 @@
 
       <div class="branch-details">
         <p class="branch-id">ID: {{branch.branchId}}</p>
+        <p class="restaurant-id">Restaurante: {{branch.restaurantId}}</p>
         <p class="address">{{branch.address}}</p>
         <p class="phone">{{branch.phone}}</p>
         <p class="status" [class.active]="branch.status === 'open'" [class.inactive]="branch.status === 'closed'">
@@ -43,12 +44,24 @@
         <div class="form-row">
           <div class="form-group">
             <label for="branchId">ID de Sucursal *</label>
-            <input type="text" id="branchId" [(ngModel)]="newBranch.branchId" name="branchId" placeholder="SUC001" required>
+            <input type="text" id="branchId" [(ngModel)]="newBranch.branchId" name="branchId" placeholder="SUCC001" readonly required>
           </div>
 
           <div class="form-group">
             <label for="name">Nombre *</label>
             <input type="text" id="name" [(ngModel)]="newBranch.name" name="name" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="restaurantId">Restaurante *</label>
+            <select id="restaurantId" [(ngModel)]="newBranch.restaurantId" (ngModelChange)="onRestaurantChange($event)" name="restaurantId" required>
+              <option value="">Seleccionar Restaurante</option>
+              <option *ngFor="let restaurant of restaurants$ | async" [value]="restaurant.restaurantId">
+                {{restaurant.name}} ({{restaurant.restaurantId}})
+              </option>
+            </select>
           </div>
         </div>
 

@@ -109,7 +109,8 @@
   padding: 1rem;
 }
 
-.branch-id {
+.branch-id,
+.restaurant-id {
   color: #6c757d;
   margin-bottom: 0.5rem;
   font-size: 0.8rem;

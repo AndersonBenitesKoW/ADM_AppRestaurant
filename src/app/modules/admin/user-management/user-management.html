@@ -58,10 +58,19 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Sucursal (opcional):</label>
+          <label>Restaurante:</label>
+          <select [(ngModel)]="newUser.restaurantId" (ngModelChange)="newUser.branchId = ''" name="restaurantId">
+            <option value="">Seleccionar Restaurante</option>
+            <option *ngFor="let restaurant of restaurants$ | async" [value]="restaurant.restaurantId">
+              {{restaurant.name}} ({{restaurant.restaurantId}})
+            </option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sucursal:</label>
           <select [(ngModel)]="newUser.branchId" name="branchId">
-            <option value="">Ninguna</option>
-            <option *ngFor="let branch of branches$ | async" [value]="branch.id">{{branch.name}}</option>
+            <option value="">Seleccionar Sucursal</option>
+            <option *ngFor="let branch of getFilteredBranches(newUser.restaurantId)" [value]="branch.id">{{branch.name}}</option>
           </select>
         </div>
       </div>
@@ -79,6 +88,7 @@
           <th>Email</th>
           <th>Contraseña</th>
           <th>Rol</th>
+          <th>Restaurante</th>
           <th>Sucursal</th>
           <th>Fecha Creación</th>
           <th>Acciones</th>
@@ -91,6 +101,7 @@
           <td *ngIf="editingUser?.id !== user.id">{{ user.email }}</td>
           <td *ngIf="editingUser?.id !== user.id">{{ user.password }}</td>
           <td *ngIf="editingUser?.id !== user.id">{{ getRoleLabel(user.role) }}</td>
+          <td *ngIf="editingUser?.id !== user.id">{{ getRestaurantName(user.restaurantId) }}</td>
           <td *ngIf="editingUser?.id !== user.id">{{ getBranchName(user.branchId) }}</td>
           <td>{{ user.createdAt | date:'short' }}</td>
           <td>
@@ -114,9 +125,17 @@
             </select>
           </td>
           <td>
+            <select [(ngModel)]="editingUser!.restaurantId" (ngModelChange)="editingUser!.branchId = ''">
+              <option value="">Seleccionar Restaurante</option>
+              <option *ngFor="let restaurant of restaurants$ | async" [value]="restaurant.restaurantId">
+                {{restaurant.name}} ({{restaurant.restaurantId}})
+              </option>
+            </select>
+          </td>
+          <td>
             <select [(ngModel)]="editingUser!.branchId">
-              <option value="">Ninguna</option>
-              <option *ngFor="let branch of branches$ | async" [value]="branch.id">{{branch.name}}</option>
+              <option value="">Seleccionar Sucursal</option>
+              <option *ngFor="let branch of getFilteredBranches(editingUser!.restaurantId)" [value]="branch.id">{{branch.name}}</option>
             </select>
           </td>
           <td>{{ editingUser!.createdAt | date:'short' }}</td>

@@ -4,7 +4,9 @@ import { FormsModule } from '@angular/forms';
 import { Observable, combineLatest, BehaviorSubject } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 import { TableService } from '../../../services/table';
+import { BranchService } from '../../../services/branch';
 import { Table } from '../../../models/table';
+import { Branch } from '../../../models/branch';
 
 @Component({
   selector: 'app-table-management',
@@ -25,10 +27,12 @@ export class TableManagement {
 
   // Tables stream (FILTRADO Y REACTIVO)
   filteredTables$: Observable<Table[]>;
+  branches$: Observable<Branch[]> = new Observable<Branch[]>();
+  branches: Branch[] = [];
 
   // Form data
   newTable: Partial<Table> = {
-    branchId: '001',
+    branchId: '',
     name: '',
     number: 0,
     status: 'free',
@@ -36,7 +40,9 @@ export class TableManagement {
     currentOrderId: null
   };
 
-  constructor(private tableService: TableService) {
+  constructor(private tableService: TableService, private branchService: BranchService) {
+    this.branches$ = this.branchService.getBranches();
+    this.branches$.subscribe(branches => this.branches = branches);
 
     this.filteredTables$ = combineLatest([
       this.tableService.getTables(),
@@ -71,14 +77,19 @@ export class TableManagement {
   }
 
   async saveTable() {
+    if (!this.newTable.branchId || !this.newTable.name || !this.newTable.number) {
+      alert('Por favor complete todos los campos requeridos');
+      return;
+    }
+
     try {
       if (this.editingTable) {
         await this.tableService.updateTable(this.editingTable.id, this.newTable);
       } else {
         await this.tableService.createTable({
-          branchId: this.newTable.branchId || '001',
-          name: this.newTable.name || '',
-          number: this.newTable.number || 0,
+          branchId: this.newTable.branchId,
+          name: this.newTable.name,
+          number: this.newTable.number,
           status: this.newTable.status || 'free',
           capacity: this.newTable.capacity || 4,
           currentOrderId: this.newTable.currentOrderId || null
@@ -105,12 +116,17 @@ export class TableManagement {
 
   private resetForm() {
     this.newTable = {
-      branchId: '001',
+      branchId: '',
       name: '',
       number: 0,
       status: 'free',
       capacity: 4,
       currentOrderId: null
     };
+  }
+
+  getBranchName(branchId: string): string {
+    const branch = this.branches.find(b => b.id === branchId);
+    return branch ? branch.name : branchId;
   }
 }
